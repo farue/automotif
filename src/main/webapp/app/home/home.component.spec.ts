@@ -75,16 +75,6 @@ describe('Home Component', () => {
     });
   });
 
-  describe('login', () => {
-    it('Should navigate to /login on login', () => {
-      // WHEN
-      comp.login();
-
-      // THEN
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['/login']);
-    });
-  });
-
   describe('ngOnDestroy', () => {
     it('Should destroy authentication state subscription on component destroy', () => {
       // GIVEN

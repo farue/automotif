@@ -1,4 +1,4 @@
-import { NgModule, LOCALE_ID } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import locale from '@angular/common/locales/de';
@@ -25,6 +25,13 @@ import { FooterComponent } from './layouts/footer/footer.component';
 import { PageRibbonComponent } from './layouts/profiles/page-ribbon.component';
 import { ActiveMenuDirective } from './layouts/navbar/active-menu.directive';
 import { ErrorComponent } from './layouts/error/error.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { SelfAdministrationModule } from './self-administration/self-administration.module';
+import { BroadcastMessagesComponent } from './layouts/broadcast-messages/broadcast-messages.component';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { PaginatorIntlService } from 'app/shared/pagination/paginator-intl.service';
+import { TranslateService } from '@ngx-translate/core';
+import { NgxMaskModule } from 'ngx-mask';
 
 @NgModule({
   imports: [
@@ -34,18 +41,38 @@ import { ErrorComponent } from './layouts/error/error.component';
     // jhipster-needle-angular-add-module JHipster will add new module here
     AppRoutingModule,
     // Set this to true to enable service worker (PWA)
-    ServiceWorkerModule.register('ngsw-worker.js', { enabled: false }),
+    ServiceWorkerModule.register('ngsw-worker.js', { enabled: true }),
     HttpClientModule,
     NgxWebstorageModule.forRoot({ prefix: 'jhi', separator: '-', caseSensitive: true }),
     TranslationModule,
+
+    // Autocut
+    BrowserAnimationsModule,
+    SelfAdministrationModule,
+    NgxMaskModule.forRoot(),
   ],
   providers: [
     Title,
     { provide: LOCALE_ID, useValue: 'de' },
     { provide: NgbDateAdapter, useClass: NgbDateDayjsAdapter },
     httpInterceptorProviders,
+
+    // Autocut
+    {
+      provide: MatPaginatorIntl,
+      useFactory: (translateService: TranslateService) => new PaginatorIntlService(translateService),
+      deps: [TranslateService],
+    },
   ],
-  declarations: [MainComponent, NavbarComponent, ErrorComponent, PageRibbonComponent, ActiveMenuDirective, FooterComponent],
+  declarations: [
+    MainComponent,
+    NavbarComponent,
+    ErrorComponent,
+    PageRibbonComponent,
+    ActiveMenuDirective,
+    FooterComponent,
+    BroadcastMessagesComponent,
+  ],
   bootstrap: [MainComponent],
 })
 export class AppModule {

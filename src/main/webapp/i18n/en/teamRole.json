@@ -1,0 +1,10 @@
+{
+  "autocutApp": {
+    "TeamRole": {
+      "null": "",
+      "LEAD": "LEAD",
+      "DEPUTY": "DEPUTY",
+      "MEMBER": "MEMBER"
+    }
+  }
+}

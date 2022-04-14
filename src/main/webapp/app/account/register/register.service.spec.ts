@@ -4,6 +4,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { RegisterService } from './register.service';
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
 import { Registration } from './register.model';
+import dayjs from 'dayjs/esm';
 
 describe('RegisterService Service', () => {
   let service: RegisterService;
@@ -31,7 +32,12 @@ describe('RegisterService Service', () => {
       const email = 'test@test.com';
       const password = 'pass';
       const langKey = 'FR';
-      const registration = new Registration(login, email, password, langKey);
+      const firstName = 'first';
+      const lastName = 'last';
+      const apartment = '30-01';
+      const start = dayjs('2020-01-01');
+      const end = dayjs('2099-01-01');
+      const registration = new Registration(login, firstName, lastName, apartment, start, end, email, password, langKey);
 
       // WHEN
       service.save(registration).subscribe();
@@ -42,7 +48,7 @@ describe('RegisterService Service', () => {
       });
 
       // THEN
-      expect(testRequest.request.body).toEqual({ email, langKey, login, password });
+      expect(testRequest.request.body).toEqual({ apartment, email, end, firstName, langKey, lastName, login, password, start });
     });
   });
 });

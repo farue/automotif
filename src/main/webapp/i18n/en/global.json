@@ -1,12 +1,50 @@
 {
   "global": {
-    "title": "Automotif",
+    "title": "Familienwohnheim Rütscher Straße",
     "browsehappy": "You are using an <strong>outdated</strong> browser. Please <a href=\"http://browsehappy.com/?locale=en\">upgrade your browser</a> to improve your experience.",
     "menu": {
       "home": "Home",
+      "self-administration": "Self Administration",
+      "spokesman": "Spokesperson",
+      "assignment-committee": "Assignment Committee",
+      "janitor": "Janitor",
+      "teams": "Teams",
+      "networking-team": "Network Team",
+      "washing-team": "Wash Team",
+      "tools-team": "Tools Team",
+      "info": "Info",
+      "application": "Application",
+      "registration": "Registration",
+      "fee": "Fee",
+      "protocols": "Protocols",
+      "contacts": "Contacts",
       "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
       "entities": {
         "main": "Entities",
+        "tenant": "Tenant",
+        "team": "Team",
+        "lease": "Lease",
+        "apartment": "Apartment",
+        "address": "Address",
+        "securityPolicy": "Security Policy",
+        "internetAccess": "Internet Access",
+        "internalTransaction": "Internal Transaction",
+        "tenantCommunication": "Tenant Communication",
+        "activity": "Activity",
+        "communication": "Communication",
+        "laundryMachine": "Laundry Machine",
+        "laundryMachineProgram": "Program",
+        "washHistory": "Wash History",
+        "globalSetting": "Global Setting",
+        "networkSwitch": "Switch",
+        "transactionBook": "Transaction Book",
+        "teamMembership": "Team Membership",
+        "bankAccount": "Bank Account",
+        "bankTransaction": "Bank Transaction",
+        "networkSwitchStatus": "Network Switch Status",
+        "laundryProgram": "Laundry Program",
+        "broadcastMessage": "Broadcast Message",
+        "broadcastMessageText": "Broadcast Message Text",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {
@@ -30,9 +68,21 @@
         "database": "Database",
         "jhipster-needle-menu-add-admin-element": "JHipster will add additional menu entries here (do not translate!)"
       },
+      "services": {
+        "main": "Services",
+        "washing": "Washing",
+        "transactions": "Transactions",
+        "internet": "Internet"
+      },
       "language": "Language"
     },
     "form": {
+      "firstname.label": "First name",
+      "firstname.placeholder": "Your first name",
+      "lastname.label": "Last name",
+      "lastname.placeholder": "Your last name",
+      "apartment.label": "Apartment No",
+      "apartment.placeholder": "xx-xx",
       "username.label": "Username",
       "username.placeholder": "Your username",
       "currentpassword.label": "Current password",
@@ -69,13 +119,16 @@
         "confirmpassword": {
           "required": "Your confirmation password is required.",
           "minlength": "Your confirmation password is required to be at least 4 characters.",
-          "maxlength": "Your confirmation password cannot be longer than 50 characters."
+          "maxlength": "Your confirmation password cannot be longer than 50 characters.",
+          "mismatch": "Your passwords do not match."
         },
         "email": {
           "required": "Your email is required.",
           "invalid": "Your email is invalid.",
           "minlength": "Your email is required to be at least 5 characters.",
-          "maxlength": "Your email cannot be longer than 50 characters."
+          "maxlength": "Your email cannot be longer than 50 characters.",
+          "university": "If possible, use a RWTH or FH Aachen email. Otherwise you will have to provide a picture of an ID.",
+          "alreadyExists": "A user account with this email already exists."
         }
       }
     },
@@ -85,7 +138,13 @@
     "ribbon": {
       "dev": "Development"
     },
-    "item-count": "Showing {{first}} - {{second}} of {{total}} items."
+    "item-count": "Showing {{first}} - {{second}} of {{total}} items.",
+    "pagination": {
+      "of": "of",
+      "items_per_page": "Items per page",
+      "next_page": "Next page",
+      "previous_page": "Previous page"
+    }
   },
   "entity": {
     "action": {
@@ -137,5 +196,5 @@
       "not.image": "File was expected to be an image but was found to be \"{{ fileType }}\""
     }
   },
-  "footer": "This is your footer"
+  "footer": "© {{year}} FaRü Familienwohnheim Rütscher Straße. All rights reserved."
 }

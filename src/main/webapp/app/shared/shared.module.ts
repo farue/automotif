@@ -12,9 +12,13 @@ import { FormatMediumDatePipe } from './date/format-medium-date.pipe';
 import { SortByDirective } from './sort/sort-by.directive';
 import { SortDirective } from './sort/sort.directive';
 import { ItemCountComponent } from './pagination/item-count.component';
+import { MaterialModule } from './material.module';
+import { I18nPipe } from './pipes/i18n.pipe';
+import { I18nDatePipe } from './pipes/i18n-date.pipe';
+import { I18nCurrencyPipe } from './pipes/i18n-currency.pipe';
 
 @NgModule({
-  imports: [SharedLibsModule],
+  imports: [SharedLibsModule, MaterialModule],
   declarations: [
     FindLanguageFromKeyPipe,
     TranslateDirective,
@@ -27,6 +31,10 @@ import { ItemCountComponent } from './pagination/item-count.component';
     SortByDirective,
     SortDirective,
     ItemCountComponent,
+    // Autocut
+    I18nPipe,
+    I18nDatePipe,
+    I18nCurrencyPipe,
   ],
   exports: [
     SharedLibsModule,
@@ -41,6 +49,11 @@ import { ItemCountComponent } from './pagination/item-count.component';
     SortByDirective,
     SortDirective,
     ItemCountComponent,
+    // Autocut
+    MaterialModule,
+    I18nPipe,
+    I18nDatePipe,
+    I18nCurrencyPipe,
   ],
 })
 export class SharedModule {}

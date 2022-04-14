@@ -1,19 +1,22 @@
-import { Component, ViewChild, OnInit, AfterViewInit, ElementRef } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { LoginService } from 'app/login/login.service';
 import { AccountService } from 'app/core/auth/account.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'jhi-login',
   templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit, AfterViewInit {
   @ViewChild('username', { static: false })
   username!: ElementRef;
 
   authenticationError = false;
+  accountNotVerified = false;
 
   loginForm = this.fb.group({
     username: [null, [Validators.required]],
@@ -42,6 +45,9 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
 
   login(): void {
+    this.authenticationError = false;
+    this.accountNotVerified = false;
+
     this.loginService
       .login({
         username: this.loginForm.get('username')!.value,
@@ -50,13 +56,18 @@ export class LoginComponent implements OnInit, AfterViewInit {
       })
       .subscribe({
         next: () => {
-          this.authenticationError = false;
           if (!this.router.getCurrentNavigation()) {
             // There were no routing during login (eg from navigationToStoredUrl)
             this.router.navigate(['']);
           }
         },
-        error: () => (this.authenticationError = true),
+        error: (err: HttpErrorResponse) => {
+          if (err.error?.status === 401 && err.error?.type === 'https://www.jhipster.tech/problem/user-not-verified') {
+            this.accountNotVerified = true;
+          } else {
+            this.authenticationError = true;
+          }
+        },
       });
   }
 }

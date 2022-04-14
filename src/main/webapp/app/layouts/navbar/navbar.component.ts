@@ -72,4 +72,12 @@ export class NavbarComponent implements OnInit {
   toggleNavbar(): void {
     this.isNavbarCollapsed = !this.isNavbarCollapsed;
   }
+
+  getCurrentLanguageImg(): string {
+    return this.getLanguageImg(this.translateService.currentLang);
+  }
+
+  getLanguageImg(lang: string): string {
+    return `content/images/${lang}.svg`;
+  }
 }
