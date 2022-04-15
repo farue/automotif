@@ -1,0 +1,133 @@
+image: node:16-alpine
+
+cache:
+  paths:
+    - node_modules/
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: '/certs'
+  DOCKER_TLS_VERIFY: '1'
+  DOCKER_CERT_PATH: '/certs/client'
+
+stages:
+  - compile
+  - test
+  - release
+  - deploy-preview
+  - deploy-prod
+
+before_script:
+  - export NG_CLI_ANALYTICS="false"
+
+compile:
+  stage: compile
+  script:
+    - npm install
+    - npm run webapp:build
+
+test:
+  stage: test
+  script:
+    - npm install
+    - npm run webapp:test
+  artifacts:
+    reports:
+      junit: target/test-results/TESTS-results-jest.xml
+    paths:
+      - target/test-results/
+      - target/jacoco/
+    expire_in: 1 day
+  needs: []
+
+.publish: &publish
+  stage: release
+  image: docker:20.10
+  variables:
+    API_URL: 'https://api.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de/'
+  services:
+    - docker:20.10-dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username $CI_REGISTRY_USER --password-stdin
+  script:
+    - |-
+      sed -i "s#SERVER_API_URL: ''#SERVER_API_URL: '${API_URL}'#" ./webpack/environment.js
+    - docker build
+      -t $CI_REGISTRY_IMAGE:${TAG_PREFIX:+$TAG_PREFIX-}$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+      -t $CI_REGISTRY_IMAGE:${TAG_PREFIX:+$TAG_PREFIX-}$CI_COMMIT_REF_SLUG-latest .
+    - docker push $CI_REGISTRY_IMAGE --all-tags
+
+publish-preview:
+  <<: *publish
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      variables:
+        API_URL: 'https://api.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de/'
+        TAG_PREFIX: 'review'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      variables:
+        API_URL: 'https://api.staging.farue.rwth-aachen.de/'
+        TAG_PREFIX: 'staging'
+
+publish-prod:
+  <<: *publish
+  variables:
+    API_URL: 'https://api.farue.rwth-aachen.de/'
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+trigger-deploy-review:
+  stage: deploy-preview
+  trigger: farue/autosetup
+  resource_group: deploy
+  variables:
+    PLAYBOOK: server.yml
+    INVENTORY: dev
+    TAGS: docker,automotif,dns-dev-create,dns-dev-deploy
+    SKIP_TAGS: backup,restore
+    VARS: 'automotif_service_dir=/srv/automotif/$CI_COMMIT_REF_NAME
+      automotif_tag=review-$CI_COMMIT_REF_SLUG-latest
+      automotif_host=my.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de
+      dns_dev_subdomain=$CI_ENVIRONMENT_SLUG'
+    ENVIRONMENT_NAME: automotif/review/$CI_COMMIT_REF_SLUG
+    ENVIRONMENT_URL: https://www.my.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de
+  needs:
+    - publish-preview
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+trigger-deploy-staging:
+  stage: deploy-preview
+  trigger: farue/autosetup
+  resource_group: deploy
+  variables:
+    PLAYBOOK: server.yml
+    INVENTORY: staging
+    TAGS: docker,automotif
+    SKIP_TAGS: backup,restore
+    VARS: 'automotif_tag=staging-$CI_COMMIT_REF_SLUG-latest
+      automotif_host=my.staging.farue.rwth-aachen.de'
+    ENVIRONMENT_NAME: automotif/staging
+    ENVIRONMENT_URL: https://www.my.staging.farue.rwth-aachen.de
+  needs:
+    - publish-preview
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+trigger-deploy-prod:
+  stage: deploy-prod
+  trigger: farue/autosetup
+  resource_group: deploy
+  variables:
+    PLAYBOOK: server.yml
+    INVENTORY: production
+    TAGS: docker,automotif
+    SKIP_TAGS: backup,restore
+    VARS: 'automotif_tag=$CI_COMMIT_REF_SLUG-latest automotif_host=my.farue.rwth-aachen.de'
+    ENVIRONMENT_NAME: automotif/production
+    ENVIRONMENT_URL: https://www.my.farue.rwth-aachen.de
+  needs:
+    - publish-prod
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
