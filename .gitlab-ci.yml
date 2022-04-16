@@ -13,9 +13,16 @@ variables:
 stages:
   - compile
   - test
+  - build
   - release
   - deploy-preview
   - deploy-prod
+
+.if-merge-request-pipeline: &if-merge-request-pipeline
+  if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+.if-default-branch: &if-default-branch
+  if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
 before_script:
   - export NG_CLI_ANALYTICS="false"
@@ -40,41 +47,71 @@ test:
     expire_in: 1 day
   needs: []
 
+.build: &build
+  stage: build
+  script:
+    - |-
+      sed -i "s#SERVER_API_URL: ''#SERVER_API_URL: '${API_URL}'#" ./webpack/environment.js
+    - npm install
+    - npm run webapp:prod
+  artifacts:
+    paths:
+      - target/classes/static/
+    expire_in: 7 days
+
+build-preview:
+  <<: *build
+  rules:
+    - <<: *if-merge-request-pipeline
+      variables:
+        API_URL: 'https://api.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de/'
+    - <<: *if-default-branch
+      variables:
+        API_URL: 'https://api.staging.farue.rwth-aachen.de/'
+
+build-prod:
+  <<: *build
+  rules:
+    - <<: *if-default-branch
+      variables:
+        API_URL: 'https://api.farue.rwth-aachen.de/'
+
 .publish: &publish
   stage: release
   image: docker:20.10
-  variables:
-    API_URL: 'https://api.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de/'
   services:
     - docker:20.10-dind
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username $CI_REGISTRY_USER --password-stdin
   script:
-    - |-
-      sed -i "s#SERVER_API_URL: ''#SERVER_API_URL: '${API_URL}'#" ./webpack/environment.js
     - docker build
       -t $CI_REGISTRY_IMAGE:${TAG_PREFIX:+$TAG_PREFIX-}$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
       -t $CI_REGISTRY_IMAGE:${TAG_PREFIX:+$TAG_PREFIX-}$CI_COMMIT_REF_SLUG-latest .
     - docker push $CI_REGISTRY_IMAGE --all-tags
+  cache: {}
 
 publish-preview:
   <<: *publish
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - <<: *if-merge-request-pipeline
       variables:
-        API_URL: 'https://api.$CI_ENVIRONMENT_SLUG.dev.farue.rwth-aachen.de/'
         TAG_PREFIX: 'review'
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - <<: *if-default-branch
       variables:
-        API_URL: 'https://api.staging.farue.rwth-aachen.de/'
         TAG_PREFIX: 'staging'
+  needs:
+    - build-preview
+  dependencies:
+    - build-preview
 
 publish-prod:
   <<: *publish
-  variables:
-    API_URL: 'https://api.farue.rwth-aachen.de/'
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - <<: *if-default-branch
+  needs:
+    - build-prod
+  dependencies:
+    - build-prod
 
 trigger-deploy-review:
   stage: deploy-preview
@@ -112,7 +149,7 @@ trigger-deploy-staging:
   needs:
     - publish-preview
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - <<: *if-default-branch
 
 trigger-deploy-prod:
   stage: deploy-prod
@@ -129,5 +166,5 @@ trigger-deploy-prod:
   needs:
     - publish-prod
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - <<: *if-default-branch
       when: manual
