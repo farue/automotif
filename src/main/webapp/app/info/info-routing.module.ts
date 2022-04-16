@@ -5,22 +5,6 @@ import { RouterModule } from '@angular/router';
   imports: [
     RouterModule.forChild([
       {
-        path: 'application',
-        loadChildren: () => import('./application/application.module').then(m => m.ApplicationModule),
-      },
-      {
-        path: 'fee',
-        loadChildren: () => import('./fee/fee.module').then(m => m.FeeModule),
-      },
-      {
-        path: 'protocols',
-        loadChildren: () => import('./protocols/protocols.module').then(m => m.ProtocolsModule),
-      },
-      {
-        path: 'registration',
-        loadChildren: () => import('./registration/registration.module').then(m => m.RegistrationModule),
-      },
-      {
         path: 'statutes',
         loadChildren: () => import('./statutes/statutes.module').then(m => m.StatutesModule),
       },

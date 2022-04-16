@@ -26,7 +26,6 @@ import { PageRibbonComponent } from './layouts/profiles/page-ribbon.component';
 import { ActiveMenuDirective } from './layouts/navbar/active-menu.directive';
 import { ErrorComponent } from './layouts/error/error.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { SelfAdministrationModule } from './self-administration/self-administration.module';
 import { BroadcastMessagesComponent } from './layouts/broadcast-messages/broadcast-messages.component';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { PaginatorIntlService } from 'app/shared/pagination/paginator-intl.service';
@@ -48,7 +47,6 @@ import { NgxMaskModule } from 'ngx-mask';
 
     // Autocut
     BrowserAnimationsModule,
-    SelfAdministrationModule,
     NgxMaskModule.forRoot(),
   ],
   providers: [
