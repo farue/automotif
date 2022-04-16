@@ -13,6 +13,11 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
     RouterModule.forRoot(
       [
         {
+          path: '',
+          pathMatch: 'full',
+          redirectTo: '/services',
+        },
+        {
           path: 'admin',
           data: {
             authorities: [Authority.ADMIN],

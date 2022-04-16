@@ -1,4 +1,4 @@
-<nav data-cy="navbar" class="navbar navbar-light navbar-expand-lg bg-light">
+<nav data-cy="navbar" class="navbar navbar-light navbar-expand-md bg-light">
   <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
     <span class="logo-img"></span>
     <span jhiTranslate="global.title" class="navbar-title d-none d-xs-inline-block">Autocut</span>
@@ -51,6 +51,36 @@
           </li>
         </ul>
       </li>
+
+      <li *ngSwitchCase="true" ngbDropdown class="nav-item dropdown pointer" display="dynamic">
+        <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="servicesnavBarDropdown">
+          <span>
+            <fa-icon icon="tools" [fixedWidth]="true"></fa-icon>
+            <span jhiTranslate="global.menu.services.main">Services</span>
+          </span>
+        </a>
+        <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
+          <li>
+            <a class="dropdown-item" routerLink="services/washing" routerLinkActive="active" (click)="collapseNavbar()">
+              <fa-icon icon="tshirt" [fixedWidth]="true"></fa-icon>
+              <span jhiTranslate="global.menu.services.washing">Washing</span>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" routerLink="services/transactions" routerLinkActive="active" (click)="collapseNavbar()">
+              <fa-icon icon="money-bill-wave" [fixedWidth]="true"></fa-icon>
+              <span jhiTranslate="global.menu.services.transactions">Transactions</span>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" routerLink="services/internet" routerLinkActive="active" (click)="collapseNavbar()">
+              <fa-icon icon="network-wired" [fixedWidth]="true"></fa-icon>
+              <span jhiTranslate="global.menu.services.internet">Internet</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
       <!-- jhipster-needle-add-element-to-menu - JHipster will add new menu items here -->
       <li
         *jhiHasAnyAuthority="'ROLE_ADMIN'"
@@ -419,35 +449,7 @@
         </ul>
       </li>
     </ul>
-    <ul class="navbar-nav ml-auto">
-      <li *ngSwitchCase="true" ngbDropdown class="nav-item dropdown pointer" display="dynamic">
-        <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="servicesnavBarDropdown">
-          <span>
-            <fa-icon icon="tools" [fixedWidth]="true"></fa-icon>
-            <span jhiTranslate="global.menu.services.main" class="d-md-inline-block d-lg-none d-xl-inline-block">Services</span>
-          </span>
-        </a>
-        <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
-          <li>
-            <a class="dropdown-item" routerLink="services/washing" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="tshirt" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.services.washing">Washing</span>
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" routerLink="services/transactions" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="money-bill-wave" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.services.transactions">Transactions</span>
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" routerLink="services/internet" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="network-wired" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.services.internet">Internet</span>
-            </a>
-          </li>
-        </ul>
-      </li>
+    <ul class="navbar-nav ml-auto navbar-shortcut-row">
       <li ngbDropdown class="nav-item dropdown pointer" display="dynamic" *ngIf="languages && languages.length > 1">
         <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="languagesnavBarDropdown">
           <span>

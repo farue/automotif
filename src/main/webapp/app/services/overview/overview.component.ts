@@ -19,10 +19,10 @@ interface TransactionBookWithTransaction {
 
 @Component({
   selector: 'jhi-services-overview',
-  templateUrl: './services-overview.component.html',
-  styleUrls: ['./services-overview.component.scss'],
+  templateUrl: './overview.component.html',
+  styleUrls: ['./overview.component.scss'],
 })
-export class ServicesOverviewComponent {
+export class OverviewComponent {
   machines: Machine[] = [];
   machines$: Observable<Machine[]> = timer(0, 60000).pipe(
     switchMap(v =>

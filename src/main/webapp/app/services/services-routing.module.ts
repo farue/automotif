@@ -5,6 +5,10 @@ import { RouterModule } from '@angular/router';
   imports: [
     RouterModule.forChild([
       {
+        path: '',
+        loadChildren: () => import('./overview/overview-routing.module').then(m => m.OverviewRoutingModule),
+      },
+      {
         path: 'washing',
         loadChildren: () => import('./washing/washing-routing.module').then(m => m.WashingRoutingModule),
       },

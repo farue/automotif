@@ -87,6 +87,11 @@ Navbar
   transition: 0.2s;
 }
 
+.navbar-shortcut-row {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
 /* ==========================================================================
 Logo styles
 ========================================================================== */
