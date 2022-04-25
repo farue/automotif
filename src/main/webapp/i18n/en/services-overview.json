@@ -1,5 +1,6 @@
 {
   "services-overview": {
+    "title": "Services",
     "washing-system": {
       "title": "Washing System",
       "subtitle": "Easily unlock the washing machines and dryers."
@@ -11,6 +12,10 @@
     "internet": {
       "title": "Internet",
       "subtitle": "Check your internet status and find help with setup and troubleshooting."
+    },
+    "timesheet": {
+      "title": "Timesheet",
+      "subtitle": "Book your times that you worked in and around our residence."
     }
   }
 }

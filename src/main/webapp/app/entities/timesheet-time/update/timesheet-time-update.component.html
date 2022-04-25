@@ -1,0 +1,236 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-timesheet-time-heading"
+        data-cy="TimesheetTimeCreateUpdateHeading"
+        jhiTranslate="autocutApp.timesheetTime.home.createOrEditLabel"
+      >
+        Create or edit a Timesheet Time
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group" [hidden]="editForm.get('id')!.value == null">
+          <label class="form-control-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.start" for="field_start">Start</label>
+          <div class="d-flex">
+            <input
+              id="field_start"
+              data-cy="start"
+              type="datetime-local"
+              class="form-control"
+              name="start"
+              formControlName="start"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.end" for="field_end">End</label>
+          <div class="d-flex">
+            <input
+              id="field_end"
+              data-cy="end"
+              type="datetime-local"
+              class="form-control"
+              name="end"
+              formControlName="end"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.effectiveTime" for="field_effectiveTime"
+            >Effective Time</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="effectiveTime"
+            id="field_effectiveTime"
+            data-cy="effectiveTime"
+            formControlName="effectiveTime"
+          />
+          <div
+            *ngIf="
+              editForm.get('effectiveTime')!.invalid && (editForm.get('effectiveTime')!.dirty || editForm.get('effectiveTime')!.touched)
+            "
+          >
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('effectiveTime')?.errors?.required"
+              jhiTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              [hidden]="!editForm.get('effectiveTime')?.errors?.number"
+              jhiTranslate="entity.validation.number"
+            >
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.pause" for="field_pause">Pause</label>
+          <input type="number" class="form-control" name="pause" id="field_pause" data-cy="pause" formControlName="pause" />
+          <div *ngIf="editForm.get('pause')!.invalid && (editForm.get('pause')!.dirty || editForm.get('pause')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('pause')?.errors?.required" jhiTranslate="entity.validation.required">
+              This field is required.
+            </small>
+            <small class="form-text text-danger" [hidden]="!editForm.get('pause')?.errors?.number" jhiTranslate="entity.validation.number">
+              This field should be a number.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.description" for="field_description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+          <div *ngIf="editForm.get('description')!.invalid && (editForm.get('description')!.dirty || editForm.get('description')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('description')?.errors?.required"
+              jhiTranslate="entity.validation.required"
+            >
+              This field is required.
+            </small>
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('description')?.errors?.maxlength"
+              jhiTranslate="entity.validation.maxlength"
+              [translateValues]="{ max: 1000 }"
+            >
+              This field cannot be longer than 1000 characters.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.editedFactor" for="field_editedFactor"
+            >Edited Factor</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="editedFactor"
+            id="field_editedFactor"
+            data-cy="editedFactor"
+            formControlName="editedFactor"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.editedConstant" for="field_editedConstant"
+            >Edited Constant</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="editedConstant"
+            id="field_editedConstant"
+            data-cy="editedConstant"
+            formControlName="editedConstant"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.timesheet" for="field_timesheet">Timesheet</label>
+          <select class="form-control" id="field_timesheet" data-cy="timesheet" name="timesheet" formControlName="timesheet">
+            <option *ngIf="!editForm.get('timesheet')!.value" [ngValue]="null" selected></option>
+            <option
+              [ngValue]="timesheetOption.id === editForm.get('timesheet')!.value?.id ? editForm.get('timesheet')!.value : timesheetOption"
+              *ngFor="let timesheetOption of timesheetsSharedCollection; trackBy: trackTimesheetById"
+            >
+              {{ timesheetOption.id }}
+            </option>
+          </select>
+        </div>
+        <div *ngIf="editForm.get(['timesheet'])!.invalid && (editForm.get(['timesheet'])!.dirty || editForm.get(['timesheet'])!.touched)">
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get(['timesheet'])?.errors?.required"
+            jhiTranslate="entity.validation.required"
+          >
+            This field is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.project" for="field_project">Project</label>
+          <select class="form-control" id="field_project" data-cy="project" name="project" formControlName="project">
+            <option *ngIf="!editForm.get('project')!.value" [ngValue]="null" selected></option>
+            <option
+              [ngValue]="
+                timesheetProjectOption.id === editForm.get('project')!.value?.id ? editForm.get('project')!.value : timesheetProjectOption
+              "
+              *ngFor="let timesheetProjectOption of timesheetProjectsSharedCollection; trackBy: trackTimesheetProjectById"
+            >
+              {{ timesheetProjectOption.id }}
+            </option>
+          </select>
+        </div>
+        <div *ngIf="editForm.get(['project'])!.invalid && (editForm.get(['project'])!.dirty || editForm.get(['project'])!.touched)">
+          <small
+            class="form-text text-danger"
+            *ngIf="editForm.get(['project'])?.errors?.required"
+            jhiTranslate="entity.validation.required"
+          >
+            This field is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTime.task" for="field_task">Task</label>
+          <select class="form-control" id="field_task" data-cy="task" name="task" formControlName="task">
+            <option *ngIf="!editForm.get('task')!.value" [ngValue]="null" selected></option>
+            <option
+              [ngValue]="timesheetTaskOption.id === editForm.get('task')!.value?.id ? editForm.get('task')!.value : timesheetTaskOption"
+              *ngFor="let timesheetTaskOption of timesheetTasksSharedCollection; trackBy: trackTimesheetTaskById"
+            >
+              {{ timesheetTaskOption.id }}
+            </option>
+          </select>
+        </div>
+        <div *ngIf="editForm.get(['task'])!.invalid && (editForm.get(['task'])!.dirty || editForm.get(['task'])!.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get(['task'])?.errors?.required" jhiTranslate="entity.validation.required">
+            This field is required.
+          </small>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

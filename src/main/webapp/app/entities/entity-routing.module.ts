@@ -1,5 +1,5 @@
-import {NgModule} from '@angular/core';
-import {RouterModule} from '@angular/router';
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   imports: [
@@ -123,6 +123,36 @@ import {RouterModule} from '@angular/router';
         path: 'broadcast-message-text',
         data: { pageTitle: 'autocutApp.broadcastMessageText.home.title' },
         loadChildren: () => import('./broadcast-message-text/broadcast-message-text.module').then(m => m.BroadcastMessageTextModule),
+      },
+      {
+        path: 'timesheet',
+        data: { pageTitle: 'autocutApp.timesheet.home.title' },
+        loadChildren: () => import('./timesheet/timesheet.module').then(m => m.TimesheetModule),
+      },
+      {
+        path: 'timesheet-time',
+        data: { pageTitle: 'autocutApp.timesheetTime.home.title' },
+        loadChildren: () => import('./timesheet-time/timesheet-time.module').then(m => m.TimesheetTimeModule),
+      },
+      {
+        path: 'timesheet-timer',
+        data: { pageTitle: 'autocutApp.timesheetTimer.home.title' },
+        loadChildren: () => import('./timesheet-timer/timesheet-timer.module').then(m => m.TimesheetTimerModule),
+      },
+      {
+        path: 'timesheet-task',
+        data: { pageTitle: 'autocutApp.timesheetTask.home.title' },
+        loadChildren: () => import('./timesheet-task/timesheet-task.module').then(m => m.TimesheetTaskModule),
+      },
+      {
+        path: 'timesheet-project',
+        data: { pageTitle: 'autocutApp.timesheetProject.home.title' },
+        loadChildren: () => import('./timesheet-project/timesheet-project.module').then(m => m.TimesheetProjectModule),
+      },
+      {
+        path: 'timesheet-project-member',
+        data: { pageTitle: 'autocutApp.timesheetProjectMember.home.title' },
+        loadChildren: () => import('./timesheet-project-member/timesheet-project-member.module').then(m => m.TimesheetProjectMemberModule),
       },
       /* jhipster-needle-add-entity-route - JHipster will add entity modules routes here */
     ]),

@@ -1,0 +1,108 @@
+<div>
+  <h2 id="page-heading" data-cy="TimesheetTimeHeading">
+    <span jhiTranslate="autocutApp.timesheetTime.home.title">Timesheet Times</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="autocutApp.timesheetTime.home.refreshListLabel">Refresh List</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-timesheet-time"
+        [routerLink]="['/timesheet-time/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="autocutApp.timesheetTime.home.createLabel"> Create a new Timesheet Time </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="timesheetTimes?.length === 0">
+    <span jhiTranslate="autocutApp.timesheetTime.home.notFound">No timesheetTimes found</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="timesheetTimes && timesheetTimes.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr>
+          <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.start">Start</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.end">End</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.effectiveTime">Effective Time</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.pause">Pause</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.description">Description</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.editedFactor">Edited Factor</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.editedConstant">Edited Constant</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.timesheet">Timesheet</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.project">Project</span></th>
+          <th scope="col"><span jhiTranslate="autocutApp.timesheetTime.task">Task</span></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let timesheetTime of timesheetTimes; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/timesheet-time', timesheetTime.id, 'view']">{{ timesheetTime.id }}</a>
+          </td>
+          <td>{{ timesheetTime.start | formatMediumDatetime }}</td>
+          <td>{{ timesheetTime.end | formatMediumDatetime }}</td>
+          <td>{{ timesheetTime.effectiveTime }}</td>
+          <td>{{ timesheetTime.pause }}</td>
+          <td>{{ timesheetTime.description }}</td>
+          <td>{{ timesheetTime.editedFactor }}</td>
+          <td>{{ timesheetTime.editedConstant }}</td>
+          <td>
+            <div *ngIf="timesheetTime.timesheet">
+              <a [routerLink]="['/timesheet', timesheetTime.timesheet?.id, 'view']">{{ timesheetTime.timesheet?.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="timesheetTime.project">
+              <a [routerLink]="['/timesheet-project', timesheetTime.project?.id, 'view']">{{ timesheetTime.project?.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="timesheetTime.task">
+              <a [routerLink]="['/timesheet-task', timesheetTime.task?.id, 'view']">{{ timesheetTime.task?.id }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/timesheet-time', timesheetTime.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/timesheet-time', timesheetTime.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(timesheetTime)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

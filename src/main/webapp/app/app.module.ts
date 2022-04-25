@@ -30,6 +30,8 @@ import { MatPaginatorIntl } from '@angular/material/paginator';
 import { PaginatorIntlService } from 'app/shared/pagination/paginator-intl.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxMaskModule } from 'ngx-mask';
+import { MtxDayjsDatetimeModule } from './shared/mtx/dayjs-datetime.module';
+import { MatDayjsDateModule } from './shared/material/dayjs-date.module';
 
 @NgModule({
   imports: [
@@ -44,6 +46,8 @@ import { NgxMaskModule } from 'ngx-mask';
     TranslationModule,
 
     // Autocut
+    MatDayjsDateModule,
+    MtxDayjsDatetimeModule,
     BrowserAnimationsModule,
     NgxMaskModule.forRoot(),
   ],

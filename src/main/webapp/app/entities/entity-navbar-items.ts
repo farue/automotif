@@ -119,4 +119,34 @@ export const EntityNavbarItems = [
     route: 'broadcast-message-text',
     translationKey: 'global.menu.entities.broadcastMessageText',
   },
+  {
+    name: 'Timesheet',
+    route: 'timesheet',
+    translationKey: 'global.menu.entities.timesheet',
+  },
+  {
+    name: 'TimesheetTime',
+    route: 'timesheet-time',
+    translationKey: 'global.menu.entities.timesheetTime',
+  },
+  {
+    name: 'TimesheetTimer',
+    route: 'timesheet-timer',
+    translationKey: 'global.menu.entities.timesheetTimer',
+  },
+  {
+    name: 'TimesheetTask',
+    route: 'timesheet-task',
+    translationKey: 'global.menu.entities.timesheetTask',
+  },
+  {
+    name: 'TimesheetProject',
+    route: 'timesheet-project',
+    translationKey: 'global.menu.entities.timesheetProject',
+  },
+  {
+    name: 'TimesheetProjectMember',
+    route: 'timesheet-project-member',
+    translationKey: 'global.menu.entities.timesheetProjectMember',
+  },
 ];

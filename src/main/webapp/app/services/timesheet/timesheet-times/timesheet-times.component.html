@@ -1,0 +1,110 @@
+<jhi-container width="full">
+  <div fxLayout="row" fxLayoutAlign="space-between">
+    <mat-form-field>
+      <mat-label>Filter (not working yet)</mat-label>
+      <input matInput />
+    </mat-form-field>
+
+    <div fxFlexAlign="center">
+      <button mat-flat-button color="primary" [routerLink]="'new'"><mat-icon>add</mat-icon></button>
+    </div>
+  </div>
+
+  <div style="overflow-x: auto">
+    <table mat-table [dataSource]="times" multiTemplateDataRows class="w-100">
+      <ng-container matColumnDef="project">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Project</th>
+        <td mat-cell class="px-2" *matCellDef="let element">{{ element.project?.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="task">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Task</th>
+        <td mat-cell class="px-2" *matCellDef="let element">{{ element.task?.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="startDate">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Start</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.start | i18nDate: undefined:'L' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="start">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Start</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.start | i18nDate: undefined:'L LT' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="end">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>End</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.end | i18nDate: undefined:'L LT' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="pause">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Pause</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.pause * 1000 | i18nDuration }} h</td>
+      </ng-container>
+
+      <ng-container matColumnDef="worked">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Worked</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ calculateWorkedDuration(element) | i18nDuration }} h</td>
+      </ng-container>
+
+      <ng-container matColumnDef="factor">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Factor</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.task?.factor }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="constant">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Constant</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.task?.constant * 1000 | i18nDuration }} h</td>
+      </ng-container>
+
+      <ng-container matColumnDef="effectiveTime">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Time</th>
+        <td mat-cell class="text-nowrap px-2" *matCellDef="let element">{{ element.effectiveTime * 1000 | i18nDuration }} h</td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Description</th>
+        <td mat-cell class="px-2" *matCellDef="let element">{{ element.description }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="edit">
+        <th mat-header-cell class="pl-2 min-width" *matHeaderCellDef></th>
+        <td mat-cell class="pl-2 min-width" *matCellDef="let element">
+          <button mat-icon-button>
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="delete">
+        <th mat-header-cell class="pr-2 min-width" *matHeaderCellDef></th>
+        <td mat-cell class="pr-2 min-width" *matCellDef="let element">
+          <button mat-icon-button (click)="onDelete(element)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="expanded">
+        <td mat-cell *matCellDef="let element" [attr.colspan]="columns.length">
+          <div class="times-detail" [@detailExpand]="element === expandedElement ? 'expanded' : 'collapsed'">asdf</div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns; sticky: true"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: columns"
+        class="times-row"
+        (click)="expandedElement = expandedElement === row ? null : row"
+      ></tr>
+    </table>
+  </div>
+</jhi-container>
+
+<mat-paginator
+  (page)="onPageEvent($event)"
+  [length]="totalItems"
+  [pageSize]="itemsPerPage"
+  [pageSizeOptions]="pageSizeOptions"
+></mat-paginator>

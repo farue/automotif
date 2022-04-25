@@ -1,0 +1,16 @@
+.min-width {
+  width: 40px;
+}
+
+tr.times-detail-row {
+  height: 0;
+}
+
+tr.times-row:not(.times-expanded-row):hover {
+  background: whitesmoke;
+}
+
+.fab-action-button {
+  position: fixed;
+  right: 15px;
+}

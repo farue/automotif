@@ -1,0 +1,55 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="timesheetProject">
+      <h2 data-cy="timesheetProjectDetailsHeading">
+        <span jhiTranslate="autocutApp.timesheetProject.detail.title">Timesheet Project</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ timesheetProject.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProject.name">Name</span></dt>
+        <dd>
+          <span>{{ timesheetProject.name }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProject.start">Start</span></dt>
+        <dd>
+          <span>{{ timesheetProject.start | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProject.end">End</span></dt>
+        <dd>
+          <span>{{ timesheetProject.end | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProject.owner">Owner</span></dt>
+        <dd>
+          <div *ngIf="timesheetProject.owner">
+            <a [routerLink]="['/tenant', timesheetProject.owner?.id, 'view']">{{ timesheetProject.owner?.id }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProject.tasks">Tasks</span></dt>
+        <dd>
+          <span *ngFor="let tasks of timesheetProject.tasks; let last = last">
+            <a [routerLink]="['/timesheet-task', tasks?.id, 'view']">{{ tasks.id }}</a
+            >{{ last ? '' : ', ' }}
+          </span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/timesheet-project', timesheetProject.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

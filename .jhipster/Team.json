@@ -1,0 +1,32 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192413",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "team",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Team",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "teamMembership",
+      "otherEntityRelationshipName": "team",
+      "relationshipName": "teamMembership",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "service": "no"
+}

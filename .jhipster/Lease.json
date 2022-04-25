@@ -1,0 +1,60 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192406",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "lease",
+  "fields": [
+    {
+      "fieldName": "nr",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "start",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "end",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "blocked",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "pictureContract",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Lease",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "tenant",
+      "otherEntityRelationshipName": "lease",
+      "relationshipName": "tenants",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "transactionBook",
+      "otherEntityRelationshipName": "lease",
+      "ownerSide": true,
+      "relationshipName": "transactionBook",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "apartment",
+      "otherEntityRelationshipName": "leases",
+      "relationshipName": "apartment",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

@@ -16,6 +16,8 @@ import { MaterialModule } from './material.module';
 import { I18nPipe } from './pipes/i18n.pipe';
 import { I18nDatePipe } from './pipes/i18n-date.pipe';
 import { I18nCurrencyPipe } from './pipes/i18n-currency.pipe';
+import { I18nDurationPipe } from './pipes/i18n-duration.pipe';
+import { ContainerComponent } from './container/container.component';
 
 @NgModule({
   imports: [SharedLibsModule, MaterialModule],
@@ -35,6 +37,8 @@ import { I18nCurrencyPipe } from './pipes/i18n-currency.pipe';
     I18nPipe,
     I18nDatePipe,
     I18nCurrencyPipe,
+    I18nDurationPipe,
+    ContainerComponent,
   ],
   exports: [
     SharedLibsModule,
@@ -54,6 +58,8 @@ import { I18nCurrencyPipe } from './pipes/i18n-currency.pipe';
     I18nPipe,
     I18nDatePipe,
     I18nCurrencyPipe,
+    I18nDurationPipe,
+    ContainerComponent,
   ],
 })
 export class SharedModule {}

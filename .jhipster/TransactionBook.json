@@ -1,0 +1,46 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192416",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "transaction_book",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "TransactionBookType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CASH,REVENUE,DEPOSIT"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "TransactionBook",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "internalTransaction",
+      "otherEntityRelationshipName": "transactionBook",
+      "relationshipName": "iTransaction",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "bankTransaction",
+      "otherEntityRelationshipName": "transactionBook",
+      "relationshipName": "bTransaction",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "lease",
+      "otherEntityRelationshipName": "transactionBook",
+      "ownerSide": false,
+      "relationshipName": "lease",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "serviceClass"
+}

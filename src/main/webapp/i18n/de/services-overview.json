@@ -1,5 +1,6 @@
 {
   "services-overview": {
+    "title": "Services",
     "washing-system": {
       "title": "Waschsystem",
       "subtitle": "Schalte bequem die Waschmaschinen und Trockner frei."
@@ -11,6 +12,10 @@
     "internet": {
       "title": "Internet",
       "subtitle": "Überprüfe deinen Internetstatus und finde Hilfe bei der Einrichtung und Fehlerbehandlung."
+    },
+    "timesheet": {
+      "title": "Zeiterfassung",
+      "subtitle": "Buche deine Zeiten, die du für Arbeiten im und ums Wohnheim herum investiert hast."
     }
   }
 }

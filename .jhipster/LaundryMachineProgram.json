@@ -1,0 +1,36 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192423",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "wash_machine_program",
+  "fields": [
+    {
+      "fieldName": "time",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "LaundryMachineProgram",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "laundryProgram",
+      "otherEntityRelationshipName": "laundryMachineProgram",
+      "relationshipName": "program",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "laundryMachine",
+      "otherEntityRelationshipName": "programs",
+      "relationshipName": "machine",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "service": "no"
+}

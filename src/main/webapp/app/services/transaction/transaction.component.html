@@ -46,6 +46,7 @@
     <jhi-transaction-cell *ngFor="let transaction of result.transactions!" [transaction]="transaction"></jhi-transaction-cell>
     <mat-paginator
       (page)="onPageEvent($event)"
+      [pageIndex]="page"
       [length]="totalItems"
       [pageSize]="itemsPerPage"
       [pageSizeOptions]="pageSizeOptions"

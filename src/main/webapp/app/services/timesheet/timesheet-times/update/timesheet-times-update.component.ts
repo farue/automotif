@@ -1,0 +1,326 @@
+import { Component, OnInit } from '@angular/core';
+import dayjs from 'dayjs/esm';
+import { MediaService } from '../../../../shared/service/media.service';
+import { filter } from 'rxjs';
+import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
+import { distinctUntilChanged, finalize, map, switchMap, tap } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { ITimesheet } from '../../../../entities/timesheet/timesheet.model';
+import { isEqual } from 'lodash-es';
+import { TimesheetService } from '../../timesheet.service';
+import { ITimesheetProject } from '../../../../entities/timesheet-project/timesheet-project.model';
+import { ITimesheetTask } from '../../../../entities/timesheet-task/timesheet-task.model';
+import { isPresent } from '../../../../core/util/operators';
+import { ITimesheetTime } from '../../../../entities/timesheet-time/timesheet-time.model';
+
+enum FormProperties {
+  PROJECT = 'project',
+  TASK = 'task',
+  START = 'start',
+  END = 'end',
+  PAUSE = 'pause',
+  FACTOR = 'factor',
+  CONSTANT = 'constant',
+  DESCRIPTION = 'description',
+}
+
+enum TimespanFormProperties {
+  HOURS = 'hours',
+  MINUTES = 'minutes',
+}
+
+@Component({
+  selector: 'jhi-update',
+  templateUrl: './timesheet-times-update.component.html',
+  styleUrls: ['./timesheet-times-update.component.scss'],
+})
+export class TimesheetTimesUpdateComponent implements OnInit {
+  private readonly defaultConstant = 0;
+  private readonly defaultFactor = 1;
+  private readonly maxAllowedTime = 24 * 60 * 60; // 1 day
+
+  mobileMode$ = this.mediaService.isXs$;
+  error = false;
+  errorTimeInvalid = false;
+  loading = false;
+  noProjects = false;
+
+  FormProperties = FormProperties;
+  TimespanFormProperties = TimespanFormProperties;
+
+  formGroup = this.fb.group({
+    [FormProperties.PROJECT]: [null, Validators.required],
+    [FormProperties.TASK]: [null, Validators.required],
+    [FormProperties.START]: [null, Validators.required],
+    [FormProperties.END]: [null, Validators.required],
+    [FormProperties.PAUSE]: this.fb.group({
+      [TimespanFormProperties.HOURS]: [0, Validators.required],
+      [TimespanFormProperties.MINUTES]: [0, Validators.required],
+    }),
+
+    [FormProperties.FACTOR]: [this.defaultFactor, Validators.required],
+    [FormProperties.CONSTANT]: this.fb.group({
+      [TimespanFormProperties.HOURS]: [0, Validators.required],
+      [TimespanFormProperties.MINUTES]: [0, Validators.required],
+    }),
+    [FormProperties.DESCRIPTION]: ['', Validators.required],
+  });
+
+  timesheet?: ITimesheet;
+  projects: ITimesheetProject[] = [];
+  tasks: ITimesheetTask[] = [];
+  descriptions: string[] = [];
+
+  constructor(
+    private timesheetService: TimesheetService,
+    private fb: FormBuilder,
+    private mediaService: MediaService,
+    private activatedRoute: ActivatedRoute
+  ) {}
+
+  ngOnInit(): void {
+    this.setDefaults();
+
+    const now = dayjs();
+    this.formGroup.get(FormProperties.START)!.setValue(now.subtract(30, 'm'));
+    this.formGroup.get(FormProperties.END)!.setValue(now);
+
+    this.formGroup
+      .get(FormProperties.PROJECT)!
+      .valueChanges.pipe(
+        filter(isPresent),
+        switchMap(project => this.timesheetService.getTimesheetProjectTasks(this.timesheet!, project)),
+        tap(tasks => {
+          this.tasks = tasks;
+          if (tasks.length > 0) {
+            this.formGroup.get(FormProperties.TASK)!.setValue(tasks[0]);
+          }
+        })
+      )
+      .subscribe();
+    this.formGroup
+      .get(FormProperties.PROJECT)!
+      .valueChanges.pipe(
+        filter(isPresent),
+        switchMap(project => this.timesheetService.getDescriptions(this.timesheet!, project)),
+        tap(descriptions => {
+          this.descriptions = descriptions;
+        })
+      )
+      .subscribe();
+
+    this.formGroup
+      .get(FormProperties.TASK)!
+      .valueChanges.pipe(tap((task: ITimesheetTask | null) => this.updatePropertiesBasedOnTask(task)))
+      .subscribe();
+
+    this.activatedRoute.data
+      .pipe(
+        distinctUntilChanged(isEqual),
+        map(({ timesheet }) => timesheet as ITimesheet | undefined),
+        tap(timesheet => {
+          this.timesheet = timesheet;
+        }),
+        filter(isPresent),
+        switchMap(timesheet => this.timesheetService.getTimesheetProjects(timesheet)),
+        tap(projects => {
+          this.projects = projects;
+        }),
+        tap(projects => {
+          if (projects.length === 0) {
+            this.noProjects = true;
+          }
+          if (projects.length > 0) {
+            this.formGroup.get(FormProperties.PROJECT)!.setValue(projects[0]);
+          }
+        })
+      )
+      .subscribe();
+  }
+
+  get datetimeInputPattern(): string {
+    const localeData = dayjs.localeData();
+    return `${localeData.longDateFormat('L')} ${localeData.longDateFormat('LT')}`;
+  }
+
+  get constantVisible(): boolean {
+    return this.constantDuration !== this.defaultConstant;
+  }
+
+  get factorVisible(): boolean {
+    const factorValue = this.formGroup.get(FormProperties.FACTOR)!.value;
+    return factorValue !== this.defaultFactor && factorValue !== 0;
+  }
+
+  get pauseDuration(): number {
+    const pauseControl = this.formGroup.get(FormProperties.PAUSE)!;
+    return this.getTimespanDuration(pauseControl);
+  }
+
+  get constantDuration(): number {
+    const constantControl = this.formGroup.get(FormProperties.CONSTANT)!;
+    return this.getTimespanDuration(constantControl);
+  }
+
+  getTimespanDuration(control: AbstractControl): number {
+    const hours = control.get(TimespanFormProperties.HOURS)!.value as number;
+    const minutes = control.get(TimespanFormProperties.MINUTES)!.value as number;
+    return (hours * 60 + minutes) * 60;
+  }
+
+  displayProject(project: ITimesheetProject | null): string {
+    if (!project) {
+      return '';
+    }
+    return project.name ?? `Project ${String(project.id!)}`;
+  }
+
+  displayTask(task: ITimesheetTask | null): string {
+    if (!task) {
+      return '';
+    }
+    return task.name ?? `Task ${String(task.id!)}`;
+  }
+
+  calculateEffectiveTime(): number {
+    const time = this.mapToTimesheetTime();
+    const task = time.task;
+    if (task) {
+      const factor = time.editedFactor != null ? time.editedFactor : task.factor!;
+      const constant = time.editedConstant != null ? time.editedConstant : task.constant!;
+      if (factor === 0) {
+        return constant;
+      }
+      if (time.start != null && time.end != null) {
+        const diff = time.end.diff(time.start, 's');
+        const pause = time.pause ?? 0;
+        const workedTime = diff - pause;
+        const effectiveTime = workedTime * factor + constant;
+        return effectiveTime > 0 ? effectiveTime : 0;
+      }
+    }
+    return 0;
+  }
+
+  onCancel(): void {
+    this.previousState();
+  }
+
+  onSave(): void {
+    this.error = false;
+    this.errorTimeInvalid = false;
+    this.loading = true;
+    if (this.timesheet) {
+      const time = this.mapToTimesheetTime();
+      const effectiveTime = this.calculateEffectiveTime();
+      if (!this.isEffectiveTimeValid(effectiveTime)) {
+        this.errorTimeInvalid = true;
+        this.loading = false;
+        return;
+      }
+      this.timesheetService
+        .createTimesheetTime(this.timesheet, time)
+        .pipe(
+          finalize(() => {
+            this.loading = false;
+          })
+        )
+        .subscribe({
+          next: () => {
+            this.previousState();
+          },
+          error: () => {
+            this.error = true;
+          },
+        });
+    }
+  }
+
+  previousState(): void {
+    window.history.back();
+  }
+
+  private isEffectiveTimeValid(effectiveTime: number): boolean {
+    return effectiveTime > 0 && effectiveTime <= this.maxAllowedTime;
+  }
+
+  private mapToTimesheetTime(): ITimesheetTime {
+    const task: ITimesheetTask | null = this.formGroup.get(FormProperties.TASK)!.value;
+    let editedFactor: number | null = null;
+    if (task?.factorEditable) {
+      const factorValue = this.formGroup.get(FormProperties.FACTOR)!.value as number;
+      if (task.factor !== factorValue) {
+        editedFactor = factorValue;
+      }
+    }
+    let editedConstant: number | null = null;
+    if (task?.constantEditable) {
+      const constantValue = this.constantDuration;
+      if (task.constant !== constantValue) {
+        editedConstant = constantValue;
+      }
+    }
+    return {
+      start: this.formGroup.get(FormProperties.START)!.value,
+      end: this.formGroup.get(FormProperties.END)!.value,
+      pause: this.pauseDuration,
+      description: this.formGroup.get(FormProperties.DESCRIPTION)!.value,
+      editedFactor,
+      editedConstant,
+      task: task ?? undefined,
+      project: this.formGroup.get(FormProperties.PROJECT)!.value,
+    };
+  }
+
+  private updatePropertiesBasedOnTask(task: ITimesheetTask | null): void {
+    if (task) {
+      this.formGroup.get(FormProperties.FACTOR)!.setValue(task.factor ?? this.defaultFactor);
+      if (task.factorEditable) {
+        this.formGroup.get(FormProperties.FACTOR)!.enable();
+      } else {
+        this.formGroup.get(FormProperties.FACTOR)!.disable();
+      }
+
+      const constantDuration = dayjs.duration((task.constant ?? this.defaultConstant) * 1000);
+      this.formGroup.get(FormProperties.CONSTANT)!.patchValue({ hours: constantDuration.hours(), minutes: constantDuration.minutes() });
+      if (task.constantEditable) {
+        this.formGroup.get(FormProperties.CONSTANT)!.enable();
+      } else {
+        this.formGroup.get(FormProperties.CONSTANT)!.disable();
+      }
+
+      if (task.factor === 0) {
+        this.formGroup.get(FormProperties.END)!.setValue(null);
+        this.formGroup.get(FormProperties.END)!.disable();
+      } else {
+        if (this.formGroup.get(FormProperties.END)!.disabled) {
+          this.setEndValue();
+          this.formGroup.get(FormProperties.END)!.enable();
+        }
+      }
+
+      if (task.defaultTimespan != null) {
+        this.setEndValue(task.defaultTimespan);
+      }
+    } else {
+      this.setDefaults();
+      this.setEndValue();
+    }
+  }
+
+  private setDefaults(): void {
+    this.formGroup.get(FormProperties.FACTOR)!.setValue(this.defaultFactor);
+    this.formGroup.get(FormProperties.FACTOR)!.disable();
+    const constantDuration = dayjs.duration(this.defaultConstant * 1000);
+    this.formGroup.get(FormProperties.CONSTANT)!.patchValue({ hours: constantDuration.hours(), minutes: constantDuration.minutes() });
+    this.formGroup.get(FormProperties.CONSTANT)!.disable();
+    this.formGroup.get(FormProperties.END)!.enable();
+  }
+
+  private setEndValue(timespanInSeconds = 30 * 60): void {
+    const startTime = this.formGroup.get(FormProperties.START)!.value as dayjs.Dayjs | null;
+    if (startTime) {
+      this.formGroup.get(FormProperties.END)!.setValue(startTime.add(timespanInSeconds, 's'));
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "autocutApp": {
+    "timesheetTime": {
+      "home": {
+        "title": "Timesheet Times",
+        "refreshListLabel": "Liste aktualisieren",
+        "createLabel": "Timesheet Time erstellen",
+        "createOrEditLabel": "Timesheet Time erstellen oder bearbeiten",
+        "notFound": "Keine Timesheet Times gefunden"
+      },
+      "created": "Timesheet Time erstellt mit ID {{ param }}",
+      "updated": "Timesheet Time aktualisiert mit ID {{ param }}",
+      "deleted": "Timesheet Time gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Timesheet Time {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Timesheet Time"
+      },
+      "id": "ID",
+      "start": "Start",
+      "end": "End",
+      "effectiveTime": "Effective Time",
+      "pause": "Pause",
+      "description": "Description",
+      "editedFactor": "Edited Factor",
+      "editedConstant": "Edited Constant",
+      "timesheet": "Timesheet",
+      "project": "Project",
+      "task": "Task"
+    }
+  }
+}

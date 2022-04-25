@@ -6,6 +6,6 @@ export const TRANSACTION_ROUTE: Route = {
   path: '',
   component: TransactionComponent,
   data: {
-    pageTitle: 'transaction.title',
+    pageTitle: 'services-overview.transactions.title',
   },
 };

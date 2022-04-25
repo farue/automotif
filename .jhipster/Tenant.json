@@ -1,0 +1,55 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192405",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "tenant",
+  "fields": [
+    {
+      "fieldName": "firstName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "pictureId",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image"
+    },
+    {
+      "fieldName": "verified",
+      "fieldType": "Boolean"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Tenant",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "otherEntityRelationshipName": "tenant",
+      "ownerSide": true,
+      "relationshipName": "user",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "securityPolicy",
+      "otherEntityRelationshipName": "tenant",
+      "relationshipName": "securityPolicies",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "lease",
+      "otherEntityRelationshipName": "tenants",
+      "relationshipName": "lease",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

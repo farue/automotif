@@ -1,5 +1,4 @@
-jest.mock('app/core/auth/account.service');
-
+import { DateAdapter, NativeDateAdapter } from '@angular/material/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NavigationEnd, NavigationStart, Router, RouterEvent } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -9,6 +8,9 @@ import { LangChangeEvent, TranslateModule, TranslateService } from '@ngx-transla
 import { AccountService } from 'app/core/auth/account.service';
 
 import { MainComponent } from './main.component';
+import { DatetimeAdapter, NativeDatetimeAdapter } from '@ng-matero/extensions/core';
+
+jest.mock('app/core/auth/account.service');
 
 describe('MainComponent', () => {
   let comp: MainComponent;
@@ -35,6 +37,8 @@ describe('MainComponent', () => {
             provide: Router,
             useClass: MockRouter,
           },
+          { provide: DateAdapter, useClass: NativeDateAdapter },
+          { provide: DatetimeAdapter, useClass: NativeDatetimeAdapter },
         ],
       })
         .overrideTemplate(MainComponent, '')
