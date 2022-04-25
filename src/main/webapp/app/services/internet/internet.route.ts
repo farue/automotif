@@ -5,6 +5,6 @@ export const INTERNET_ROUTE: Route = {
   path: '',
   component: InternetComponent,
   data: {
-    pageTitle: 'internet.title',
+    pageTitle: 'services-overview.internet.title',
   },
 };

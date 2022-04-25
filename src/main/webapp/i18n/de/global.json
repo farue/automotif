@@ -45,6 +45,12 @@
         "laundryProgram": "Laundry Program",
         "broadcastMessage": "Broadcast Message",
         "broadcastMessageText": "Broadcast Message Text",
+        "timesheet": "Timesheet",
+        "timesheetTime": "Timesheet Time",
+        "timesheetTimer": "Timesheet Timer",
+        "timesheetTask": "Timesheet Task",
+        "timesheetProject": "Timesheet Project",
+        "timesheetProjectMember": "Timesheet Project Member",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {

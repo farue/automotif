@@ -20,6 +20,10 @@ import { RouterModule } from '@angular/router';
         path: 'internet',
         loadChildren: () => import('./internet/internet-routing.module').then(m => m.InternetRoutingModule),
       },
+      {
+        path: 'timesheet',
+        loadChildren: () => import('./timesheet/route/timesheet-routing.module').then(m => m.TimesheetRoutingModule),
+      },
     ]),
   ],
 })

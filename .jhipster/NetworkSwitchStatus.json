@@ -1,0 +1,51 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192411",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "network_switch_status",
+  "fields": [
+    {
+      "fieldName": "port",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "vlan",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "speed",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "NetworkSwitchStatus",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "networkSwitch",
+      "otherEntityRelationshipName": "networkSwitchStatus",
+      "relationshipName": "networkSwitch",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceClass"
+}

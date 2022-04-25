@@ -1,0 +1,52 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="timesheetProjectMember">
+      <h2 data-cy="timesheetProjectMemberDetailsHeading">
+        <span jhiTranslate="autocutApp.timesheetProjectMember.detail.title">Timesheet Project Member</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ timesheetProjectMember.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.start">Start</span></dt>
+        <dd>
+          <span>{{ timesheetProjectMember.start | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.end">End</span></dt>
+        <dd>
+          <span>{{ timesheetProjectMember.end | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.project">Project</span></dt>
+        <dd>
+          <div *ngIf="timesheetProjectMember.project">
+            <a [routerLink]="['/timesheet-project', timesheetProjectMember.project?.id, 'view']">{{
+              timesheetProjectMember.project?.id
+            }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.timesheet">Timesheet</span></dt>
+        <dd>
+          <div *ngIf="timesheetProjectMember.timesheet">
+            <a [routerLink]="['/timesheet', timesheetProjectMember.timesheet?.id, 'view']">{{ timesheetProjectMember.timesheet?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/timesheet-project-member', timesheetProjectMember.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

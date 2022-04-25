@@ -19,19 +19,6 @@ module.exports = async (config, options, targetOptions) => {
     files: { include: ['*.json'] },
   });
 
-  // PLUGINS
-  if (config.mode === 'development') {
-    config.plugins.push(
-      new ESLintPlugin({
-        extensions: ['js', 'ts'],
-      }),
-      new WebpackNotifierPlugin({
-        title: 'Automotif',
-        contentImage: path.join(__dirname, 'logo-jhipster.png'),
-      })
-    );
-  }
-
   // configuring proxy for back end service
   const tls = Boolean(config.devServer && config.devServer.https);
   if (config.devServer) {

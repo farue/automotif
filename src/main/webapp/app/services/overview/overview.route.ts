@@ -6,6 +6,6 @@ export const OVERVIEW_ROUTE: Route = {
   path: '',
   component: OverviewComponent,
   data: {
-    pageTitle: 'overview.title',
+    pageTitle: 'services-overview.title',
   },
 };

@@ -1,0 +1,27 @@
+{
+  "autocutApp": {
+    "timesheetTimer": {
+      "home": {
+        "title": "Timesheet Timers",
+        "refreshListLabel": "Liste aktualisieren",
+        "createLabel": "Timesheet Timer erstellen",
+        "createOrEditLabel": "Timesheet Timer erstellen oder bearbeiten",
+        "notFound": "Keine Timesheet Timers gefunden"
+      },
+      "created": "Timesheet Timer erstellt mit ID {{ param }}",
+      "updated": "Timesheet Timer aktualisiert mit ID {{ param }}",
+      "deleted": "Timesheet Timer gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Timesheet Timer {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Timesheet Timer"
+      },
+      "id": "ID",
+      "start": "Start",
+      "pauseStart": "Pause Start",
+      "pause": "Pause",
+      "timesheet": "Timesheet"
+    }
+  }
+}

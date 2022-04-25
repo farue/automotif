@@ -1,0 +1,58 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192424",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "wash_history",
+  "fields": [
+    {
+      "fieldName": "usingDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "reservationDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "lastModifiedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "WashHistoryStatus",
+      "fieldValues": "OPEN,EXPIRED,COMPLETED,CANCELLED_BY_USER,CANCELLED_BY_SYSTEM"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "WashHistory",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "tenant",
+      "otherEntityRelationshipName": "washHistory",
+      "relationshipName": "reservationTenant",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "tenant",
+      "otherEntityRelationshipName": "washHistory",
+      "relationshipName": "usingTenant",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "laundryMachine",
+      "otherEntityRelationshipName": "washHistory",
+      "relationshipName": "machine",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "laundryMachineProgram",
+      "otherEntityRelationshipName": "washHistory",
+      "relationshipName": "program",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "no"
+}

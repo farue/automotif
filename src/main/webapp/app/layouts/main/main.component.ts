@@ -5,6 +5,8 @@ import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import dayjs from 'dayjs/esm';
 
 import { AccountService } from 'app/core/auth/account.service';
+import { DatetimeAdapter } from '@ng-matero/extensions/core';
+import { DateAdapter } from '@angular/material/core';
 
 @Component({
   selector: 'jhi-main',
@@ -18,6 +20,8 @@ export class MainComponent implements OnInit {
     private titleService: Title,
     private router: Router,
     private translateService: TranslateService,
+    private dateAdapter: DateAdapter<unknown>,
+    private datetimeAdapter: DatetimeAdapter<unknown>,
     rootRenderer: RendererFactory2
   ) {
     this.renderer = rootRenderer.createRenderer(document.querySelector('html'), null);
@@ -36,6 +40,8 @@ export class MainComponent implements OnInit {
     this.translateService.onLangChange.subscribe((langChangeEvent: LangChangeEvent) => {
       this.updateTitle();
       dayjs.locale(langChangeEvent.lang);
+      this.dateAdapter.setLocale(langChangeEvent.lang);
+      this.datetimeAdapter.setLocale(langChangeEvent.lang);
       this.renderer.setAttribute(document.querySelector('html'), 'lang', langChangeEvent.lang);
     });
   }

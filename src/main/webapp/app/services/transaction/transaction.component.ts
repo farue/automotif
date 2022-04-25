@@ -1,27 +1,35 @@
-import { Component, OnInit } from '@angular/core';
-import { PAGE_SIZE_OPTIONS } from 'app/config/pagination.constants';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { PAGE_SIZE_OPTIONS, SORT } from 'app/config/pagination.constants';
 import { TransactionService } from './transaction.service';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { ITransactionOverview } from './transaction-overview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PageEvent } from '@angular/material/paginator';
+import { isEqual } from 'lodash-es';
 
 @Component({
   selector: 'jhi-service-transaction',
   templateUrl: './transaction.component.html',
   styleUrls: ['./transaction.component.scss'],
 })
-export class TransactionComponent implements OnInit {
+export class TransactionComponent implements OnInit, OnDestroy {
+  private readonly defaultPageIndex = 0;
+  private readonly defaultItemsPerPage = 10;
+  private readonly defaultSort = ['valueDate,desc', 'id,desc'];
+
+  subscriptions: Subscription[] = [];
+
   result?: ITransactionOverview | null;
 
   isLoading = false;
   error = false;
-  totalItems = 0;
-  itemsPerPage = 10;
   pageSizeOptions = PAGE_SIZE_OPTIONS;
+  totalItems = 0;
+  itemsPerPage?: number;
   page?: number;
+  sort?: string[];
 
   purpose$: Observable<string> = this.transactionService.loadPurpose();
 
@@ -33,63 +41,82 @@ export class TransactionComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.handleNavigation();
+    this.initRoutePagination();
+  }
+
+  ngOnDestroy(): void {
+    this.subscriptions.forEach(s => s.unsubscribe());
   }
 
   onPageEvent(ev: PageEvent): void {
-    this.loadPage(ev.pageIndex, ev.pageSize);
+    this.page = ev.pageIndex;
+    this.itemsPerPage = ev.pageSize;
+    this.loadPage();
   }
 
-  loadPage(page: number, size: number, dontNavigate?: boolean): void {
+  loadPage(navigate = true): void {
     this.isLoading = true;
     this.error = false;
 
     this.transactionService
       .query({
-        page,
-        size,
-        sort: ['valueDate,desc', 'id,desc'],
+        page: this.page ?? this.defaultPageIndex,
+        size: this.itemsPerPage ?? this.defaultItemsPerPage,
+        sort: this.sort ?? this.defaultSort,
       })
-      .subscribe(
-        (res: HttpResponse<ITransactionOverview>) => {
+      .subscribe({
+        next: (res: HttpResponse<ITransactionOverview>) => {
           this.isLoading = false;
-          this.onSuccess(res.body, res.headers, page, size, !dontNavigate);
+          this.onSuccess(res.body, res.headers);
+          if (navigate) {
+            this.updateUrlPaginationParams();
+          }
         },
-        () => {
+        error: () => {
           this.isLoading = false;
           this.onError();
-        }
-      );
-  }
-
-  protected handleNavigation(): void {
-    this.activatedRoute.queryParamMap.subscribe(params => {
-      const page = params.get('page');
-      const size = params.get('size');
-      const pageNumber = page !== null ? Number(page) : 0;
-      const sizeNumber = size !== null ? Number(size) : this.itemsPerPage;
-      if (pageNumber !== this.page || sizeNumber !== this.itemsPerPage) {
-        this.loadPage(pageNumber, sizeNumber, true);
-      }
-    });
-  }
-
-  protected onSuccess(data: ITransactionOverview | null, headers: HttpHeaders, page: number, size: number, navigate: boolean): void {
-    this.totalItems = Number(headers.get('X-Total-Count'));
-    this.page = page;
-    this.itemsPerPage = size;
-    if (navigate) {
-      this.router.navigate(['/services', 'transactions'], {
-        queryParams: {
-          page: this.page,
-          size: this.itemsPerPage,
         },
       });
-    }
+  }
+
+  private initRoutePagination(): void {
+    const subscription = this.activatedRoute.queryParamMap.subscribe(params => {
+      const pageParam = params.get('page');
+      const sizeParam = params.get('size');
+      const sortParam = params.getAll(SORT);
+
+      const page = Number(pageParam ?? this.defaultPageIndex);
+      const size = Number(sizeParam ?? this.defaultItemsPerPage);
+      const sort = sortParam.length === 0 && this.defaultSort.length > 0 ? this.defaultSort : sortParam;
+
+      if (page !== this.page || size !== this.itemsPerPage || !isEqual(sort, this.sort)) {
+        this.page = page;
+        this.itemsPerPage = size;
+        this.sort = sort;
+        const navigate = pageParam == null || sizeParam == null || (sortParam.length === 0 && this.defaultSort.length > 0);
+        this.loadPage(navigate);
+      }
+    });
+    this.subscriptions.push(subscription);
+  }
+
+  private onSuccess(data: ITransactionOverview | null, headers: HttpHeaders): void {
+    this.totalItems = Number(headers.get('X-Total-Count'));
     this.result = data;
   }
 
-  protected onError(): void {
+  private onError(): void {
     this.error = true;
+  }
+
+  private updateUrlPaginationParams(): void {
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams: {
+        page: this.page,
+        size: this.itemsPerPage,
+        sort: this.sort,
+      },
+    });
   }
 }

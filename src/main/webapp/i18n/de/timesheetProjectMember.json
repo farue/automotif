@@ -1,0 +1,27 @@
+{
+  "autocutApp": {
+    "timesheetProjectMember": {
+      "home": {
+        "title": "Timesheet Project Members",
+        "refreshListLabel": "Liste aktualisieren",
+        "createLabel": "Timesheet Project Member erstellen",
+        "createOrEditLabel": "Timesheet Project Member erstellen oder bearbeiten",
+        "notFound": "Keine Timesheet Project Members gefunden"
+      },
+      "created": "Timesheet Project Member erstellt mit ID {{ param }}",
+      "updated": "Timesheet Project Member aktualisiert mit ID {{ param }}",
+      "deleted": "Timesheet Project Member gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Timesheet Project Member {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Timesheet Project Member"
+      },
+      "id": "ID",
+      "start": "Start",
+      "end": "End",
+      "project": "Project",
+      "timesheet": "Timesheet"
+    }
+  }
+}

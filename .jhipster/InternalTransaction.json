@@ -1,0 +1,80 @@
+{
+  "applications": ["autocut"],
+  "changelogDate": "20220416192417",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "internal_transaction",
+  "fields": [
+    {
+      "fieldName": "type",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "bookingDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "valueDate",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "value",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "balanceAfter",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "serviceQulifier",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "issuer",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "recipient",
+      "fieldType": "String"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "InternalTransaction",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "internalTransaction",
+      "otherEntityRelationshipName": "right",
+      "ownerSide": true,
+      "relationshipName": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "transactionBook",
+      "otherEntityRelationshipName": "iTransaction",
+      "relationshipName": "transactionBook",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "internalTransaction",
+      "otherEntityRelationshipName": "left",
+      "ownerSide": false,
+      "relationshipName": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "serviceClass"
+}

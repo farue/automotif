@@ -1,0 +1,25 @@
+{
+  "autocutApp": {
+    "timesheet": {
+      "home": {
+        "title": "Timesheets",
+        "refreshListLabel": "Liste aktualisieren",
+        "createLabel": "Timesheet erstellen",
+        "createOrEditLabel": "Timesheet erstellen oder bearbeiten",
+        "notFound": "Keine Timesheets gefunden"
+      },
+      "created": "Timesheet erstellt mit ID {{ param }}",
+      "updated": "Timesheet aktualisiert mit ID {{ param }}",
+      "deleted": "Timesheet gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Timesheet {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Timesheet"
+      },
+      "id": "ID",
+      "enabled": "Enabled",
+      "member": "Member"
+    }
+  }
+}

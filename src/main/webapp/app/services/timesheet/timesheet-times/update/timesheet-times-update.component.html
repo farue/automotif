@@ -1,0 +1,109 @@
+<mtx-alert *ngIf="error" type="danger"> Saving failed. Please take a screenshot and notify the developers. </mtx-alert>
+<mtx-alert *ngIf="errorTimeInvalid" type="danger">
+  Your times are invalid. Note that times cannot be negative and you cannot book more than 24 hours.
+</mtx-alert>
+<jhi-container *ngIf="!noProjects" width="small">
+  <form [formGroup]="formGroup" (ngSubmit)="onSave()">
+    <div fxLayout="column" fxLayoutGap="16px grid">
+      <mat-form-field>
+        <mat-label>Project</mat-label>
+        <input matInput [formControlName]="FormProperties.PROJECT" [matAutocomplete]="autoProject" />
+        <mat-autocomplete #autoProject="matAutocomplete" [displayWith]="displayProject" autoActiveFirstOption>
+          <mat-option *ngFor="let project of projects" [value]="project">{{ project.name }}</mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Task</mat-label>
+        <input matInput [formControlName]="FormProperties.TASK" [matAutocomplete]="autoTask" />
+        <mat-autocomplete #autoTask="matAutocomplete" [displayWith]="displayTask" autoActiveFirstOption>
+          <mat-option *ngFor="let task of tasks" [value]="task">{{ task.name }}</mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Start</mat-label>
+        <input matInput [formControlName]="FormProperties.START" [mtxDatetimepicker]="startPicker" required />
+        <mat-hint>{{ datetimeInputPattern }}</mat-hint>
+        <mtx-datetimepicker-toggle [for]="startPicker" matSuffix></mtx-datetimepicker-toggle>
+        <mtx-datetimepicker #startPicker type="datetime" [touchUi]="mobileMode$ | async"></mtx-datetimepicker>
+      </mat-form-field>
+
+      <mat-form-field *ngIf="formGroup.get(FormProperties.END)!.enabled">
+        <mat-label>End</mat-label>
+        <input matInput [formControlName]="FormProperties.END" [mtxDatetimepicker]="endPicker" />
+        <mat-hint>{{ datetimeInputPattern }}</mat-hint>
+        <mtx-datetimepicker-toggle [for]="endPicker" matSuffix></mtx-datetimepicker-toggle>
+        <mtx-datetimepicker #endPicker type="datetime" [touchUi]="mobileMode$ | async"></mtx-datetimepicker>
+      </mat-form-field>
+
+      <div *ngIf="constantVisible" [formGroupName]="FormProperties.CONSTANT" fxLayout="row">
+        <mat-form-field fxFlex="1 0 100px">
+          <mat-label>Constant</mat-label>
+          <input matInput [formControlName]="TimespanFormProperties.HOURS" type="number" min="0" step="1" />
+          <mat-hint>h</mat-hint>
+        </mat-form-field>
+
+        <div fxFlexAlign="center">:</div>
+
+        <mat-form-field fxFlex="1 0 100px">
+          <input matInput [formControlName]="TimespanFormProperties.MINUTES" type="number" min="0" max="59" step="1" />
+          <mat-hint>mm</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div [formGroupName]="FormProperties.PAUSE" fxLayout="row">
+        <mat-form-field fxFlex="1 0 100px">
+          <mat-label>Pause</mat-label>
+          <input matInput [formControlName]="TimespanFormProperties.HOURS" type="number" min="0" step="1" />
+          <mat-hint>h</mat-hint>
+        </mat-form-field>
+
+        <div fxFlexAlign="center">:</div>
+
+        <mat-form-field fxFlex="1 0 100px">
+          <input matInput [formControlName]="TimespanFormProperties.MINUTES" type="number" min="0" max="59" step="1" />
+          <mat-hint>mm</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field *ngIf="factorVisible">
+        <mat-label>Factor</mat-label>
+        <input matInput [formControlName]="FormProperties.FACTOR" type="number" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          [formControlName]="FormProperties.DESCRIPTION"
+          cdkTextareaAutosize
+          cdkAutosizeMinRows="3"
+          cdkAutosizeMaxRows="10"
+          [matAutocomplete]="autoDescription"
+          required
+        ></textarea>
+        <mat-autocomplete #autoDescription="matAutocomplete">
+          <mat-option *ngFor="let description of descriptions" [value]="description">{{ description }}</mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <h3>
+        Effective time: <span class="green-time">{{ calculateEffectiveTime() * 1000 | i18nDuration }} h</span>
+      </h3>
+
+      <div fxLayout="row" fxLayoutAlign="flex-end" fxLayoutGap="16px">
+        <button mat-flat-button type="button" (click)="onCancel()">Cancel</button>
+        <button mat-flat-button [disabled]="formGroup.invalid" [loading]="loading" color="primary" type="submit">Save</button>
+      </div>
+    </div>
+  </form>
+</jhi-container>
+
+<jhi-container *ngIf="noProjects" width="large">
+  <p>
+    You cannot book any times at the moment because you are not part of any projects. If this is a mistake, please contact the
+    <a routerLink="/contact/networking-team">networking team</a>.
+  </p>
+  <jhi-engage></jhi-engage>
+</jhi-container>

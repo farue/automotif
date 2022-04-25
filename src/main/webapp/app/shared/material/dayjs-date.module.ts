@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { forwardRef, NgModule } from '@angular/core';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DayjsDateAdapter, MAT_DAYJS_DATE_ADAPTER_OPTIONS } from './dayjs-date-adapter';
 import { MAT_DAYJS_DATE_FORMATS } from './dayjs-date-formats';
@@ -7,7 +7,7 @@ import { MAT_DAYJS_DATE_FORMATS } from './dayjs-date-formats';
   providers: [
     {
       provide: DateAdapter,
-      useClass: DayjsDateAdapter,
+      useClass: forwardRef(() => DayjsDateAdapter),
       deps: [MAT_DATE_LOCALE, MAT_DAYJS_DATE_ADAPTER_OPTIONS],
     },
   ],

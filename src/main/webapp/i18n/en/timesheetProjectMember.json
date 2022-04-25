@@ -1,0 +1,27 @@
+{
+  "autocutApp": {
+    "timesheetProjectMember": {
+      "home": {
+        "title": "Timesheet Project Members",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Timesheet Project Member",
+        "createOrEditLabel": "Create or edit a Timesheet Project Member",
+        "notFound": "No Timesheet Project Members found"
+      },
+      "created": "A new Timesheet Project Member is created with identifier {{ param }}",
+      "updated": "A Timesheet Project Member is updated with identifier {{ param }}",
+      "deleted": "A Timesheet Project Member is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Timesheet Project Member {{ id }}?"
+      },
+      "detail": {
+        "title": "Timesheet Project Member"
+      },
+      "id": "ID",
+      "start": "Start",
+      "end": "End",
+      "project": "Project",
+      "timesheet": "Timesheet"
+    }
+  }
+}

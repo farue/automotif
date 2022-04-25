@@ -1,0 +1,31 @@
+{
+  "autocutApp": {
+    "timesheetTask": {
+      "home": {
+        "title": "Timesheet Tasks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Timesheet Task",
+        "createOrEditLabel": "Create or edit a Timesheet Task",
+        "notFound": "No Timesheet Tasks found"
+      },
+      "created": "A new Timesheet Task is created with identifier {{ param }}",
+      "updated": "A Timesheet Task is updated with identifier {{ param }}",
+      "deleted": "A Timesheet Task is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Timesheet Task {{ id }}?"
+      },
+      "detail": {
+        "title": "Timesheet Task"
+      },
+      "id": "ID",
+      "name": "Name",
+      "enabled": "Enabled",
+      "constant": "Constant",
+      "constantEditable": "Constant Editable",
+      "factor": "Factor",
+      "factorEditable": "Factor Editable",
+      "defaultTimespan": "Default Timespan",
+      "projects": "Projects"
+    }
+  }
+}
