@@ -10,6 +10,7 @@ import {
   faCalendarAlt,
   faCheck,
   faClipboard,
+  faClock,
   faCloud,
   faCogs,
   faDatabase,
@@ -117,4 +118,5 @@ export const fontAwesomeIcons = [
   faBalanceScaleLeft,
   faQuestion,
   faEnvelope,
+  faClock,
 ];
