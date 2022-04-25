@@ -9,12 +9,13 @@ import { createRequestOption } from '../../core/request/request-util';
 import { map, tap } from 'rxjs/operators';
 import { ITimesheetProject } from '../../entities/timesheet-project/timesheet-project.model';
 import { ITimesheetTask } from '../../entities/timesheet-task/timesheet-task.model';
+import { ApplicationConfigService } from '../../core/config/application-config.service';
 
 @Injectable({ providedIn: 'root' })
 export class TimesheetService {
-  protected resourceUrl = 'api/me/timesheets';
+  protected resourceUrl = this.applicationConfigService.getEndpointFor('api/me/timesheets');
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private applicationConfigService: ApplicationConfigService) {}
 
   getMyTimesheets(): Observable<ITimesheet[]> {
     return this.http.get<ITimesheet[]>(this.resourceUrl);
