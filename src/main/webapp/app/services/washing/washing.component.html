@@ -95,9 +95,11 @@
         <mat-checkbox *ngIf="formGroup.get(FormProperties.PROTECT)!.enabled" [formControlName]="FormProperties.PROTECT">
           <span translate>washing.protectCheckbox</span>
         </mat-checkbox>
-        <button mat-flat-button [disabled]="formGroup.invalid" [loading]="loadingActivate" color="primary" type="submit">
-          {{ 'washing.buyAndUnlock' | translate }}
-        </button>
+        <div fxLayout="column" fxLayoutAlign=" center" class="mt-2">
+          <button mat-flat-button [disabled]="formGroup.invalid" [loading]="loadingActivate" color="primary" type="submit">
+            {{ 'washing.buyAndUnlock' | translate }}
+          </button>
+        </div>
       </div>
     </form>
   </div>
