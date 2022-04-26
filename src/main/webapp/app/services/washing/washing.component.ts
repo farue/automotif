@@ -13,6 +13,7 @@ import { isEqual, isNil, uniq } from 'lodash-es';
 import { of, Subject, throwError, timer } from 'rxjs';
 import { Machine, Program } from 'app/entities/washing/washing.model';
 import { LoggedInUserService } from 'app/shared/service/logged-in-user.service';
+import { ScrollService } from '../../ui/scroll/scroll.service';
 
 enum FormProperties {
   LAUNDRY_MACHINE = 'laundryMachine',
@@ -79,7 +80,8 @@ export class WashingComponent implements OnInit, OnDestroy {
     private washingService: WashingService,
     private loggedInUserService: LoggedInUserService,
     private translateService: TranslateService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private scrollService: ScrollService
   ) {}
 
   private static notEmpty<TValue>(value: TValue | null | undefined): value is TValue {
@@ -199,7 +201,10 @@ export class WashingComponent implements OnInit, OnDestroy {
         }),
         switchMap(() => this.washingService.getAllMachines()),
         tap((machines: Machine[]) => (this.machines = machines)),
-        finalize(() => (this.loadingActivate = false)),
+        finalize(() => {
+          this.loadingActivate = false;
+          this.scrollService.scrollToTop();
+        }),
         catchError((err: HttpErrorResponse) => {
           this.response = { success: false, machineId: machine.id };
           if (err.status === 400 && err.error.type === INSUFFICIENT_FUNDS_TYPE) {
