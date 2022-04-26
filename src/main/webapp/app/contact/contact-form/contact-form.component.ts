@@ -8,8 +8,8 @@ import { ContactService } from '../../entities/contact/contact.service';
 import { ContactForm } from '../../entities/contact/contact.model';
 import { LoggedInUserService } from '../../shared/service/logged-in-user.service';
 import { AccountService } from '../../core/auth/account.service';
-import { finalize, map, tap } from 'rxjs/operators';
-import { forkJoin } from 'rxjs';
+import { catchError, finalize, map, tap } from 'rxjs/operators';
+import { EMPTY, forkJoin } from 'rxjs';
 import { Tenant } from '../../entities/tenant/tenant.model';
 import { Lease } from '../../entities/lease/lease.model';
 import { User } from '../../admin/user-management/user-management.model';
@@ -22,7 +22,7 @@ import { User } from '../../admin/user-management/user-management.model';
 export class ContactFormComponent implements OnInit {
   static STUDENT_RESIDENCE = 'EPW';
 
-  @ViewChild('subjectFormField') subjectInputComponent!: MatFormField;
+  @ViewChild('subjectFormField') subjectInputComponent?: MatFormField;
 
   ContactsEnum = ContactsEnum;
   ContactFormPropertiesEnum = ContactFormPropertiesEnum;
@@ -58,7 +58,7 @@ export class ContactFormComponent implements OnInit {
     }
     this.team = route.snapshot.url[0].path as ContactsEnum;
 
-    this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)?.valueChanges.subscribe(() => this.subjectInputComponent.updateOutlineGap());
+    this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)?.valueChanges.subscribe(() => this.subjectInputComponent?.updateOutlineGap());
   }
 
   // eslint-disable-next-line @angular-eslint/no-empty-lifecycle-method
@@ -101,11 +101,15 @@ export class ContactFormComponent implements OnInit {
     const contactForm = this.formGroup.getRawValue() as ContactForm;
     this.contactService
       .send(this.team, contactForm)
-      .pipe(finalize(() => (this.pending = false)))
-      .subscribe(
-        () => (this.success = true),
-        () => (this.error = true)
-      );
+      .pipe(
+        tap(() => (this.success = true)),
+        catchError(() => {
+          this.error = true;
+          return EMPTY;
+        }),
+        finalize(() => (this.pending = false))
+      )
+      .subscribe();
   }
 
   getSubjectPrefix(): string {

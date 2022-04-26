@@ -78,6 +78,13 @@
         "missingAddress": "If the residence or the room/apartment number is missing, I will delete the email. I don't have time or the capacity to remember 500 names or figure the residence out.",
         "subjectGerman": "Note: Please always write the subject line in German!"
       }
+    },
+    "success": {
+      "title": "Message sent successfully!",
+      "text": "We have received your message and will get back to you as soon as possible."
+    },
+    "error": {
+      "generic": "Unfortunately, your message could not be sent. Please try again later and message the networking team if the problem persists: <a href=\"mailto:net@farue.rwth-aachen.de\">net@farue.rwth-aachen.de</a>"
     }
   }
 }

@@ -78,6 +78,13 @@
         "missingAddress": "Wenn das Wohnheim und die Zimmer/Apartmentnummer fehlen, lösche ich die Mail. Ich habe keine Zeit oder Möglichkeit, mir 500 Namen zu merken oder die Wohnheime heraus zu finden.",
         "subjectGerman": "Achtung! Die Angaben oben in der Betreffzeile bitte immer in Deutsch schreiben."
       }
+    },
+    "success": {
+      "title": "Nachricht erfolgreich verschickt!",
+      "text": "Wir haben deine Nachricht erhalten und melden uns bei dir so schnell wie möglich."
+    },
+    "error": {
+      "generic": "Deine Nachricht konnte leider nicht verschickt werden. Bitte versuche es später noch einmal und informiere die Netzwerk AG, falls das Problem weiterhin besteht: <a href=\"mailto:net@farue.rwth-aachen.de\">net@farue.rwth-aachen.de</a>"
     }
   }
 }
