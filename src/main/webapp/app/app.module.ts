@@ -45,7 +45,7 @@ import { MatDayjsDateModule } from './shared/material/dayjs-date.module';
     NgxWebstorageModule.forRoot({ prefix: 'jhi', separator: '-', caseSensitive: true }),
     TranslationModule,
 
-    // Autocut
+    // Automotif
     MatDayjsDateModule,
     MtxDayjsDatetimeModule,
     BrowserAnimationsModule,
@@ -57,7 +57,7 @@ import { MatDayjsDateModule } from './shared/material/dayjs-date.module';
     { provide: NgbDateAdapter, useClass: NgbDateDayjsAdapter },
     httpInterceptorProviders,
 
-    // Autocut
+    // Automotif
     {
       provide: MatPaginatorIntl,
       useFactory: (translateService: TranslateService) => new PaginatorIntlService(translateService),

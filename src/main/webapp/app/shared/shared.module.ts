@@ -33,7 +33,7 @@ import { ContainerComponent } from './container/container.component';
     SortByDirective,
     SortDirective,
     ItemCountComponent,
-    // Autocut
+    // Automotif
     I18nPipe,
     I18nDatePipe,
     I18nCurrencyPipe,
@@ -53,7 +53,7 @@ import { ContainerComponent } from './container/container.component';
     SortByDirective,
     SortDirective,
     ItemCountComponent,
-    // Autocut
+    // Automotif
     MaterialModule,
     I18nPipe,
     I18nDatePipe,

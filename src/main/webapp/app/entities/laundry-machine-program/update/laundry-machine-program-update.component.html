@@ -4,7 +4,7 @@
       <h2
         id="jhi-laundry-machine-program-heading"
         data-cy="LaundryMachineProgramCreateUpdateHeading"
-        jhiTranslate="autocutApp.laundryMachineProgram.home.createOrEditLabel"
+        jhiTranslate="automotifApp.laundryMachineProgram.home.createOrEditLabel"
       >
         Create or edit a Laundry Machine Program
       </h2>
@@ -18,7 +18,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.laundryMachineProgram.time" for="field_time">Time</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.laundryMachineProgram.time" for="field_time">Time</label>
           <input type="number" class="form-control" name="time" id="field_time" data-cy="time" formControlName="time" />
           <div *ngIf="editForm.get('time')!.invalid && (editForm.get('time')!.dirty || editForm.get('time')!.touched)">
             <small class="form-text text-danger" *ngIf="editForm.get('time')?.errors?.required" jhiTranslate="entity.validation.required">
@@ -31,7 +31,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.laundryMachineProgram.program" for="field_program">Program</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.laundryMachineProgram.program" for="field_program">Program</label>
           <select class="form-control" id="field_program" data-cy="program" name="program" formControlName="program">
             <option *ngIf="!editForm.get('program')!.value" [ngValue]="null" selected></option>
             <option
@@ -55,7 +55,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.laundryMachineProgram.machine" for="field_machine">Machine</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.laundryMachineProgram.machine" for="field_machine">Machine</label>
           <select class="form-control" id="field_machine" data-cy="machine" name="machine" formControlName="machine">
             <option *ngIf="!editForm.get('machine')!.value" [ngValue]="null" selected></option>
             <option

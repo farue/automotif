@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="BankTransactionHeading">
-    <span jhiTranslate="autocutApp.bankTransaction.home.title">Bank Transactions</span>
+    <span jhiTranslate="automotifApp.bankTransaction.home.title">Bank Transactions</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.bankTransaction.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.bankTransaction.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/bank-transaction/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.bankTransaction.home.createLabel"> Create a new Bank Transaction </span>
+        <span jhiTranslate="automotifApp.bankTransaction.home.createLabel"> Create a new Bank Transaction </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="bankTransactions?.length === 0">
-    <span jhiTranslate="autocutApp.bankTransaction.home.notFound">No bankTransactions found</span>
+    <span jhiTranslate="automotifApp.bankTransaction.home.notFound">No bankTransactions found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="bankTransactions && bankTransactions.length > 0">
@@ -33,22 +33,22 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.bookingDate">Booking Date</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.valueDate">Value Date</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.value">Value</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.balanceAfter">Balance After</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.type">Type</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.description">Description</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.customerRef">Customer Ref</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.gvCode">Gv Code</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.endToEnd">End To End</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.primanota">Primanota</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.creditor">Creditor</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.mandate">Mandate</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.bankAccount">Bank Account</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.contraBankAccount">Contra Bank Account</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.left">Left</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.bankTransaction.transactionBook">Transaction Book</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.bookingDate">Booking Date</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.valueDate">Value Date</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.value">Value</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.balanceAfter">Balance After</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.type">Type</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.description">Description</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.customerRef">Customer Ref</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.gvCode">Gv Code</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.endToEnd">End To End</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.primanota">Primanota</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.creditor">Creditor</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.mandate">Mandate</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.bankAccount">Bank Account</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.contraBankAccount">Contra Bank Account</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.left">Left</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.bankTransaction.transactionBook">Transaction Book</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

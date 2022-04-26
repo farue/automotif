@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="TimesheetTaskHeading">
-    <span jhiTranslate="autocutApp.timesheetTask.home.title">Timesheet Tasks</span>
+    <span jhiTranslate="automotifApp.timesheetTask.home.title">Timesheet Tasks</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.timesheetTask.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.timesheetTask.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/timesheet-task/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.timesheetTask.home.createLabel"> Create a new Timesheet Task </span>
+        <span jhiTranslate="automotifApp.timesheetTask.home.createLabel"> Create a new Timesheet Task </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="timesheetTasks?.length === 0">
-    <span jhiTranslate="autocutApp.timesheetTask.home.notFound">No timesheetTasks found</span>
+    <span jhiTranslate="automotifApp.timesheetTask.home.notFound">No timesheetTasks found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="timesheetTasks && timesheetTasks.length > 0">
@@ -33,13 +33,13 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.name">Name</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.enabled">Enabled</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.constant">Constant</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.constantEditable">Constant Editable</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.factor">Factor</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.factorEditable">Factor Editable</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetTask.defaultTimespan">Default Timespan</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.name">Name</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.enabled">Enabled</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.constant">Constant</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.constantEditable">Constant Editable</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.factor">Factor</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.factorEditable">Factor Editable</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetTask.defaultTimespan">Default Timespan</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

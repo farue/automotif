@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="WashHistoryHeading">
-    <span jhiTranslate="autocutApp.washHistory.home.title">Wash Histories</span>
+    <span jhiTranslate="automotifApp.washHistory.home.title">Wash Histories</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.washHistory.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.washHistory.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/wash-history/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.washHistory.home.createLabel"> Create a new Wash History </span>
+        <span jhiTranslate="automotifApp.washHistory.home.createLabel"> Create a new Wash History </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="washHistories?.length === 0">
-    <span jhiTranslate="autocutApp.washHistory.home.notFound">No washHistories found</span>
+    <span jhiTranslate="automotifApp.washHistory.home.notFound">No washHistories found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="washHistories && washHistories.length > 0">
@@ -33,14 +33,14 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.usingDate">Using Date</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.reservationDate">Reservation Date</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.lastModifiedDate">Last Modified Date</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.status">Status</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.reservationTenant">Reservation Tenant</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.usingTenant">Using Tenant</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.machine">Machine</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.washHistory.program">Program</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.usingDate">Using Date</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.reservationDate">Reservation Date</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.lastModifiedDate">Last Modified Date</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.status">Status</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.reservationTenant">Reservation Tenant</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.usingTenant">Using Tenant</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.machine">Machine</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.washHistory.program">Program</span></th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -52,7 +52,7 @@
           <td>{{ washHistory.usingDate | formatMediumDatetime }}</td>
           <td>{{ washHistory.reservationDate | formatMediumDatetime }}</td>
           <td>{{ washHistory.lastModifiedDate | formatMediumDatetime }}</td>
-          <td jhiTranslate="{{ 'autocutApp.WashHistoryStatus.' + washHistory.status }}">{{ washHistory.status }}</td>
+          <td jhiTranslate="{{ 'automotifApp.WashHistoryStatus.' + washHistory.status }}">{{ washHistory.status }}</td>
           <td>
             <div *ngIf="washHistory.reservationTenant">
               <a [routerLink]="['/tenant', washHistory.reservationTenant?.id, 'view']">{{ washHistory.reservationTenant?.id }}</a>

@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="LaundryMachineProgramHeading">
-    <span jhiTranslate="autocutApp.laundryMachineProgram.home.title">Laundry Machine Programs</span>
+    <span jhiTranslate="automotifApp.laundryMachineProgram.home.title">Laundry Machine Programs</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.laundryMachineProgram.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.laundryMachineProgram.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/laundry-machine-program/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.laundryMachineProgram.home.createLabel"> Create a new Laundry Machine Program </span>
+        <span jhiTranslate="automotifApp.laundryMachineProgram.home.createLabel"> Create a new Laundry Machine Program </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="laundryMachinePrograms?.length === 0">
-    <span jhiTranslate="autocutApp.laundryMachineProgram.home.notFound">No laundryMachinePrograms found</span>
+    <span jhiTranslate="automotifApp.laundryMachineProgram.home.notFound">No laundryMachinePrograms found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="laundryMachinePrograms && laundryMachinePrograms.length > 0">
@@ -33,9 +33,9 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryMachineProgram.time">Time</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryMachineProgram.program">Program</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryMachineProgram.machine">Machine</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryMachineProgram.time">Time</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryMachineProgram.program">Program</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryMachineProgram.machine">Machine</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

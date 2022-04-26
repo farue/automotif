@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="NetworkSwitchHeading">
-    <span jhiTranslate="autocutApp.networkSwitch.home.title">Network Switches</span>
+    <span jhiTranslate="automotifApp.networkSwitch.home.title">Network Switches</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.networkSwitch.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.networkSwitch.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/network-switch/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.networkSwitch.home.createLabel"> Create a new Network Switch </span>
+        <span jhiTranslate="automotifApp.networkSwitch.home.createLabel"> Create a new Network Switch </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="networkSwitches?.length === 0">
-    <span jhiTranslate="autocutApp.networkSwitch.home.notFound">No networkSwitches found</span>
+    <span jhiTranslate="automotifApp.networkSwitch.home.notFound">No networkSwitches found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="networkSwitches && networkSwitches.length > 0">
@@ -33,8 +33,8 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitch.interfaceName">Interface Name</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitch.sshHost">Ssh Host</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitch.interfaceName">Interface Name</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitch.sshHost">Ssh Host</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

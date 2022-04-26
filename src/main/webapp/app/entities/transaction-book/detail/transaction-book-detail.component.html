@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-8">
     <div *ngIf="transactionBook">
-      <h2 data-cy="transactionBookDetailsHeading"><span jhiTranslate="autocutApp.transactionBook.detail.title">Transaction Book</span></h2>
+      <h2 data-cy="transactionBookDetailsHeading"><span jhiTranslate="automotifApp.transactionBook.detail.title">Transaction Book</span></h2>
 
       <hr />
 
@@ -14,13 +14,13 @@
         <dd>
           <span>{{ transactionBook.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.transactionBook.name">Name</span></dt>
+        <dt><span jhiTranslate="automotifApp.transactionBook.name">Name</span></dt>
         <dd>
           <span>{{ transactionBook.name }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.transactionBook.type">Type</span></dt>
+        <dt><span jhiTranslate="automotifApp.transactionBook.type">Type</span></dt>
         <dd>
-          <span jhiTranslate="{{ 'autocutApp.TransactionBookType.' + transactionBook.type }}">{{ transactionBook.type }}</span>
+          <span jhiTranslate="{{ 'automotifApp.TransactionBookType.' + transactionBook.type }}">{{ transactionBook.type }}</span>
         </dd>
       </dl>
 

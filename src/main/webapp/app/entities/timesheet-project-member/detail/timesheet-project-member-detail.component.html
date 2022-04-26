@@ -2,7 +2,7 @@
   <div class="col-8">
     <div *ngIf="timesheetProjectMember">
       <h2 data-cy="timesheetProjectMemberDetailsHeading">
-        <span jhiTranslate="autocutApp.timesheetProjectMember.detail.title">Timesheet Project Member</span>
+        <span jhiTranslate="automotifApp.timesheetProjectMember.detail.title">Timesheet Project Member</span>
       </h2>
 
       <hr />
@@ -16,15 +16,15 @@
         <dd>
           <span>{{ timesheetProjectMember.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.start">Start</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProjectMember.start">Start</span></dt>
         <dd>
           <span>{{ timesheetProjectMember.start | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.end">End</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProjectMember.end">End</span></dt>
         <dd>
           <span>{{ timesheetProjectMember.end | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.project">Project</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProjectMember.project">Project</span></dt>
         <dd>
           <div *ngIf="timesheetProjectMember.project">
             <a [routerLink]="['/timesheet-project', timesheetProjectMember.project?.id, 'view']">{{
@@ -32,7 +32,7 @@
             }}</a>
           </div>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProjectMember.timesheet">Timesheet</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProjectMember.timesheet">Timesheet</span></dt>
         <dd>
           <div *ngIf="timesheetProjectMember.timesheet">
             <a [routerLink]="['/timesheet', timesheetProjectMember.timesheet?.id, 'view']">{{ timesheetProjectMember.timesheet?.id }}</a>

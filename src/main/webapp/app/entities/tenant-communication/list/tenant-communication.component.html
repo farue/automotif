@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="TenantCommunicationHeading">
-    <span jhiTranslate="autocutApp.tenantCommunication.home.title">Tenant Communications</span>
+    <span jhiTranslate="automotifApp.tenantCommunication.home.title">Tenant Communications</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.tenantCommunication.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.tenantCommunication.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/tenant-communication/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.tenantCommunication.home.createLabel"> Create a new Tenant Communication </span>
+        <span jhiTranslate="automotifApp.tenantCommunication.home.createLabel"> Create a new Tenant Communication </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="tenantCommunications?.length === 0">
-    <span jhiTranslate="autocutApp.tenantCommunication.home.notFound">No tenantCommunications found</span>
+    <span jhiTranslate="automotifApp.tenantCommunication.home.notFound">No tenantCommunications found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="tenantCommunications && tenantCommunications.length > 0">
@@ -33,11 +33,11 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.tenantCommunication.subject">Subject</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.tenantCommunication.text">Text</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.tenantCommunication.note">Note</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.tenantCommunication.date">Date</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.tenantCommunication.tenant">Tenant</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.tenantCommunication.subject">Subject</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.tenantCommunication.text">Text</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.tenantCommunication.note">Note</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.tenantCommunication.date">Date</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.tenantCommunication.tenant">Tenant</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

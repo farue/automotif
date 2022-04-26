@@ -2,7 +2,7 @@
   <div class="col-8">
     <div *ngIf="tenantCommunication">
       <h2 data-cy="tenantCommunicationDetailsHeading">
-        <span jhiTranslate="autocutApp.tenantCommunication.detail.title">Tenant Communication</span>
+        <span jhiTranslate="automotifApp.tenantCommunication.detail.title">Tenant Communication</span>
       </h2>
 
       <hr />
@@ -16,23 +16,23 @@
         <dd>
           <span>{{ tenantCommunication.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenantCommunication.subject">Subject</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenantCommunication.subject">Subject</span></dt>
         <dd>
           <span>{{ tenantCommunication.subject }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenantCommunication.text">Text</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenantCommunication.text">Text</span></dt>
         <dd>
           <span>{{ tenantCommunication.text }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenantCommunication.note">Note</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenantCommunication.note">Note</span></dt>
         <dd>
           <span>{{ tenantCommunication.note }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenantCommunication.date">Date</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenantCommunication.date">Date</span></dt>
         <dd>
           <span>{{ tenantCommunication.date | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenantCommunication.tenant">Tenant</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenantCommunication.tenant">Tenant</span></dt>
         <dd>
           <div *ngIf="tenantCommunication.tenant">
             <a [routerLink]="['/tenant', tenantCommunication.tenant?.id, 'view']">{{ tenantCommunication.tenant?.id }}</a>

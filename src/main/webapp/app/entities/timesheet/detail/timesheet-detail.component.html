@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-8">
     <div *ngIf="timesheet">
-      <h2 data-cy="timesheetDetailsHeading"><span jhiTranslate="autocutApp.timesheet.detail.title">Timesheet</span></h2>
+      <h2 data-cy="timesheetDetailsHeading"><span jhiTranslate="automotifApp.timesheet.detail.title">Timesheet</span></h2>
 
       <hr />
 
@@ -14,11 +14,11 @@
         <dd>
           <span>{{ timesheet.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheet.enabled">Enabled</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheet.enabled">Enabled</span></dt>
         <dd>
           <span>{{ timesheet.enabled }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheet.member">Member</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheet.member">Member</span></dt>
         <dd>
           <div *ngIf="timesheet.member">
             <a [routerLink]="['/tenant', timesheet.member?.id, 'view']">{{ timesheet.member?.id }}</a>

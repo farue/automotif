@@ -2,7 +2,7 @@
   <div class="col-8">
     <div *ngIf="networkSwitchStatus">
       <h2 data-cy="networkSwitchStatusDetailsHeading">
-        <span jhiTranslate="autocutApp.networkSwitchStatus.detail.title">Network Switch Status</span>
+        <span jhiTranslate="automotifApp.networkSwitchStatus.detail.title">Network Switch Status</span>
       </h2>
 
       <hr />
@@ -16,35 +16,35 @@
         <dd>
           <span>{{ networkSwitchStatus.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.port">Port</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.port">Port</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.port }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.name">Name</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.name">Name</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.name }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.status">Status</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.status">Status</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.status }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.vlan">Vlan</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.vlan">Vlan</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.vlan }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.speed">Speed</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.speed">Speed</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.speed }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.type">Type</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.type">Type</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.type }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.timestamp">Timestamp</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.timestamp">Timestamp</span></dt>
         <dd>
           <span>{{ networkSwitchStatus.timestamp | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.networkSwitchStatus.networkSwitch">Network Switch</span></dt>
+        <dt><span jhiTranslate="automotifApp.networkSwitchStatus.networkSwitch">Network Switch</span></dt>
         <dd>
           <div *ngIf="networkSwitchStatus.networkSwitch">
             <a [routerLink]="['/network-switch', networkSwitchStatus.networkSwitch?.id, 'view']">{{

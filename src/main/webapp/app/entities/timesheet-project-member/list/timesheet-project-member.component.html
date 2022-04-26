@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="TimesheetProjectMemberHeading">
-    <span jhiTranslate="autocutApp.timesheetProjectMember.home.title">Timesheet Project Members</span>
+    <span jhiTranslate="automotifApp.timesheetProjectMember.home.title">Timesheet Project Members</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.timesheetProjectMember.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.timesheetProjectMember.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/timesheet-project-member/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.timesheetProjectMember.home.createLabel"> Create a new Timesheet Project Member </span>
+        <span jhiTranslate="automotifApp.timesheetProjectMember.home.createLabel"> Create a new Timesheet Project Member </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="timesheetProjectMembers?.length === 0">
-    <span jhiTranslate="autocutApp.timesheetProjectMember.home.notFound">No timesheetProjectMembers found</span>
+    <span jhiTranslate="automotifApp.timesheetProjectMember.home.notFound">No timesheetProjectMembers found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="timesheetProjectMembers && timesheetProjectMembers.length > 0">
@@ -33,10 +33,10 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetProjectMember.start">Start</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetProjectMember.end">End</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetProjectMember.project">Project</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.timesheetProjectMember.timesheet">Timesheet</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetProjectMember.start">Start</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetProjectMember.end">End</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetProjectMember.project">Project</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.timesheetProjectMember.timesheet">Timesheet</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

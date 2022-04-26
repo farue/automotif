@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-8">
     <div *ngIf="teamMembership">
-      <h2 data-cy="teamMembershipDetailsHeading"><span jhiTranslate="autocutApp.teamMembership.detail.title">Team Membership</span></h2>
+      <h2 data-cy="teamMembershipDetailsHeading"><span jhiTranslate="automotifApp.teamMembership.detail.title">Team Membership</span></h2>
 
       <hr />
 
@@ -14,25 +14,25 @@
         <dd>
           <span>{{ teamMembership.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.teamMembership.role">Role</span></dt>
+        <dt><span jhiTranslate="automotifApp.teamMembership.role">Role</span></dt>
         <dd>
-          <span jhiTranslate="{{ 'autocutApp.TeamRole.' + teamMembership.role }}">{{ teamMembership.role }}</span>
+          <span jhiTranslate="{{ 'automotifApp.TeamRole.' + teamMembership.role }}">{{ teamMembership.role }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.teamMembership.start">Start</span></dt>
+        <dt><span jhiTranslate="automotifApp.teamMembership.start">Start</span></dt>
         <dd>
           <span>{{ teamMembership.start | formatMediumDate }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.teamMembership.end">End</span></dt>
+        <dt><span jhiTranslate="automotifApp.teamMembership.end">End</span></dt>
         <dd>
           <span>{{ teamMembership.end | formatMediumDate }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.teamMembership.tenant">Tenant</span></dt>
+        <dt><span jhiTranslate="automotifApp.teamMembership.tenant">Tenant</span></dt>
         <dd>
           <div *ngIf="teamMembership.tenant">
             <a [routerLink]="['/tenant', teamMembership.tenant?.id, 'view']">{{ teamMembership.tenant?.id }}</a>
           </div>
         </dd>
-        <dt><span jhiTranslate="autocutApp.teamMembership.team">Team</span></dt>
+        <dt><span jhiTranslate="automotifApp.teamMembership.team">Team</span></dt>
         <dd>
           <div *ngIf="teamMembership.team">
             <a [routerLink]="['/team', teamMembership.team?.id, 'view']">{{ teamMembership.team?.id }}</a>

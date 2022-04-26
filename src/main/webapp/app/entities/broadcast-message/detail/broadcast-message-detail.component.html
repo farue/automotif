@@ -2,7 +2,7 @@
   <div class="col-8">
     <div *ngIf="broadcastMessage">
       <h2 data-cy="broadcastMessageDetailsHeading">
-        <span jhiTranslate="autocutApp.broadcastMessage.detail.title">Broadcast Message</span>
+        <span jhiTranslate="automotifApp.broadcastMessage.detail.title">Broadcast Message</span>
       </h2>
 
       <hr />
@@ -16,23 +16,23 @@
         <dd>
           <span>{{ broadcastMessage.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.broadcastMessage.type">Type</span></dt>
+        <dt><span jhiTranslate="automotifApp.broadcastMessage.type">Type</span></dt>
         <dd>
-          <span jhiTranslate="{{ 'autocutApp.BroadcastMessageType.' + broadcastMessage.type }}">{{ broadcastMessage.type }}</span>
+          <span jhiTranslate="{{ 'automotifApp.BroadcastMessageType.' + broadcastMessage.type }}">{{ broadcastMessage.type }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.broadcastMessage.start">Start</span></dt>
+        <dt><span jhiTranslate="automotifApp.broadcastMessage.start">Start</span></dt>
         <dd>
           <span>{{ broadcastMessage.start | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.broadcastMessage.end">End</span></dt>
+        <dt><span jhiTranslate="automotifApp.broadcastMessage.end">End</span></dt>
         <dd>
           <span>{{ broadcastMessage.end | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.broadcastMessage.usersOnly">Users Only</span></dt>
+        <dt><span jhiTranslate="automotifApp.broadcastMessage.usersOnly">Users Only</span></dt>
         <dd>
           <span>{{ broadcastMessage.usersOnly }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.broadcastMessage.dismissible">Dismissible</span></dt>
+        <dt><span jhiTranslate="automotifApp.broadcastMessage.dismissible">Dismissible</span></dt>
         <dd>
           <span>{{ broadcastMessage.dismissible }}</span>
         </dd>

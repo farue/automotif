@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="LeaseHeading">
-    <span jhiTranslate="autocutApp.lease.home.title">Leases</span>
+    <span jhiTranslate="automotifApp.lease.home.title">Leases</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.lease.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.lease.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/lease/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.lease.home.createLabel"> Create a new Lease </span>
+        <span jhiTranslate="automotifApp.lease.home.createLabel"> Create a new Lease </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="leases?.length === 0">
-    <span jhiTranslate="autocutApp.lease.home.notFound">No leases found</span>
+    <span jhiTranslate="automotifApp.lease.home.notFound">No leases found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="leases && leases.length > 0">
@@ -33,13 +33,13 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.nr">Nr</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.start">Start</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.end">End</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.blocked">Blocked</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.pictureContract">Picture Contract</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.transactionBook">Transaction Book</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.lease.apartment">Apartment</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.nr">Nr</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.start">Start</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.end">End</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.blocked">Blocked</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.pictureContract">Picture Contract</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.transactionBook">Transaction Book</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.lease.apartment">Apartment</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

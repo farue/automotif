@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="ApartmentHeading">
-    <span jhiTranslate="autocutApp.apartment.home.title">Apartments</span>
+    <span jhiTranslate="automotifApp.apartment.home.title">Apartments</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.apartment.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.apartment.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/apartment/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.apartment.home.createLabel"> Create a new Apartment </span>
+        <span jhiTranslate="automotifApp.apartment.home.createLabel"> Create a new Apartment </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="apartments?.length === 0">
-    <span jhiTranslate="autocutApp.apartment.home.notFound">No apartments found</span>
+    <span jhiTranslate="automotifApp.apartment.home.notFound">No apartments found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="apartments && apartments.length > 0">
@@ -33,11 +33,11 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.apartment.nr">Nr</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.apartment.type">Type</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.apartment.maxNumberOfLeases">Max Number Of Leases</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.apartment.internetAccess">Internet Access</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.apartment.address">Address</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.apartment.nr">Nr</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.apartment.type">Type</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.apartment.maxNumberOfLeases">Max Number Of Leases</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.apartment.internetAccess">Internet Access</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.apartment.address">Address</span></th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -47,7 +47,7 @@
             <a [routerLink]="['/apartment', apartment.id, 'view']">{{ apartment.id }}</a>
           </td>
           <td>{{ apartment.nr }}</td>
-          <td jhiTranslate="{{ 'autocutApp.ApartmentTypes.' + apartment.type }}">{{ apartment.type }}</td>
+          <td jhiTranslate="{{ 'automotifApp.ApartmentTypes.' + apartment.type }}">{{ apartment.type }}</td>
           <td>{{ apartment.maxNumberOfLeases }}</td>
           <td>
             <div *ngIf="apartment.internetAccess">

@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-8">
     <div *ngIf="tenant">
-      <h2 data-cy="tenantDetailsHeading"><span jhiTranslate="autocutApp.tenant.detail.title">Tenant</span></h2>
+      <h2 data-cy="tenantDetailsHeading"><span jhiTranslate="automotifApp.tenant.detail.title">Tenant</span></h2>
 
       <hr />
 
@@ -14,15 +14,15 @@
         <dd>
           <span>{{ tenant.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenant.firstName">First Name</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenant.firstName">First Name</span></dt>
         <dd>
           <span>{{ tenant.firstName }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenant.lastName">Last Name</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenant.lastName">Last Name</span></dt>
         <dd>
           <span>{{ tenant.lastName }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenant.pictureId">Picture Id</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenant.pictureId">Picture Id</span></dt>
         <dd>
           <div *ngIf="tenant.pictureId">
             <a (click)="openFile(tenant.pictureId, tenant.pictureIdContentType)">
@@ -35,15 +35,15 @@
             {{ tenant.pictureIdContentType }}, {{ byteSize(tenant.pictureId) }}
           </div>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenant.verified">Verified</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenant.verified">Verified</span></dt>
         <dd>
           <span>{{ tenant.verified }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenant.user">User</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenant.user">User</span></dt>
         <dd>
           <span>{{ tenant.user?.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.tenant.lease">Lease</span></dt>
+        <dt><span jhiTranslate="automotifApp.tenant.lease">Lease</span></dt>
         <dd>
           <div *ngIf="tenant.lease">
             <a [routerLink]="['/lease', tenant.lease?.id, 'view']">{{ tenant.lease?.id }}</a>

@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="SecurityPolicyHeading">
-    <span jhiTranslate="autocutApp.securityPolicy.home.title">Security Policies</span>
+    <span jhiTranslate="automotifApp.securityPolicy.home.title">Security Policies</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.securityPolicy.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.securityPolicy.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/security-policy/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.securityPolicy.home.createLabel"> Create a new Security Policy </span>
+        <span jhiTranslate="automotifApp.securityPolicy.home.createLabel"> Create a new Security Policy </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="securityPolicies?.length === 0">
-    <span jhiTranslate="autocutApp.securityPolicy.home.notFound">No securityPolicies found</span>
+    <span jhiTranslate="automotifApp.securityPolicy.home.notFound">No securityPolicies found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="securityPolicies && securityPolicies.length > 0">
@@ -33,10 +33,10 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.securityPolicy.protectionUnit">Protection Unit</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.securityPolicy.access">Access</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.securityPolicy.teamMember">Team Member</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.securityPolicy.tenant">Tenant</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.securityPolicy.protectionUnit">Protection Unit</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.securityPolicy.access">Access</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.securityPolicy.teamMember">Team Member</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.securityPolicy.tenant">Tenant</span></th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -45,8 +45,8 @@
           <td>
             <a [routerLink]="['/security-policy', securityPolicy.id, 'view']">{{ securityPolicy.id }}</a>
           </td>
-          <td jhiTranslate="{{ 'autocutApp.ProtectionUnits.' + securityPolicy.protectionUnit }}">{{ securityPolicy.protectionUnit }}</td>
-          <td jhiTranslate="{{ 'autocutApp.Access.' + securityPolicy.access }}">{{ securityPolicy.access }}</td>
+          <td jhiTranslate="{{ 'automotifApp.ProtectionUnits.' + securityPolicy.protectionUnit }}">{{ securityPolicy.protectionUnit }}</td>
+          <td jhiTranslate="{{ 'automotifApp.Access.' + securityPolicy.access }}">{{ securityPolicy.access }}</td>
           <td>
             <div *ngIf="securityPolicy.teamMember">
               <a [routerLink]="['/team-membership', securityPolicy.teamMember?.id, 'view']">{{ securityPolicy.teamMember?.id }}</a>

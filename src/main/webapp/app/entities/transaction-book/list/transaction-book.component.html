@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="TransactionBookHeading">
-    <span jhiTranslate="autocutApp.transactionBook.home.title">Transaction Books</span>
+    <span jhiTranslate="automotifApp.transactionBook.home.title">Transaction Books</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.transactionBook.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.transactionBook.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/transaction-book/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.transactionBook.home.createLabel"> Create a new Transaction Book </span>
+        <span jhiTranslate="automotifApp.transactionBook.home.createLabel"> Create a new Transaction Book </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="transactionBooks?.length === 0">
-    <span jhiTranslate="autocutApp.transactionBook.home.notFound">No transactionBooks found</span>
+    <span jhiTranslate="automotifApp.transactionBook.home.notFound">No transactionBooks found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="transactionBooks && transactionBooks.length > 0">
@@ -33,8 +33,8 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.transactionBook.name">Name</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.transactionBook.type">Type</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.transactionBook.name">Name</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.transactionBook.type">Type</span></th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -44,7 +44,7 @@
             <a [routerLink]="['/transaction-book', transactionBook.id, 'view']">{{ transactionBook.id }}</a>
           </td>
           <td>{{ transactionBook.name }}</td>
-          <td jhiTranslate="{{ 'autocutApp.TransactionBookType.' + transactionBook.type }}">{{ transactionBook.type }}</td>
+          <td jhiTranslate="{{ 'automotifApp.TransactionBookType.' + transactionBook.type }}">{{ transactionBook.type }}</td>
           <td class="text-right">
             <div class="btn-group">
               <button

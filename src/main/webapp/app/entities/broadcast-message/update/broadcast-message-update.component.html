@@ -4,7 +4,7 @@
       <h2
         id="jhi-broadcast-message-heading"
         data-cy="BroadcastMessageCreateUpdateHeading"
-        jhiTranslate="autocutApp.broadcastMessage.home.createOrEditLabel"
+        jhiTranslate="automotifApp.broadcastMessage.home.createOrEditLabel"
       >
         Create or edit a Broadcast Message
       </h2>
@@ -18,11 +18,11 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.broadcastMessage.type" for="field_type">Type</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.broadcastMessage.type" for="field_type">Type</label>
           <select class="form-control" name="type" formControlName="type" id="field_type" data-cy="type">
-            <option [ngValue]="null">{{ 'autocutApp.BroadcastMessageType.null' | translate }}</option>
+            <option [ngValue]="null">{{ 'automotifApp.BroadcastMessageType.null' | translate }}</option>
             <option *ngFor="let broadcastMessageType of broadcastMessageTypeValues" [value]="broadcastMessageType">
-              {{ 'autocutApp.BroadcastMessageType.' + broadcastMessageType | translate }}
+              {{ 'automotifApp.BroadcastMessageType.' + broadcastMessageType | translate }}
             </option>
           </select>
           <div *ngIf="editForm.get('type')!.invalid && (editForm.get('type')!.dirty || editForm.get('type')!.touched)">
@@ -33,7 +33,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.broadcastMessage.start" for="field_start">Start</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.broadcastMessage.start" for="field_start">Start</label>
           <div class="d-flex">
             <input
               id="field_start"
@@ -48,7 +48,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.broadcastMessage.end" for="field_end">End</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.broadcastMessage.end" for="field_end">End</label>
           <div class="d-flex">
             <input
               id="field_end"
@@ -63,12 +63,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.broadcastMessage.usersOnly" for="field_usersOnly">Users Only</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.broadcastMessage.usersOnly" for="field_usersOnly">Users Only</label>
           <input type="checkbox" class="form-check" name="usersOnly" id="field_usersOnly" data-cy="usersOnly" formControlName="usersOnly" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.broadcastMessage.dismissible" for="field_dismissible"
+          <label class="form-control-label" jhiTranslate="automotifApp.broadcastMessage.dismissible" for="field_dismissible"
             >Dismissible</label
           >
           <input

@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-8">
     <div *ngIf="timesheetTimer">
-      <h2 data-cy="timesheetTimerDetailsHeading"><span jhiTranslate="autocutApp.timesheetTimer.detail.title">Timesheet Timer</span></h2>
+      <h2 data-cy="timesheetTimerDetailsHeading"><span jhiTranslate="automotifApp.timesheetTimer.detail.title">Timesheet Timer</span></h2>
 
       <hr />
 
@@ -14,19 +14,19 @@
         <dd>
           <span>{{ timesheetTimer.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetTimer.start">Start</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetTimer.start">Start</span></dt>
         <dd>
           <span>{{ timesheetTimer.start | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetTimer.pauseStart">Pause Start</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetTimer.pauseStart">Pause Start</span></dt>
         <dd>
           <span>{{ timesheetTimer.pauseStart | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetTimer.pause">Pause</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetTimer.pause">Pause</span></dt>
         <dd>
           <span>{{ timesheetTimer.pause }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetTimer.timesheet">Timesheet</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetTimer.timesheet">Timesheet</span></dt>
         <dd>
           <div *ngIf="timesheetTimer.timesheet">
             <a [routerLink]="['/timesheet', timesheetTimer.timesheet?.id, 'view']">{{ timesheetTimer.timesheet?.id }}</a>

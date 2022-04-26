@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="TeamHeading">
-    <span jhiTranslate="autocutApp.team.home.title">Teams</span>
+    <span jhiTranslate="automotifApp.team.home.title">Teams</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.team.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.team.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/team/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.team.home.createLabel"> Create a new Team </span>
+        <span jhiTranslate="automotifApp.team.home.createLabel"> Create a new Team </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="teams?.length === 0">
-    <span jhiTranslate="autocutApp.team.home.notFound">No teams found</span>
+    <span jhiTranslate="automotifApp.team.home.notFound">No teams found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="teams && teams.length > 0">
@@ -33,8 +33,8 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.team.name">Name</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.team.email">Email</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.team.name">Name</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.team.email">Email</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

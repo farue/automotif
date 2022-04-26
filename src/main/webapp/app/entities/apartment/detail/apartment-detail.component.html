@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-8">
     <div *ngIf="apartment">
-      <h2 data-cy="apartmentDetailsHeading"><span jhiTranslate="autocutApp.apartment.detail.title">Apartment</span></h2>
+      <h2 data-cy="apartmentDetailsHeading"><span jhiTranslate="automotifApp.apartment.detail.title">Apartment</span></h2>
 
       <hr />
 
@@ -14,25 +14,25 @@
         <dd>
           <span>{{ apartment.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.apartment.nr">Nr</span></dt>
+        <dt><span jhiTranslate="automotifApp.apartment.nr">Nr</span></dt>
         <dd>
           <span>{{ apartment.nr }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.apartment.type">Type</span></dt>
+        <dt><span jhiTranslate="automotifApp.apartment.type">Type</span></dt>
         <dd>
-          <span jhiTranslate="{{ 'autocutApp.ApartmentTypes.' + apartment.type }}">{{ apartment.type }}</span>
+          <span jhiTranslate="{{ 'automotifApp.ApartmentTypes.' + apartment.type }}">{{ apartment.type }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.apartment.maxNumberOfLeases">Max Number Of Leases</span></dt>
+        <dt><span jhiTranslate="automotifApp.apartment.maxNumberOfLeases">Max Number Of Leases</span></dt>
         <dd>
           <span>{{ apartment.maxNumberOfLeases }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.apartment.internetAccess">Internet Access</span></dt>
+        <dt><span jhiTranslate="automotifApp.apartment.internetAccess">Internet Access</span></dt>
         <dd>
           <div *ngIf="apartment.internetAccess">
             <a [routerLink]="['/internet-access', apartment.internetAccess?.id, 'view']">{{ apartment.internetAccess?.id }}</a>
           </div>
         </dd>
-        <dt><span jhiTranslate="autocutApp.apartment.address">Address</span></dt>
+        <dt><span jhiTranslate="automotifApp.apartment.address">Address</span></dt>
         <dd>
           <div *ngIf="apartment.address">
             <a [routerLink]="['/address', apartment.address?.id, 'view']">{{ apartment.address?.id }}</a>

@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="NetworkSwitchStatusHeading">
-    <span jhiTranslate="autocutApp.networkSwitchStatus.home.title">Network Switch Statuses</span>
+    <span jhiTranslate="automotifApp.networkSwitchStatus.home.title">Network Switch Statuses</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.networkSwitchStatus.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.networkSwitchStatus.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/network-switch-status/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.networkSwitchStatus.home.createLabel"> Create a new Network Switch Status </span>
+        <span jhiTranslate="automotifApp.networkSwitchStatus.home.createLabel"> Create a new Network Switch Status </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="networkSwitchStatuses?.length === 0">
-    <span jhiTranslate="autocutApp.networkSwitchStatus.home.notFound">No networkSwitchStatuses found</span>
+    <span jhiTranslate="automotifApp.networkSwitchStatus.home.notFound">No networkSwitchStatuses found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="networkSwitchStatuses && networkSwitchStatuses.length > 0">
@@ -33,14 +33,14 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.port">Port</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.name">Name</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.status">Status</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.vlan">Vlan</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.speed">Speed</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.type">Type</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.timestamp">Timestamp</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.networkSwitchStatus.networkSwitch">Network Switch</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.port">Port</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.name">Name</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.status">Status</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.vlan">Vlan</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.speed">Speed</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.type">Type</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.timestamp">Timestamp</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.networkSwitchStatus.networkSwitch">Network Switch</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

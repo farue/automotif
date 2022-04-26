@@ -26,7 +26,7 @@
       </div>
     </div>
     <div fxLayout="row" fxLayoutAlign="space-between" fxLayoutGap="16px">
-      <div fxFlexOffset="5%" class="text-md-emph">{{ 'autocutApp.TransactionKind.' + transaction.type | translate }}</div>
+      <div fxFlexOffset="5%" class="text-md-emph">{{ 'automotifApp.TransactionKind.' + transaction.type | translate }}</div>
       <div *ngIf="!isEqual(transaction.valueDate!, transaction.bookingDate!)" class="mat-small flex-child text-right text-md-emph">
         <span translate>transaction.booked</span> {{ transaction.bookingDate | i18nDate: undefined:'L LT' }}
       </div>

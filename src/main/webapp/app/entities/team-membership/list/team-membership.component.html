@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="TeamMembershipHeading">
-    <span jhiTranslate="autocutApp.teamMembership.home.title">Team Memberships</span>
+    <span jhiTranslate="automotifApp.teamMembership.home.title">Team Memberships</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.teamMembership.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.teamMembership.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/team-membership/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.teamMembership.home.createLabel"> Create a new Team Membership </span>
+        <span jhiTranslate="automotifApp.teamMembership.home.createLabel"> Create a new Team Membership </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="teamMemberships?.length === 0">
-    <span jhiTranslate="autocutApp.teamMembership.home.notFound">No teamMemberships found</span>
+    <span jhiTranslate="automotifApp.teamMembership.home.notFound">No teamMemberships found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="teamMemberships && teamMemberships.length > 0">
@@ -33,11 +33,11 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.teamMembership.role">Role</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.teamMembership.start">Start</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.teamMembership.end">End</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.teamMembership.tenant">Tenant</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.teamMembership.team">Team</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.teamMembership.role">Role</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.teamMembership.start">Start</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.teamMembership.end">End</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.teamMembership.tenant">Tenant</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.teamMembership.team">Team</span></th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -46,7 +46,7 @@
           <td>
             <a [routerLink]="['/team-membership', teamMembership.id, 'view']">{{ teamMembership.id }}</a>
           </td>
-          <td jhiTranslate="{{ 'autocutApp.TeamRole.' + teamMembership.role }}">{{ teamMembership.role }}</td>
+          <td jhiTranslate="{{ 'automotifApp.TeamRole.' + teamMembership.role }}">{{ teamMembership.role }}</td>
           <td>{{ teamMembership.start | formatMediumDate }}</td>
           <td>{{ teamMembership.end | formatMediumDate }}</td>
           <td>

@@ -2,7 +2,7 @@
   <div class="col-8">
     <div *ngIf="timesheetProject">
       <h2 data-cy="timesheetProjectDetailsHeading">
-        <span jhiTranslate="autocutApp.timesheetProject.detail.title">Timesheet Project</span>
+        <span jhiTranslate="automotifApp.timesheetProject.detail.title">Timesheet Project</span>
       </h2>
 
       <hr />
@@ -16,25 +16,25 @@
         <dd>
           <span>{{ timesheetProject.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProject.name">Name</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProject.name">Name</span></dt>
         <dd>
           <span>{{ timesheetProject.name }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProject.start">Start</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProject.start">Start</span></dt>
         <dd>
           <span>{{ timesheetProject.start | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProject.end">End</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProject.end">End</span></dt>
         <dd>
           <span>{{ timesheetProject.end | formatMediumDatetime }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProject.owner">Owner</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProject.owner">Owner</span></dt>
         <dd>
           <div *ngIf="timesheetProject.owner">
             <a [routerLink]="['/tenant', timesheetProject.owner?.id, 'view']">{{ timesheetProject.owner?.id }}</a>
           </div>
         </dd>
-        <dt><span jhiTranslate="autocutApp.timesheetProject.tasks">Tasks</span></dt>
+        <dt><span jhiTranslate="automotifApp.timesheetProject.tasks">Tasks</span></dt>
         <dd>
           <span *ngFor="let tasks of timesheetProject.tasks; let last = last">
             <a [routerLink]="['/timesheet-task', tasks?.id, 'view']">{{ tasks.id }}</a

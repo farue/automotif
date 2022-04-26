@@ -4,7 +4,7 @@
       <h2
         id="jhi-bank-transaction-heading"
         data-cy="BankTransactionCreateUpdateHeading"
-        jhiTranslate="autocutApp.bankTransaction.home.createOrEditLabel"
+        jhiTranslate="automotifApp.bankTransaction.home.createOrEditLabel"
       >
         Create or edit a Bank Transaction
       </h2>
@@ -18,7 +18,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.bookingDate" for="field_bookingDate"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.bookingDate" for="field_bookingDate"
             >Booking Date</label
           >
           <div class="d-flex">
@@ -51,7 +51,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.valueDate" for="field_valueDate">Value Date</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.valueDate" for="field_valueDate">Value Date</label>
           <div class="d-flex">
             <input
               id="field_valueDate"
@@ -82,7 +82,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.value" for="field_value">Value</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.value" for="field_value">Value</label>
           <input type="number" class="form-control" name="value" id="field_value" data-cy="value" formControlName="value" />
           <div *ngIf="editForm.get('value')!.invalid && (editForm.get('value')!.dirty || editForm.get('value')!.touched)">
             <small class="form-text text-danger" *ngIf="editForm.get('value')?.errors?.required" jhiTranslate="entity.validation.required">
@@ -95,7 +95,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.balanceAfter" for="field_balanceAfter"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.balanceAfter" for="field_balanceAfter"
             >Balance After</label
           >
           <input
@@ -127,12 +127,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.type" for="field_type">Type</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.type" for="field_type">Type</label>
           <input type="text" class="form-control" name="type" id="field_type" data-cy="type" formControlName="type" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.description" for="field_description"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.description" for="field_description"
             >Description</label
           >
           <input
@@ -146,7 +146,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.customerRef" for="field_customerRef"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.customerRef" for="field_customerRef"
             >Customer Ref</label
           >
           <input
@@ -160,32 +160,32 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.gvCode" for="field_gvCode">Gv Code</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.gvCode" for="field_gvCode">Gv Code</label>
           <input type="text" class="form-control" name="gvCode" id="field_gvCode" data-cy="gvCode" formControlName="gvCode" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.endToEnd" for="field_endToEnd">End To End</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.endToEnd" for="field_endToEnd">End To End</label>
           <input type="text" class="form-control" name="endToEnd" id="field_endToEnd" data-cy="endToEnd" formControlName="endToEnd" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.primanota" for="field_primanota">Primanota</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.primanota" for="field_primanota">Primanota</label>
           <input type="text" class="form-control" name="primanota" id="field_primanota" data-cy="primanota" formControlName="primanota" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.creditor" for="field_creditor">Creditor</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.creditor" for="field_creditor">Creditor</label>
           <input type="text" class="form-control" name="creditor" id="field_creditor" data-cy="creditor" formControlName="creditor" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.mandate" for="field_mandate">Mandate</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.mandate" for="field_mandate">Mandate</label>
           <input type="text" class="form-control" name="mandate" id="field_mandate" data-cy="mandate" formControlName="mandate" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.bankAccount" for="field_bankAccount"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.bankAccount" for="field_bankAccount"
             >Bank Account</label
           >
           <select class="form-control" id="field_bankAccount" data-cy="bankAccount" name="bankAccount" formControlName="bankAccount">
@@ -213,7 +213,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.contraBankAccount" for="field_contraBankAccount"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.contraBankAccount" for="field_contraBankAccount"
             >Contra Bank Account</label
           >
           <select
@@ -238,7 +238,7 @@
         </div>
 
         <div class="form-group">
-          <label jhiTranslate="autocutApp.bankTransaction.left" for="field_lefts">Left</label>
+          <label jhiTranslate="automotifApp.bankTransaction.left" for="field_lefts">Left</label>
           <select class="form-control" id="field_lefts" data-cy="left" multiple name="lefts" formControlName="lefts">
             <option
               [ngValue]="getSelectedBankTransaction(bankTransactionOption, editForm.get('lefts')!.value)"
@@ -250,7 +250,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.bankTransaction.transactionBook" for="field_transactionBook"
+          <label class="form-control-label" jhiTranslate="automotifApp.bankTransaction.transactionBook" for="field_transactionBook"
             >Transaction Book</label
           >
           <select

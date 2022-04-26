@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="LaundryProgramHeading">
-    <span jhiTranslate="autocutApp.laundryProgram.home.title">Laundry Programs</span>
+    <span jhiTranslate="automotifApp.laundryProgram.home.title">Laundry Programs</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.laundryProgram.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.laundryProgram.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/laundry-program/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.laundryProgram.home.createLabel"> Create a new Laundry Program </span>
+        <span jhiTranslate="automotifApp.laundryProgram.home.createLabel"> Create a new Laundry Program </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="laundryPrograms?.length === 0">
-    <span jhiTranslate="autocutApp.laundryProgram.home.notFound">No laundryPrograms found</span>
+    <span jhiTranslate="automotifApp.laundryProgram.home.notFound">No laundryPrograms found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="laundryPrograms && laundryPrograms.length > 0">
@@ -33,11 +33,11 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryProgram.name">Name</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryProgram.subprogram">Subprogram</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryProgram.spin">Spin</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryProgram.preWash">Pre Wash</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.laundryProgram.protect">Protect</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryProgram.name">Name</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryProgram.subprogram">Subprogram</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryProgram.spin">Spin</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryProgram.preWash">Pre Wash</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.laundryProgram.protect">Protect</span></th>
           <th scope="col"></th>
         </tr>
       </thead>

@@ -4,7 +4,7 @@
       <h2
         id="jhi-timesheet-timer-heading"
         data-cy="TimesheetTimerCreateUpdateHeading"
-        jhiTranslate="autocutApp.timesheetTimer.home.createOrEditLabel"
+        jhiTranslate="automotifApp.timesheetTimer.home.createOrEditLabel"
       >
         Create or edit a Timesheet Timer
       </h2>
@@ -18,7 +18,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTimer.start" for="field_start">Start</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.timesheetTimer.start" for="field_start">Start</label>
           <div class="d-flex">
             <input
               id="field_start"
@@ -45,7 +45,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTimer.pauseStart" for="field_pauseStart">Pause Start</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.timesheetTimer.pauseStart" for="field_pauseStart">Pause Start</label>
           <div class="d-flex">
             <input
               id="field_pauseStart"
@@ -60,12 +60,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTimer.pause" for="field_pause">Pause</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.timesheetTimer.pause" for="field_pause">Pause</label>
           <input type="number" class="form-control" name="pause" id="field_pause" data-cy="pause" formControlName="pause" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.timesheetTimer.timesheet" for="field_timesheet">Timesheet</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.timesheetTimer.timesheet" for="field_timesheet">Timesheet</label>
           <select class="form-control" id="field_timesheet" data-cy="timesheet" name="timesheet" formControlName="timesheet">
             <option *ngIf="editForm.get(['timesheet'])!.value == null" [ngValue]="null" selected></option>
             <option

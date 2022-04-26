@@ -4,7 +4,7 @@
       <h2
         id="jhi-transaction-book-heading"
         data-cy="TransactionBookCreateUpdateHeading"
-        jhiTranslate="autocutApp.transactionBook.home.createOrEditLabel"
+        jhiTranslate="automotifApp.transactionBook.home.createOrEditLabel"
       >
         Create or edit a Transaction Book
       </h2>
@@ -18,16 +18,16 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.transactionBook.name" for="field_name">Name</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.transactionBook.name" for="field_name">Name</label>
           <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.transactionBook.type" for="field_type">Type</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.transactionBook.type" for="field_type">Type</label>
           <select class="form-control" name="type" formControlName="type" id="field_type" data-cy="type">
-            <option [ngValue]="null">{{ 'autocutApp.TransactionBookType.null' | translate }}</option>
+            <option [ngValue]="null">{{ 'automotifApp.TransactionBookType.null' | translate }}</option>
             <option *ngFor="let transactionBookType of transactionBookTypeValues" [value]="transactionBookType">
-              {{ 'autocutApp.TransactionBookType.' + transactionBookType | translate }}
+              {{ 'automotifApp.TransactionBookType.' + transactionBookType | translate }}
             </option>
           </select>
           <div *ngIf="editForm.get('type')!.invalid && (editForm.get('type')!.dirty || editForm.get('type')!.touched)">

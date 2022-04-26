@@ -4,7 +4,7 @@
       <h2
         id="jhi-wash-history-heading"
         data-cy="WashHistoryCreateUpdateHeading"
-        jhiTranslate="autocutApp.washHistory.home.createOrEditLabel"
+        jhiTranslate="automotifApp.washHistory.home.createOrEditLabel"
       >
         Create or edit a Wash History
       </h2>
@@ -18,7 +18,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.usingDate" for="field_usingDate">Using Date</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.usingDate" for="field_usingDate">Using Date</label>
           <div class="d-flex">
             <input
               id="field_usingDate"
@@ -33,7 +33,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.reservationDate" for="field_reservationDate"
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.reservationDate" for="field_reservationDate"
             >Reservation Date</label
           >
           <div class="d-flex">
@@ -50,7 +50,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.lastModifiedDate" for="field_lastModifiedDate"
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.lastModifiedDate" for="field_lastModifiedDate"
             >Last Modified Date</label
           >
           <div class="d-flex">
@@ -67,17 +67,17 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.status" for="field_status">Status</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.status" for="field_status">Status</label>
           <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
-            <option [ngValue]="null">{{ 'autocutApp.WashHistoryStatus.null' | translate }}</option>
+            <option [ngValue]="null">{{ 'automotifApp.WashHistoryStatus.null' | translate }}</option>
             <option *ngFor="let washHistoryStatus of washHistoryStatusValues" [value]="washHistoryStatus">
-              {{ 'autocutApp.WashHistoryStatus.' + washHistoryStatus | translate }}
+              {{ 'automotifApp.WashHistoryStatus.' + washHistoryStatus | translate }}
             </option>
           </select>
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.reservationTenant" for="field_reservationTenant"
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.reservationTenant" for="field_reservationTenant"
             >Reservation Tenant</label
           >
           <select
@@ -100,7 +100,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.usingTenant" for="field_usingTenant">Using Tenant</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.usingTenant" for="field_usingTenant">Using Tenant</label>
           <select class="form-control" id="field_usingTenant" data-cy="usingTenant" name="usingTenant" formControlName="usingTenant">
             <option [ngValue]="null"></option>
             <option
@@ -113,7 +113,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.machine" for="field_machine">Machine</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.machine" for="field_machine">Machine</label>
           <select class="form-control" id="field_machine" data-cy="machine" name="machine" formControlName="machine">
             <option [ngValue]="null"></option>
             <option
@@ -128,7 +128,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-control-label" jhiTranslate="autocutApp.washHistory.program" for="field_program">Program</label>
+          <label class="form-control-label" jhiTranslate="automotifApp.washHistory.program" for="field_program">Program</label>
           <select class="form-control" id="field_program" data-cy="program" name="program" formControlName="program">
             <option [ngValue]="null"></option>
             <option

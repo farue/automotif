@@ -2,7 +2,7 @@
   <div class="col-8">
     <div *ngIf="laundryMachineProgram">
       <h2 data-cy="laundryMachineProgramDetailsHeading">
-        <span jhiTranslate="autocutApp.laundryMachineProgram.detail.title">Laundry Machine Program</span>
+        <span jhiTranslate="automotifApp.laundryMachineProgram.detail.title">Laundry Machine Program</span>
       </h2>
 
       <hr />
@@ -16,17 +16,17 @@
         <dd>
           <span>{{ laundryMachineProgram.id }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.laundryMachineProgram.time">Time</span></dt>
+        <dt><span jhiTranslate="automotifApp.laundryMachineProgram.time">Time</span></dt>
         <dd>
           <span>{{ laundryMachineProgram.time }}</span>
         </dd>
-        <dt><span jhiTranslate="autocutApp.laundryMachineProgram.program">Program</span></dt>
+        <dt><span jhiTranslate="automotifApp.laundryMachineProgram.program">Program</span></dt>
         <dd>
           <div *ngIf="laundryMachineProgram.program">
             <a [routerLink]="['/laundry-program', laundryMachineProgram.program?.id, 'view']">{{ laundryMachineProgram.program?.id }}</a>
           </div>
         </dd>
-        <dt><span jhiTranslate="autocutApp.laundryMachineProgram.machine">Machine</span></dt>
+        <dt><span jhiTranslate="automotifApp.laundryMachineProgram.machine">Machine</span></dt>
         <dd>
           <div *ngIf="laundryMachineProgram.machine">
             <a [routerLink]="['/laundry-machine', laundryMachineProgram.machine?.id, 'view']">{{ laundryMachineProgram.machine?.id }}</a>

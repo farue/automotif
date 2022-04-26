@@ -1,11 +1,11 @@
 <div>
   <h2 id="page-heading" data-cy="InternetAccessHeading">
-    <span jhiTranslate="autocutApp.internetAccess.home.title">Internet Accesses</span>
+    <span jhiTranslate="automotifApp.internetAccess.home.title">Internet Accesses</span>
 
     <div class="d-flex justify-content-end">
       <button class="btn btn-info mr-2" (click)="loadAll()" [disabled]="isLoading">
         <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
-        <span jhiTranslate="autocutApp.internetAccess.home.refreshListLabel">Refresh List</span>
+        <span jhiTranslate="automotifApp.internetAccess.home.refreshListLabel">Refresh List</span>
       </button>
 
       <button
@@ -15,7 +15,7 @@
         [routerLink]="['/internet-access/new']"
       >
         <fa-icon icon="plus"></fa-icon>
-        <span jhiTranslate="autocutApp.internetAccess.home.createLabel"> Create a new Internet Access </span>
+        <span jhiTranslate="automotifApp.internetAccess.home.createLabel"> Create a new Internet Access </span>
       </button>
     </div>
   </h2>
@@ -25,7 +25,7 @@
   <jhi-alert></jhi-alert>
 
   <div class="alert alert-warning" id="no-result" *ngIf="internetAccesses?.length === 0">
-    <span jhiTranslate="autocutApp.internetAccess.home.notFound">No internetAccesses found</span>
+    <span jhiTranslate="automotifApp.internetAccess.home.notFound">No internetAccesses found</span>
   </div>
 
   <div class="table-responsive" id="entities" *ngIf="internetAccesses && internetAccesses.length > 0">
@@ -33,11 +33,11 @@
       <thead>
         <tr>
           <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.internetAccess.ip1">Ip 1</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.internetAccess.ip2">Ip 2</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.internetAccess.switchInterface">Switch Interface</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.internetAccess.port">Port</span></th>
-          <th scope="col"><span jhiTranslate="autocutApp.internetAccess.networkSwitch">Network Switch</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.internetAccess.ip1">Ip 1</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.internetAccess.ip2">Ip 2</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.internetAccess.switchInterface">Switch Interface</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.internetAccess.port">Port</span></th>
+          <th scope="col"><span jhiTranslate="automotifApp.internetAccess.networkSwitch">Network Switch</span></th>
           <th scope="col"></th>
         </tr>
       </thead>
