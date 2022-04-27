@@ -201,5 +201,5 @@
       "not.image": "Es wird erwartet, dass die Datei ein Bild ist. Die Datei ist jedoch vom Typ \"{{ fileType }}\""
     }
   },
-  "footer": "© {{year}} FaRü Familienwohnheim Rütscher Straße. Alle Rechte vorbehalten."
+  "footer": "FaRü © {{year}}"
 }

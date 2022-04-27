@@ -1,13 +1,14 @@
 <jhi-page-ribbon></jhi-page-ribbon>
 
-<div>
-  <router-outlet name="navbar"></router-outlet>
-</div>
+<div fxLayout="column" class="h-100">
+  <div>
+    <router-outlet name="navbar"></router-outlet>
+  </div>
 
-<jhi-broadcast-messages></jhi-broadcast-messages>
+  <jhi-broadcast-messages></jhi-broadcast-messages>
 
-<div class="container-fluid mt-2">
-  <router-outlet></router-outlet>
-
-  <jhi-footer></jhi-footer>
+  <div class="container-fluid my-3" fxLayout="column" fxFlex="1 0 auto">
+    <router-outlet></router-outlet>
+  </div>
+  <jhi-footer fxLayout="row" fxLayoutAlign="center"></jhi-footer>
 </div>
