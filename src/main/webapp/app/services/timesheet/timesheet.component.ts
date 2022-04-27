@@ -28,6 +28,7 @@ export class TimesheetComponent implements OnInit {
           if (this.autoRedirectIfOneItem && timesheets.length === 1) {
             this.router.navigate([timesheets[0].id, 'time'], {
               relativeTo: this.activatedRoute,
+              replaceUrl: true,
             });
           }
         })

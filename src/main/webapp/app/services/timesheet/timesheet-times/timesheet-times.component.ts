@@ -190,6 +190,7 @@ export class TimesheetTimesComponent implements OnInit, OnDestroy {
         size: this.itemsPerPage,
         sort: this.sort,
       },
+      replaceUrl: true,
     });
   }
 }
