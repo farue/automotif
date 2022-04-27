@@ -1,5 +1,5 @@
 <jhi-container width="large">
-  <mtx-alert *ngIf="!error" type="danger">
+  <mtx-alert *ngIf="error" type="danger">
     <span [innerHTML]="'contact.error.generic' | translate"></span>
   </mtx-alert>
   <div *ngIf="!success" fxLayout="column">
