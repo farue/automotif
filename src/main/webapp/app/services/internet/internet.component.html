@@ -1,12 +1,12 @@
 <jhi-container>
-  <div *ngIf="networkStatus">
+  <div>
     <h2 translate>internet.status.title</h2>
     <div fxLayout="column" fxLayoutAlign=" center">
       <jhi-internet-status [networkStatus]="networkStatus"></jhi-internet-status>
       <button mat-flat-button [loading]="updatingStatus" (click)="updateStatus()" color="primary" class="button-update mt-4 mb-2">
         <span translate>internet.status.update</span>
       </button>
-      <div class="last-updated">
+      <div *ngIf="networkStatus" class="last-updated">
         {{ 'internet.status.lastUpdate' | translate: { timestamp: networkStatus.lastUpdate | i18nDate: undefined:'L LT' } }}
       </div>
     </div>
@@ -22,17 +22,17 @@
           </mat-expansion-panel-header>
           <table mat-table [dataSource]="dataSourceStatusHelp" fxFill>
             <ng-container matColumnDef="symbol">
-              <td mat-cell *matCellDef="let element" class="pr-2 py-1">
+              <td mat-cell *matCellDef="let element" class="pr-2 py-2">
                 <div [ngClass]="['status', 'status-' + element.status]"></div>
               </td>
             </ng-container>
             <ng-container matColumnDef="status">
-              <td mat-cell *matCellDef="let element" class="pr-2">
+              <td mat-cell *matCellDef="let element" class="pr-2 py-2">
                 <b>{{ 'internet.status.portStatus.' + element.status | translate }}</b>
               </td>
             </ng-container>
             <ng-container matColumnDef="description">
-              <td mat-cell *matCellDef="let element">
+              <td mat-cell *matCellDef="let element" class="py-2">
                 <div [innerHTML]="'internet.help.status.' + element.status | translate"></div>
               </td>
             </ng-container>

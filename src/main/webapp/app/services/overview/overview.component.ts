@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { WashingService } from 'app/services/washing/washing.service';
 import { isEqual, last } from 'lodash-es';
 import { forkJoin, Observable, of, timer } from 'rxjs';
-import { catchError, distinctUntilChanged, filter, map, switchMap } from 'rxjs/operators';
+import { catchError, distinctUntilChanged, filter, finalize, map, switchMap } from 'rxjs/operators';
 import { Machine } from 'app/entities/washing/washing.model';
 import { LoggedInUserService } from 'app/shared/service/logged-in-user.service';
 import { MediaService } from 'app/shared/service/media.service';
@@ -38,7 +38,8 @@ export class OverviewComponent {
     distinctUntilChanged(isEqual)
   );
 
-  networkStatus$ = this.loggedInUserService.networkStatus();
+  loadingNetworkStatus = true;
+  networkStatus$ = this.loggedInUserService.networkStatus().pipe(finalize(() => (this.loadingNetworkStatus = false)));
 
   balances$: Observable<TransactionBookWithTransaction[]> = this.loggedInUserService.transactionBooks().pipe(
     switchMap(transactionBooks =>

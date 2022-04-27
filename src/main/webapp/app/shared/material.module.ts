@@ -26,6 +26,8 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MtxButtonModule } from '@ng-matero/extensions/button';
 import { MtxAlertModule } from '@ng-matero/extensions/alert';
 import { MtxDialogModule } from '@ng-matero/extensions/dialog';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @NgModule({
   exports: [
@@ -51,11 +53,13 @@ import { MtxDialogModule } from '@ng-matero/extensions/dialog';
     MatStepperModule,
     MatTableModule,
     MatAutocompleteModule,
+    MatProgressBarModule,
     NgxMaskModule,
     MtxDatetimepickerModule,
     MtxButtonModule,
     MtxAlertModule,
     MtxDialogModule,
+    MtxLoaderModule,
   ],
 })
 export class MaterialModule {}

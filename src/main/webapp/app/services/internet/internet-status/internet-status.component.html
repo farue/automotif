@@ -1,17 +1,24 @@
-<div *ngIf="networkStatus" fxLayout="column" fxLayoutAlign=" center">
-  <div [ngClass]="['status', 'status-' + networkStatus.status]"></div>
-  <div class="text-center mt-4">
-    <span
-      ><b>{{ 'internet.status.portStatus.' + networkStatus.status | translate }}</b></span
-    >
-    <span *ngIf="networkStatus.speed > 0" [innerHTML]="'internet.status.withSpeed' | translate: { speed: networkStatus.speed }"></span>
-  </div>
-  <div
-    *ngIf="networkStatus.speed > 0"
-    class="max-speed text-center"
-    translate
-    [translateParams]="{ speed: networkStatus.maxPossibleSpeed }"
-  >
-    internet.status.maxSpeed
-  </div>
+<div fxLayout="column" fxLayoutAlign=" center">
+  <div [ngClass]="['status', 'status-' + (networkStatus ? networkStatus.status : 'unknown'), 'size-' + size]"></div>
+
+  <ng-container *ngIf="networkStatus">
+    <div [ngClass]="['text-center', size === 'normal' ? 'mt-4' : 'mt-2']">
+      <b>{{ 'internet.status.portStatus.' + networkStatus.status | translate }}</b>
+    </div>
+    <div *ngIf="networkStatus.speed > 0 && networkStatus.maxPossibleSpeed > 0">
+      <div>{{ networkStatus.speed }} / {{ networkStatus.maxPossibleSpeed }} MBit/s</div>
+      <mat-progress-bar
+        class="mt-2"
+        [value]="(networkStatus.speed / networkStatus.maxPossibleSpeed) * 100"
+        mode="determinate"
+      ></mat-progress-bar>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!networkStatus">
+    <div class="text-center mt-4">
+      <span
+        ><b>{{ 'internet.status.portStatus.unknown' | translate }}</b></span
+      >
+    </div>
+  </ng-container>
 </div>

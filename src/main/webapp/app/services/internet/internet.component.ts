@@ -20,7 +20,13 @@ export class InternetComponent implements OnInit {
     { key: 'internet.ipData.dns3', value: '8.8.8.8' },
   ];
 
-  dataSourceStatusHelp = [{ status: 'connected' }, { status: 'notconnect' }, { status: 'disabled' }, { status: 'err-disabled' }];
+  dataSourceStatusHelp = [
+    { status: 'connected' },
+    { status: 'notconnect' },
+    { status: 'disabled' },
+    { status: 'err-disabled' },
+    { status: 'unknown' },
+  ];
 
   error = false;
   updatingStatus = false;

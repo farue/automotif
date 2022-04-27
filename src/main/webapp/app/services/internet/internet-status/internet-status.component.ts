@@ -8,5 +8,7 @@ import { NetworkStatus } from 'app/entities/internet/network-status.model';
 })
 export class InternetStatusComponent {
   @Input()
-  networkStatus?: NetworkStatus;
+  networkStatus?: NetworkStatus | null;
+  @Input()
+  size: 'normal' | 'small' = 'normal';
 }

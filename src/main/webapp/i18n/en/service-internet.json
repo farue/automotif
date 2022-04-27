@@ -6,7 +6,8 @@
         "connected": "Connected",
         "notconnect": "Not connected",
         "disabled": "Disabled",
-        "err-disabled": "Error"
+        "err-disabled": "Error",
+        "unknown": "Unknown"
       },
       "withSpeed": "with <b>{{ speed }} MBit/s</b>",
       "maxSpeed": "max. possible speed: {{ speed }} MBit/s",
@@ -47,7 +48,8 @@
         "connected": "Your internet connection is <b>enabled</b> and the switch detected that a device is <b>connected</b>. If you are still unable to use the internet, it is most likely due to the IP configuration on your device (see below: Setup).",
         "notconnect": "Your internet connection is <b>enabled</b> but there is <b>no device connected</b>. If you have a device connected, the switch is not able to detect it. Please check that all cables are not damaged and firmly connected.",
         "disabled": "</p>Your internet connection may be <b>disabled</b> if your account balance is negative. Please transfer the missing amount. We will enable your internet as soon as your account is balanced again. Please refrain from contacting us as this is not an error and we will not enable your internet before your account is balanced.</p><p>If you just moved in, please try updating the status as the displayed status may be slightly outdated. If it is still disabled, please contact the networking team.</p>",
-        "err-disabled": "There was an <b>error</b> with your switch port that caused it to go into status err-disabled. You cannot fix this by yourself. Please contact the networking team."
+        "err-disabled": "There was an <b>error</b> with your switch port that caused it to go into status err-disabled. You cannot fix this by yourself. Please contact the networking team.",
+        "unknown": "The status could not be determined. Maybe this is due to maintenance of our networking infrastructure. Please try again later."
       },
       "speedSlowerThanMax": {
         "title": "Why does it say my speed is slower than the maximum possible speed?",

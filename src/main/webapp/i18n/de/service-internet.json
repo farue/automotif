@@ -6,7 +6,8 @@
         "connected": "Verbunden",
         "notconnect": "Nicht verbunden",
         "disabled": "Deaktiviert",
-        "err-disabled": "Fehler"
+        "err-disabled": "Fehler",
+        "unknown": "Unbekannt"
       },
       "withSpeed": "mit <b>{{ speed }} MBit/s</b>",
       "maxSpeed": "max. mögliche Geschwindigkeit: {{ speed }} MBit/s",
@@ -46,8 +47,9 @@
         "title": "Was bedeuten die Status?",
         "connected": "Dein Internetanschluss ist <b>aktiviert</b> und der Switch hat erkannt, dass ein Gerät <b>verbunden</b> ist. Wenn du trotzdem das Internet noch nicht nutzen kannst, liegt es sehr wahrscheinlich an den IP Einstellungen deines Geräts (siehe unten: Einrichtung).",
         "notconnect": "Dein Internetanschluss ist <b>aktiviert</b>, aber <b>kein Gerät ist verbunden</b>. Wenn du ein Gerät verbunden hast, kann der Switch es nicht erkennen. Bitte prüfe ob alle Kabel unbeschädigt und fest verbunden sind.",
-        "disabled": "<p>Dein Internetanschluss kann <b>deaktiviert</b> werden, wenn dein Kontostand negativ ist. Bitte überweise den fehlenden Betrag. Wir werden deinen Anschluss wieder freischalten sobald dein Konto ausgeglichen ist. Bitte sieh davon ab, uns zu kontaktieren, da dies kein Fehler ist und wir deinen Zugang erst freischalten werden, wenn dein Konto ausgeglichen ist.</p><p>Wenn du kürzlich eingezogen bist, versuche den Status zu aktualisieren, da der angezeigte Status möglicherweise etwas veraltet. Wenn es immer noch als Deaktiviert angezeigt wird, wende dich bitte an die Netzwerk AG.</p>",
-        "err-disabled": "Es ist ein <b>Fehler</b> am Switchport aufgetreten, der ihn in den Zustand err-disabled versetzt hat. Das Problem kannst du nicht selbst beheben. Bitte kontaktiere die Netzwerk AG."
+        "disabled": "<p>Dein Internetanschluss kann <b>deaktiviert</b> werden, wenn dein Kontostand negativ ist. Bitte überweise den fehlenden Betrag. Wir werden deinen Anschluss wieder freischalten sobald dein Konto ausgeglichen ist. Bitte sieh davon ab, uns zu kontaktieren, da dies kein Fehler ist und wir deinen Zugang erst freischalten werden, wenn dein Konto ausgeglichen ist.</p><p>Wenn du kürzlich eingezogen bist, versuche den Status zu aktualisieren, da der angezeigte Status möglicherweise etwas veraltet ist. Wenn es immer noch als Deaktiviert angezeigt wird, wende dich bitte an die Netzwerk AG.</p>",
+        "err-disabled": "Es ist ein <b>Fehler</b> am Switchport aufgetreten, der ihn in den Zustand err-disabled versetzt hat. Das Problem kannst du nicht selbst beheben. Bitte kontaktiere die Netzwerk AG.",
+        "unknown": "Der Status konnte nicht ermittelt werden. Möglicherweise wird die Netzwerkinfrastruktur gerade gewartet. Bitte versuche es später noch einmal."
       },
       "speedSlowerThanMax": {
         "title": "Warum ist die angezeigte Geschwindigkeit langsamer als die maximal mögliche Geschwindigkeit?",
