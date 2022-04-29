@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ITimesheetTime } from '../../../entities/timesheet-time/timesheet-time.model';
+import { ITimesheet, ITimesheetTime } from '../timesheet.model';
 import dayjs from 'dayjs/esm';
 import { MediaService } from '../../../shared/service/media.service';
 import plugin from 'dayjs/plugin/duration';
 import { filter, identity, Subscription } from 'rxjs';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ITimesheet } from '../../../entities/timesheet/timesheet.model';
 import { TimesheetService } from '../timesheet.service';
 import { PAGE_SIZE_OPTIONS, SORT } from '../../../config/pagination.constants';
 import { PageEvent } from '@angular/material/paginator';

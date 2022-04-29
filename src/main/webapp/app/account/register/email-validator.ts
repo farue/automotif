@@ -2,7 +2,7 @@ import { AbstractControl, AsyncValidator, ValidationErrors } from '@angular/form
 import { Injectable } from '@angular/core';
 import { Observable, timer } from 'rxjs';
 import { finalize, first, map, switchMap } from 'rxjs/operators';
-import { UserService } from 'app/entities/user/user.service';
+import { UserService } from '../../shared/service/user.service';
 
 @Injectable({ providedIn: 'root' })
 export class EmailValidator implements AsyncValidator {

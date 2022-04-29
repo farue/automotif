@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { LoggedInUserService } from 'app/shared/service/logged-in-user.service';
 import { finalize, map } from 'rxjs/operators';
-import { Lease } from 'app/entities/lease/lease.model';
-import { NetworkStatus } from 'app/entities/internet/network-status.model';
+import { Lease } from '../../shared/models/lease.model';
+import { NetworkStatus } from './internet.model';
 import { MediaService } from 'app/shared/service/media.service';
+import { InternetService } from './internet.service';
 
 @Component({
   selector: 'jhi-service-transaction',
@@ -33,7 +34,11 @@ export class InternetComponent implements OnInit {
 
   networkStatus?: NetworkStatus;
 
-  constructor(private loggedInUserService: LoggedInUserService, public mediaService: MediaService) {}
+  constructor(
+    private internetService: InternetService,
+    private loggedInUserService: LoggedInUserService,
+    public mediaService: MediaService
+  ) {}
 
   ngOnInit(): void {
     this.loggedInUserService
@@ -44,12 +49,12 @@ export class InternetComponent implements OnInit {
         () => (this.error = true)
       );
 
-    this.loggedInUserService.networkStatus().subscribe((networkStatus: NetworkStatus) => (this.networkStatus = networkStatus));
+    this.internetService.networkStatus().subscribe((networkStatus: NetworkStatus) => (this.networkStatus = networkStatus));
   }
 
   updateStatus(): void {
     this.updatingStatus = true;
-    this.loggedInUserService
+    this.internetService
       .updateAndGetNetworkStatus()
       .pipe(finalize(() => (this.updatingStatus = false)))
       .subscribe((networkStatus: NetworkStatus) => (this.networkStatus = networkStatus));

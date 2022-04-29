@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { NetworkStatus } from 'app/entities/internet/network-status.model';
+import { NetworkStatus } from '../internet.model';
 
 @Component({
   selector: 'jhi-internet-status',

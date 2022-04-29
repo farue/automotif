@@ -3,14 +3,14 @@ import { WashingService } from 'app/services/washing/washing.service';
 import { isEqual, last } from 'lodash-es';
 import { forkJoin, Observable, of, timer } from 'rxjs';
 import { catchError, distinctUntilChanged, filter, finalize, map, switchMap } from 'rxjs/operators';
-import { Machine } from 'app/entities/washing/washing.model';
-import { LoggedInUserService } from 'app/shared/service/logged-in-user.service';
+import { LaundryMachine } from '../washing/washing.model';
 import { MediaService } from 'app/shared/service/media.service';
 import dayjs from 'dayjs/esm';
-import { InternalTransaction } from 'app/entities/internal-transaction/internal-transaction.model';
+import { InternalTransaction, TransactionBook } from '../transaction/transaction.model';
 import { HttpResponse } from '@angular/common/http';
 import { isPresent } from 'app/core/util/operators';
-import { TransactionBook } from 'app/entities/transaction/transaction-book.model';
+import { InternetService } from '../internet/internet.service';
+import { TransactionService } from '../transaction/transaction.service';
 
 interface TransactionBookWithTransaction {
   transactionBook: TransactionBook;
@@ -23,8 +23,8 @@ interface TransactionBookWithTransaction {
   styleUrls: ['./overview.component.scss'],
 })
 export class OverviewComponent {
-  machines: Machine[] = [];
-  machines$: Observable<Machine[]> = timer(0, 60000).pipe(
+  machines: LaundryMachine[] = [];
+  machines$: Observable<LaundryMachine[]> = timer(0, 60000).pipe(
     switchMap(v =>
       // create inner observable to continue outer observable on errors
       of(v).pipe(
@@ -39,13 +39,13 @@ export class OverviewComponent {
   );
 
   loadingNetworkStatus = true;
-  networkStatus$ = this.loggedInUserService.networkStatus().pipe(finalize(() => (this.loadingNetworkStatus = false)));
+  networkStatus$ = this.internetService.networkStatus().pipe(finalize(() => (this.loadingNetworkStatus = false)));
 
-  balances$: Observable<TransactionBookWithTransaction[]> = this.loggedInUserService.transactionBooks().pipe(
+  balances$: Observable<TransactionBookWithTransaction[]> = this.transactionService.transactionBooks().pipe(
     switchMap(transactionBooks =>
       forkJoin(
         transactionBooks.map(transactionBook =>
-          this.loggedInUserService
+          this.transactionService
             .transactions(transactionBook.id, dayjs(), undefined, {
               page: 0,
               size: Number.MAX_SAFE_INTEGER,
@@ -64,7 +64,8 @@ export class OverviewComponent {
 
   constructor(
     private washingService: WashingService,
-    private loggedInUserService: LoggedInUserService,
+    private internetService: InternetService,
+    private transactionService: TransactionService,
     public mediaService: MediaService
   ) {}
 

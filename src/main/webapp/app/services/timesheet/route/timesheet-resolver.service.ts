@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Resolve, Router } from '@angular/router';
-import { ITimesheet, Timesheet } from '../../../entities/timesheet/timesheet.model';
+import { ITimesheet, Timesheet } from '../timesheet.model';
 import { TimesheetService } from '../timesheet.service';
 import { EMPTY, Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';

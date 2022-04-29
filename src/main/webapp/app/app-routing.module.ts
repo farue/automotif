@@ -17,14 +17,6 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           redirectTo: '/services',
         },
         {
-          path: 'admin',
-          data: {
-            authorities: [Authority.ADMIN],
-          },
-          canActivate: [UserRouteAccessService],
-          loadChildren: () => import('./admin/admin-routing.module').then(m => m.AdminRoutingModule),
-        },
-        {
           path: 'account',
           loadChildren: () => import('./account/account.module').then(m => m.AccountModule),
         },
@@ -47,10 +39,6 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         {
           path: 'contact',
           loadChildren: () => import('./contact/contact.module').then(m => m.ContactModule),
-        },
-        {
-          path: '',
-          loadChildren: () => import(`./entities/entity-routing.module`).then(m => m.EntityRoutingModule),
         },
         navbarRoute,
         ...errorRoute,

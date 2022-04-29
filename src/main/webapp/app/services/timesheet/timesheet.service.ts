@@ -1,14 +1,10 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ITimesheet } from '../../entities/timesheet/timesheet.model';
-import { ITimesheetTime } from '../../entities/timesheet-time/timesheet-time.model';
+import { ITimesheet, ITimesheetProject, ITimesheetTask, ITimesheetTime } from './timesheet.model';
 import dayjs from 'dayjs/esm';
-import { EntityArrayResponseType } from '../../entities/timesheet-time/service/timesheet-time.service';
 import { createRequestOption } from '../../core/request/request-util';
 import { map, tap } from 'rxjs/operators';
-import { ITimesheetProject } from '../../entities/timesheet-project/timesheet-project.model';
-import { ITimesheetTask } from '../../entities/timesheet-task/timesheet-task.model';
 import { ApplicationConfigService } from '../../core/config/application-config.service';
 
 @Injectable({ providedIn: 'root' })
@@ -25,11 +21,11 @@ export class TimesheetService {
     return this.http.get<ITimesheet>(`${this.resourceUrl}/${id}`);
   }
 
-  getTimesheetTimes(timesheet: ITimesheet, req?: any): Observable<EntityArrayResponseType> {
+  getTimesheetTimes(timesheet: ITimesheet, req?: any): Observable<HttpResponse<ITimesheetTime[]>> {
     const options = createRequestOption(req);
     return this.http
       .get<ITimesheetTime[]>(`${this.resourceUrl}/${String(timesheet.id)}/times`, { params: options, observe: 'response' })
-      .pipe(map((res: EntityArrayResponseType) => this.convertDateArrayFromServer(res)));
+      .pipe(map((res: HttpResponse<ITimesheetTime[]>) => this.convertDateArrayFromServer(res)));
   }
 
   createTimesheetTime(timesheet: ITimesheet, time: ITimesheetTime): Observable<ITimesheetTime> {
@@ -60,7 +56,7 @@ export class TimesheetService {
     return this.http.delete<void>(`${this.resourceUrl}/${String(timesheet.id)}/times/${String(time.id)}`);
   }
 
-  protected convertDateArrayFromServer(res: EntityArrayResponseType): EntityArrayResponseType {
+  protected convertDateArrayFromServer(res: HttpResponse<ITimesheetTime[]>): HttpResponse<ITimesheetTime[]> {
     if (res.body) {
       res.body.forEach((timesheetTime: ITimesheetTime) => {
         timesheetTime.start = timesheetTime.start ? dayjs(timesheetTime.start) : undefined;

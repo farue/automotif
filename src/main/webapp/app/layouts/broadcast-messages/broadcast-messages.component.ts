@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { EMPTY, of, timer } from 'rxjs';
 import { catchError, switchMap, tap } from 'rxjs/operators';
-import { PublicService } from 'app/shared/service/public.service';
-import { BroadcastMessage } from 'app/entities/broadcast-message/broadcast-message.model';
 import { AccountService } from 'app/core/auth/account.service';
 import { TranslateService } from '@ngx-translate/core';
+import { BroadcastMessage } from './broadcast-messages.model';
+import { BroadcastMessagesService } from './broadcast-messages.service';
 
 @Component({
   selector: 'jhi-broadcast-messages',
@@ -14,7 +14,11 @@ import { TranslateService } from '@ngx-translate/core';
 export class BroadcastMessagesComponent implements OnInit {
   broadcastMessages: BroadcastMessage[] = [];
 
-  constructor(private publicService: PublicService, private accountService: AccountService, private translateService: TranslateService) {}
+  constructor(
+    private broadcastMessagesService: BroadcastMessagesService,
+    private accountService: AccountService,
+    private translateService: TranslateService
+  ) {}
 
   ngOnInit(): void {
     this.accountService.getAuthenticationState().subscribe(() => this.loadBroadcastMessages());
@@ -44,6 +48,6 @@ export class BroadcastMessagesComponent implements OnInit {
   }
 
   private loadBroadcastMessages(): void {
-    this.publicService.getBroadcastMessages().subscribe(messages => (this.broadcastMessages = messages));
+    this.broadcastMessagesService.getBroadcastMessages().subscribe(messages => (this.broadcastMessages = messages));
   }
 }

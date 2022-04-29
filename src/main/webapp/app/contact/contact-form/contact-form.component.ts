@@ -4,15 +4,15 @@ import { ContactsEnum } from 'app/contact/contacts.enum';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ContactFormPropertiesEnum } from 'app/contact/contact-form/contact-form-properties.enum';
 import { MatFormField } from '@angular/material/form-field';
-import { ContactService } from '../../entities/contact/contact.service';
-import { ContactForm } from '../../entities/contact/contact.model';
 import { LoggedInUserService } from '../../shared/service/logged-in-user.service';
 import { AccountService } from '../../core/auth/account.service';
 import { catchError, finalize, map, tap } from 'rxjs/operators';
 import { EMPTY, forkJoin } from 'rxjs';
-import { Tenant } from '../../entities/tenant/tenant.model';
-import { Lease } from '../../entities/lease/lease.model';
-import { User } from '../../admin/user-management/user-management.model';
+import { ContactService } from '../contact.service';
+import { IAdminUser } from '../../shared/models/user.model';
+import { Lease } from '../../shared/models/lease.model';
+import { Tenant } from '../../shared/models/tenant.model';
+import { ContactForm } from '../contact.model';
 
 @Component({
   selector: 'jhi-contact-form',
@@ -66,7 +66,7 @@ export class ContactFormComponent implements OnInit {
     if (this.accountService.isAuthenticated()) {
       forkJoin([this.loggedInUserService.user(), this.loggedInUserService.tenant(), this.loggedInUserService.lease()])
         .pipe(
-          map<[User, Tenant, Lease], [string, string, string]>(([user, tenant, lease]: [User, Tenant, Lease]) => [
+          map<[IAdminUser, Tenant, Lease], [string, string, string]>(([user, tenant, lease]: [IAdminUser, Tenant, Lease]) => [
             user.email!,
             `${tenant.firstName!} ${tenant.lastName!}`,
             `${lease.apartment!.address!.streetNumber!}/${lease.apartment!.nr!}`,

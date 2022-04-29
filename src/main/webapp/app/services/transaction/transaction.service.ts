@@ -3,17 +3,18 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { createRequestOption } from 'app/core/request/request-util';
 import { Pagination } from 'app/core/request/request.model';
-import { ITransactionOverview } from './transaction-overview.model';
+import { InternalTransaction, ITransaction, ITransactionOverview, TransactionBook } from './transaction.model';
 import { map } from 'rxjs/operators';
 import dayjs from 'dayjs/esm';
-import { ITransaction } from 'app/entities/transaction/transaction.model';
 import { ApplicationConfigService } from '../../core/config/application-config.service';
+import { dateToString } from '../../core/util/date-util';
 
 export type EntityResponseType = HttpResponse<ITransactionOverview>;
 
 @Injectable({ providedIn: 'root' })
 export class TransactionService {
   public resourceUrl = this.applicationConfigService.getEndpointFor('api/transaction-books');
+  public myResourceUrl = this.applicationConfigService.getEndpointFor('api/me');
 
   constructor(private http: HttpClient, private applicationConfigService: ApplicationConfigService) {}
 
@@ -26,6 +27,24 @@ export class TransactionService {
 
   loadPurpose(): Observable<string> {
     return this.http.get(`${this.resourceUrl}/purpose`, { responseType: 'text' });
+  }
+
+  transactionBooks(): Observable<TransactionBook[]> {
+    return this.http.get<TransactionBook[]>(`${this.myResourceUrl}/transaction-books`);
+  }
+
+  transactions(id: number, from?: dayjs.Dayjs, until?: dayjs.Dayjs, req?: Pagination): Observable<HttpResponse<InternalTransaction[]>> {
+    let options = createRequestOption(req);
+    if (from) {
+      options = options.set('from', dateToString(from));
+    }
+    if (until) {
+      options = options.set('until', dateToString(until));
+    }
+    return this.http.get<InternalTransaction[]>(`${this.myResourceUrl}/transaction-books/${id}/transactions`, {
+      params: options,
+      observe: 'response',
+    });
   }
 
   protected convertDateFromServer(res: EntityResponseType): EntityResponseType {

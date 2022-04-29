@@ -2,7 +2,7 @@ import { Component, forwardRef, Input, OnChanges, OnInit, SimpleChanges } from '
 import dayjs from 'dayjs/esm';
 import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { range } from 'lodash-es';
-import { Machine } from 'app/entities/washing/washing.model';
+import { LaundryMachine } from '../washing.model';
 
 @Component({
   selector: 'jhi-washing-laundry-machines',
@@ -18,13 +18,13 @@ import { Machine } from 'app/entities/washing/washing.model';
 })
 export class WashingLaundryMachinesComponent implements OnInit, OnChanges, ControlValueAccessor {
   @Input()
-  machines: Machine[] = [];
+  machines: LaundryMachine[] = [];
   @Input()
   reverse = false;
   @Input()
   showLabels = true;
 
-  machinesVM: (Machine | null)[] = [];
+  machinesVM: (LaundryMachine | null)[] = [];
   x = 0;
   y = 0;
 
@@ -100,7 +100,7 @@ export class WashingLaundryMachinesComponent implements OnInit, OnChanges, Contr
     const dx = maxX - minX + 1;
     const dy = maxY - minY + 1;
 
-    const machinesVM: (Machine | null)[] = [];
+    const machinesVM: (LaundryMachine | null)[] = [];
     let j = this.reverse ? machines.length - 1 : 0;
     for (const y of this.reverse ? range(dy - 1, -1, -1) : range(0, dy, 1)) {
       for (const x of this.reverse ? range(dx - 1, -1, -1) : range(0, dx, 1)) {

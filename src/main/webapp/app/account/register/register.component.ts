@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { RegisterService } from './register.service';
-import { IApartment } from 'app/entities/apartment/apartment.model';
+import { IApartment } from '../../shared/models/apartment.model';
 import { ApartmentValidator } from 'app/account/register/apartment-validator';
 import { ImmediateErrorStateMatcher } from 'app/shared/material/immediate-error-state-matcher';
 import dayjs from 'dayjs/esm';

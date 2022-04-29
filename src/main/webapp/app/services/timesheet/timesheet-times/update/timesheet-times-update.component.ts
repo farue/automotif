@@ -5,13 +5,10 @@ import { filter } from 'rxjs';
 import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
 import { distinctUntilChanged, finalize, map, switchMap, tap } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
-import { ITimesheet } from '../../../../entities/timesheet/timesheet.model';
+import { ITimesheet, ITimesheetProject, ITimesheetTask, ITimesheetTime } from '../../timesheet.model';
 import { isEqual } from 'lodash-es';
 import { TimesheetService } from '../../timesheet.service';
-import { ITimesheetProject } from '../../../../entities/timesheet-project/timesheet-project.model';
-import { ITimesheetTask } from '../../../../entities/timesheet-task/timesheet-task.model';
 import { isPresent } from '../../../../core/util/operators';
-import { ITimesheetTime } from '../../../../entities/timesheet-time/timesheet-time.model';
 
 enum FormProperties {
   PROJECT = 'project',

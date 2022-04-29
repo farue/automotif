@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TimesheetService } from './timesheet.service';
-import { ITimesheet } from '../../entities/timesheet/timesheet.model';
+import { ITimesheet } from './timesheet.model';
 import { tap } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 

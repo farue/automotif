@@ -1,9 +1,8 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivateResponse, WashingService } from 'app/services/washing/washing.service';
-import { LaundryMachine } from 'app/entities/laundry-machine/laundry-machine.model';
+import { LaundryMachine, LaundryMachineType, LaundryProgram } from './washing.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { INSUFFICIENT_FUNDS_TYPE, LAUNDRY_MACHINE_UNAVAILABLE_TYPE } from 'app/config/error.constants';
-import { LaundryMachineType } from 'app/entities/enumerations/laundry-machine-type.model';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { catchError, distinctUntilChanged, finalize, switchMap, takeUntil, tap } from 'rxjs/operators';
 import dayjs from 'dayjs/esm';
@@ -11,7 +10,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { bounceOnEnterAnimation, rotateAnimation } from 'angular-animations';
 import { isEqual, isNil, uniq } from 'lodash-es';
 import { of, Subject, throwError, timer } from 'rxjs';
-import { Machine, Program } from 'app/entities/washing/washing.model';
 import { LoggedInUserService } from 'app/shared/service/logged-in-user.service';
 import { ScrollService } from '../../ui/scroll/scroll.service';
 
@@ -47,9 +45,9 @@ export class WashingComponent implements OnInit, OnDestroy {
 
   FormProperties = FormProperties;
 
-  machines: Machine[] = [];
-  machinePrograms: Program[] = [];
-  suggestions: Program[] = [];
+  machines: LaundryMachine[] = [];
+  machinePrograms: LaundryProgram[] = [];
+  suggestions: LaundryProgram[] = [];
 
   // filtered values based on form inputs
   programs: string[] = [];
@@ -111,7 +109,7 @@ export class WashingComponent implements OnInit, OnDestroy {
           )
         ),
         distinctUntilChanged(isEqual),
-        tap((machines: Machine[]) => (this.machines = machines))
+        tap((machines: LaundryMachine[]) => (this.machines = machines))
       )
       .subscribe();
 
@@ -119,8 +117,8 @@ export class WashingComponent implements OnInit, OnDestroy {
       .get(FormProperties.LAUNDRY_MACHINE)!
       .valueChanges.pipe(
         takeUntil(this.onDestroy$),
-        switchMap((machine: Machine) => this.loggedInUserService.washProgramSuggestions(machine.id)),
-        tap((programs: Program[]) => (this.suggestions = programs))
+        switchMap((machine: LaundryMachine) => this.washingService.washProgramSuggestions(machine.id)),
+        tap((programs: LaundryProgram[]) => (this.suggestions = programs))
       )
       .subscribe();
     this.formGroup
@@ -128,13 +126,13 @@ export class WashingComponent implements OnInit, OnDestroy {
       .valueChanges.pipe(
         takeUntil(this.onDestroy$),
         switchMap(machine => (machine ? this.washingService.getPrograms(machine) : of([]))),
-        tap((programs: Program[]) => (this.machinePrograms = programs)),
+        tap((programs: LaundryProgram[]) => (this.machinePrograms = programs)),
         tap(() => this.update())
       )
       .subscribe();
     this.formGroup.valueChanges.subscribe(() => this.update());
 
-    this.quickSelectControl.valueChanges.subscribe((programs: Program[]) => {
+    this.quickSelectControl.valueChanges.subscribe((programs: LaundryProgram[]) => {
       if (programs.length > 0) {
         const program = programs[0];
         this.formGroup.patchValue({
@@ -154,8 +152,8 @@ export class WashingComponent implements OnInit, OnDestroy {
     this.onDestroy$.complete();
   }
 
-  get selectedMachine(): Machine | null {
-    return this.formGroup.get(FormProperties.LAUNDRY_MACHINE)!.value as Machine | null;
+  get selectedMachine(): LaundryMachine | null {
+    return this.formGroup.get(FormProperties.LAUNDRY_MACHINE)!.value as LaundryMachine | null;
   }
 
   get selectedProgram(): string | null {
@@ -185,7 +183,7 @@ export class WashingComponent implements OnInit, OnDestroy {
     }
   }
 
-  unlock(machine: Machine, program: Program): void {
+  unlock(machine: LaundryMachine, program: LaundryProgram): void {
     this.loadingActivate = true;
     this.response = undefined;
 
@@ -200,7 +198,7 @@ export class WashingComponent implements OnInit, OnDestroy {
           };
         }),
         switchMap(() => this.washingService.getAllMachines()),
-        tap((machines: Machine[]) => (this.machines = machines)),
+        tap((machines: LaundryMachine[]) => (this.machines = machines)),
         finalize(() => {
           this.loadingActivate = false;
           this.scrollService.scrollToTop();
@@ -226,7 +224,7 @@ export class WashingComponent implements OnInit, OnDestroy {
     }
   }
 
-  getSelectedProgram(): Program {
+  getSelectedProgram(): LaundryProgram {
     return this.findSingleMatchingProgram(
       this.selectedProgram,
       this.selectedSubprogram,
@@ -237,13 +235,13 @@ export class WashingComponent implements OnInit, OnDestroy {
   }
 
   filterPrograms(
-    machine?: Machine | null,
+    machine?: LaundryMachine | null,
     program?: string | null,
     subprogram?: string | null,
     spin?: number | null,
     preWash?: boolean | null,
     protect?: boolean | null
-  ): Program[] {
+  ): LaundryProgram[] {
     return this.machinePrograms.filter(
       p =>
         (program == null || p.name === program) &&
@@ -260,11 +258,11 @@ export class WashingComponent implements OnInit, OnDestroy {
     spin?: number | null,
     preWash?: boolean | null,
     protect?: boolean | null
-  ): Program {
+  ): LaundryProgram {
     if (this.selectedMachine == null) {
       throw new Error('no_machine_selected');
     }
-    const programs: Program[] = this.machinePrograms.filter(
+    const programs: LaundryProgram[] = this.machinePrograms.filter(
       p =>
         p.name === program &&
         ((p.subprogram == null && subprogram == null) || p.subprogram === subprogram) &&
@@ -359,14 +357,14 @@ export class WashingComponent implements OnInit, OnDestroy {
   }
 
   updatePossibleValues(): void {
-    this.programs = this.filterPrograms(this.selectedMachine).map((program: Program) => program.name);
+    this.programs = this.filterPrograms(this.selectedMachine).map((program: LaundryProgram) => program.name);
     this.programs = uniq(this.programs);
     this.subprograms = this.filterPrograms(this.selectedMachine, this.selectedProgram)
-      .map((program: Program) => program.subprogram)
+      .map((program: LaundryProgram) => program.subprogram)
       .filter(name => !isNil(name)) as string[];
     this.subprograms = uniq(this.subprograms).sort();
     this.spins = this.filterPrograms(this.selectedMachine, this.selectedProgram, this.selectedSubprogram)
-      .map((program: Program) => program.spin)
+      .map((program: LaundryProgram) => program.spin)
       .filter(name => !isNil(name)) as number[];
     this.spins = uniq(this.spins).sort();
   }
