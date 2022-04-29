@@ -4,7 +4,7 @@ import { map, shareReplay } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
-import { ProfileInfo, InfoResponse } from './profile-info.model';
+import { InfoResponse, ProfileInfo } from './profile-info.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
@@ -25,13 +25,6 @@ export class ProfileService {
           inProduction: response.activeProfiles?.includes('prod'),
           openAPIEnabled: response.activeProfiles?.includes('api-docs'),
         };
-        if (response.activeProfiles && response['display-ribbon-on-profiles']) {
-          const displayRibbonOnProfiles = response['display-ribbon-on-profiles'].split(',');
-          const ribbonProfiles = displayRibbonOnProfiles.filter(profile => response.activeProfiles?.includes(profile));
-          if (ribbonProfiles.length > 0) {
-            profileInfo.ribbonEnv = ribbonProfiles[0];
-          }
-        }
         return profileInfo;
       }),
       shareReplay()
