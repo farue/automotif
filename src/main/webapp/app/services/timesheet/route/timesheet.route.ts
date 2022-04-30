@@ -4,6 +4,7 @@ import { TimesheetComponent } from '../timesheet.component';
 import { TimesheetTimesComponent } from '../timesheet-times/timesheet-times.component';
 import { TimesheetResolverService } from './timesheet-resolver.service';
 import { TimesheetTimesUpdateComponent } from '../timesheet-times/update/timesheet-times-update.component';
+import { UserRouteAccessService } from '../../../core/auth/user-route-access.service';
 
 export const TIMESHEET_ROUTES: Route[] = [
   {
@@ -13,6 +14,7 @@ export const TIMESHEET_ROUTES: Route[] = [
       pageTitle: 'services-overview.timesheet.title',
     },
     pathMatch: 'full',
+    canActivate: [UserRouteAccessService],
   },
   {
     path: ':timesheetId/time',
@@ -20,6 +22,7 @@ export const TIMESHEET_ROUTES: Route[] = [
     resolve: {
       timesheet: TimesheetResolverService,
     },
+    canActivate: [UserRouteAccessService],
   },
   {
     path: ':timesheetId/time/new',
@@ -27,5 +30,6 @@ export const TIMESHEET_ROUTES: Route[] = [
     resolve: {
       timesheet: TimesheetResolverService,
     },
+    canActivate: [UserRouteAccessService],
   },
 ];

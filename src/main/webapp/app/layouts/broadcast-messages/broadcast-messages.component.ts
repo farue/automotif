@@ -5,6 +5,7 @@ import { AccountService } from 'app/core/auth/account.service';
 import { TranslateService } from '@ngx-translate/core';
 import { BroadcastMessage } from './broadcast-messages.model';
 import { BroadcastMessagesService } from './broadcast-messages.service';
+import { MtxAlertType } from '@ng-matero/extensions/alert';
 
 @Component({
   selector: 'jhi-broadcast-messages',
@@ -45,6 +46,10 @@ export class BroadcastMessagesComponent implements OnInit {
       return message.messageTexts[0].text!;
     }
     return '';
+  }
+
+  getBroadcastMessageType(message: BroadcastMessage): MtxAlertType {
+    return (message.type?.toLowerCase() as MtxAlertType | undefined) ?? 'default';
   }
 
   private loadBroadcastMessages(): void {

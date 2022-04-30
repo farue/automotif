@@ -7,16 +7,11 @@
 put Sass variables here:
 eg $input-color: red;
 ****************************/
-@import '~bootswatch/dist/materia/variables';
 // Override Bootstrap variables
-@import 'bootstrap-variables';
+@import 'variables';
 // Import Bootstrap source files from node_modules
 @import '~bootstrap/scss/bootstrap';
-@import '~bootswatch/dist/materia/bootswatch';
 
-/* jhipster-needle-scss-add-vendor JHipster will add new css style */
-
-// Automotif: Material Design
 @include mat.core();
 
 $my-app-primary: mat.define-palette(mat.$indigo-palette);

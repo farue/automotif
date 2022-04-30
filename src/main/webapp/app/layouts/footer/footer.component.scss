@@ -1,0 +1,13 @@
+.footer-menu {
+  list-style: none;
+  margin: 0 auto;
+  padding: 8px 16px;
+}
+
+.footer-item {
+  padding: 4px 8px;
+}
+
+.footer-link:not(:hover) {
+  box-shadow: none;
+}

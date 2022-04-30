@@ -1,192 +1,48 @@
-<nav data-cy="navbar" class="navbar navbar-light navbar-expand-md bg-light">
-  <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
+<mat-toolbar class="fr-navbar">
+  <a class="navbar-brand logo" routerLink="/">
     <span class="logo-img"></span>
-    <span jhiTranslate="global.title" class="navbar-title d-none d-xs-inline-block">Automotif</span>
   </a>
-  <a
-    class="navbar-toggler d-lg-none"
-    href="javascript:void(0);"
-    data-toggle="collapse"
-    data-target="#navbarResponsive"
-    aria-controls="navbarResponsive"
-    aria-expanded="false"
-    aria-label="Toggle navigation"
-    (click)="toggleNavbar()"
-    [class.open]="!isNavbarCollapsed"
-  >
-    <span class="icon-bar top-bar"></span>
-    <span class="icon-bar middle-bar"></span>
-    <span class="icon-bar bottom-bar"></span>
-  </a>
-  <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed" [ngSwitch]="account !== null">
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <a class="nav-link" href="https://www.farue.rwth-aachen.de" (click)="collapseNavbar()">
-          <span>
-            <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
-            <span jhiTranslate="global.menu.home">Home</span>
-          </span>
-        </a>
-      </li>
 
-      <li ngbDropdown class="nav-item dropdown pointer" display="dynamic">
-        <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="infonavBarDropdown">
-          <span>
-            <fa-icon icon="info" [fixedWidth]="true"></fa-icon>
-            <span jhiTranslate="global.menu.info">Info</span>
-          </span>
-        </a>
-        <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
-          <li>
-            <a class="dropdown-item" routerLink="info/statutes" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="balance-scale-left" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="statutes.title">Statutes</span>
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" routerLink="info/about" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="question" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="about.title">About</span>
-            </a>
-          </li>
-        </ul>
-      </li>
+  <span fxFlex="1 1 auto"></span>
 
-      <li *ngSwitchCase="true" ngbDropdown class="nav-item dropdown pointer" display="dynamic">
-        <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="servicesnavBarDropdown">
-          <span>
-            <fa-icon icon="tools" [fixedWidth]="true"></fa-icon>
-            <span jhiTranslate="global.menu.services.main">Services</span>
-          </span>
-        </a>
-        <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
-          <li>
-            <a class="dropdown-item" routerLink="services/washing" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="tshirt" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.services.washing">Washing</span>
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" routerLink="services/transactions" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="money-bill-wave" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.services.transactions">Transactions</span>
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" routerLink="services/internet" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="network-wired" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.services.internet">Internet</span>
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item" routerLink="services/timesheet" routerLinkActive="active" (click)="collapseNavbar()">
-              <fa-icon icon="clock" [fixedWidth]="true"></fa-icon>
-              <span>Timesheet</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-    </ul>
-    <ul class="navbar-nav ml-auto navbar-shortcut-row">
-      <li ngbDropdown class="nav-item dropdown pointer" display="dynamic" *ngIf="languages && languages.length > 1">
-        <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="languagesnavBarDropdown">
-          <span>
-            <img height="14px" [src]="getCurrentLanguageImg()" alt="flag" />
-          </span>
-        </a>
-        <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
-          <li *ngFor="let language of languages">
-            <a
-              class="dropdown-item"
-              [jhiActiveMenu]="language"
-              href="javascript:void(0);"
-              (click)="changeLanguage(language); collapseNavbar()"
-            >
-              <span><img height="14px" width="30px" [src]="getLanguageImg(language)" alt="flag" /></span>
-              <span>{{ language | findLanguageFromKey }}</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-      <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <a class="nav-link" routerLink="/contact" (click)="collapseNavbar()">
-          <span>
-            <fa-icon icon="envelope" [fixedWidth]="true" size="lg"></fa-icon>
-          </span>
-        </a>
-      </li>
-      <li
-        ngbDropdown
-        class="nav-item dropdown pointer"
-        display="dynamic"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
-      >
-        <a
-          *ngIf="account === null"
-          routerLink="/login"
-          class="nav-link"
-          href="javascript:void(0);"
-          id="login-menu"
-          (click)="collapseNavbar()"
-          data-cy="loginMenu"
-        >
-          <fa-icon icon="user" [fixedWidth]="true" size="lg"></fa-icon>
-        </a>
-        <a
-          *ngIf="account !== null"
-          class="nav-link dropdown-toggle"
-          ngbDropdownToggle
-          href="javascript:void(0);"
-          id="account-menu"
-          data-cy="accountMenu"
-        >
-          <span *ngIf="!account?.imageUrl">
-            <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
-          </span>
-          <span *ngIf="account?.imageUrl">
-            <img [src]="account!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
-          </span>
-        </a>
-        <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
-          <li *ngSwitchCase="true">
-            <a class="dropdown-item" routerLink="account/settings" routerLinkActive="active" (click)="collapseNavbar()" data-cy="settings">
-              <fa-icon icon="wrench" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.account.settings">Settings</span>
-            </a>
-          </li>
-          <li *ngSwitchCase="true">
-            <a
-              class="dropdown-item"
-              routerLink="account/password"
-              routerLinkActive="active"
-              (click)="collapseNavbar()"
-              data-cy="passwordItem"
-            >
-              <fa-icon icon="lock" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.account.password">Password</span>
-            </a>
-          </li>
-          <li *ngSwitchCase="true">
-            <a class="dropdown-item" (click)="logout()" id="logout" data-cy="logout">
-              <fa-icon icon="sign-out-alt" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.account.logout">Sign out</span>
-            </a>
-          </li>
-          <li *ngSwitchCase="false">
-            <a class="dropdown-item" (click)="login()" id="login" data-cy="login">
-              <fa-icon icon="sign-in-alt" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.account.login">Sign in</span>
-            </a>
-          </li>
-          <li *ngSwitchCase="false">
-            <a class="dropdown-item" routerLink="account/register" routerLinkActive="active" (click)="collapseNavbar()" data-cy="register">
-              <fa-icon icon="user-plus" [fixedWidth]="true"></fa-icon>
-              <span jhiTranslate="global.menu.account.register">Register</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-    </ul>
+  <div class="fr-nav-button-tool">
+    <button mat-icon-button class="fr-nav-button" [matMenuTriggerFor]="languageMenu">
+      <mat-icon>language</mat-icon>
+    </button>
   </div>
-</nav>
+  <mat-menu #languageMenu="matMenu">
+    <button mat-menu-item *ngFor="let language of languages" (click)="changeLanguage(language)">
+      <span class="mr-2"><img class="lang-img" [src]="getLanguageImg(language)" alt="flag" /></span>
+      <span>{{ language | findLanguageFromKey }}</span>
+    </button>
+  </mat-menu>
+
+  <a class="fr-nav-button-tool fr-nav-link" routerLink="/contact">
+    <button mat-icon-button class="fr-nav-button"><mat-icon>mail</mat-icon></button>
+  </a>
+
+  <ng-container *ngIf="account === null">
+    <a class="fr-nav-button-tool nav-link" routerLink="/login">
+      <button mat-icon-button class="fr-nav-button"><mat-icon>account_circle</mat-icon></button>
+    </a>
+  </ng-container>
+
+  <ng-container *ngIf="account !== null">
+    <div class="fr-nav-button-tool">
+      <button mat-icon-button class="fr-nav-button" [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+    </div>
+    <mat-menu #userMenu="matMenu">
+      <a routerLink="account/settings" routerLinkActive="active" class="fr-nav-link">
+        <button mat-menu-item><mat-icon>settings</mat-icon><span translate>global.menu.account.settings</span></button>
+      </a>
+      <a routerLink="account/password" routerLinkActive="active" class="fr-nav-link">
+        <button mat-menu-item><mat-icon>lock</mat-icon><span translate>global.menu.account.password</span></button>
+      </a>
+      <a (click)="logout()" class="fr-nav-link">
+        <button mat-menu-item><mat-icon>logout</mat-icon><span translate>global.menu.account.logout</span></button>
+      </a>
+    </mat-menu>
+  </ng-container>
+</mat-toolbar>

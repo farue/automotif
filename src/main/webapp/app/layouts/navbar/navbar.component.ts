@@ -16,8 +16,6 @@ import { ProfileService } from 'app/layouts/profiles/profile.service';
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent implements OnInit {
-  inProduction?: boolean;
-  isNavbarCollapsed = true;
   languages = LANGUAGES;
   version = '';
   account: Account | null = null;
@@ -36,10 +34,6 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.profileService.getProfileInfo().subscribe(profileInfo => {
-      this.inProduction = profileInfo.inProduction;
-    });
-
     this.accountService.getAuthenticationState().subscribe(account => {
       this.account = account;
     });
@@ -50,26 +44,13 @@ export class NavbarComponent implements OnInit {
     this.translateService.use(languageKey);
   }
 
-  collapseNavbar(): void {
-    this.isNavbarCollapsed = true;
-  }
-
   login(): void {
     this.router.navigate(['/login']);
   }
 
   logout(): void {
-    this.collapseNavbar();
     this.loginService.logout();
-    this.router.navigate(['']);
-  }
-
-  toggleNavbar(): void {
-    this.isNavbarCollapsed = !this.isNavbarCollapsed;
-  }
-
-  getCurrentLanguageImg(): string {
-    return this.getLanguageImg(this.translateService.currentLang);
+    this.router.navigate(['/login']);
   }
 
   getLanguageImg(lang: string): string {

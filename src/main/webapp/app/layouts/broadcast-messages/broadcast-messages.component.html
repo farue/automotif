@@ -1,7 +1,5 @@
 <div *ngIf="broadcastMessages.length > 0">
-  <div
-    *ngFor="let m of broadcastMessages"
-    [class]="['message', 'alert', 'alert-' + (m.type | lowercase)]"
-    [innerHTML]="getBroadcastMessageText(m)"
-  ></div>
+  <mtx-alert *ngFor="let m of broadcastMessages" [type]="getBroadcastMessageType(m)">
+    <div [innerHTML]="getBroadcastMessageText(m)"></div>
+  </mtx-alert>
 </div>

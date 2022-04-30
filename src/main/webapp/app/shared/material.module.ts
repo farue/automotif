@@ -28,6 +28,8 @@ import { MtxAlertModule } from '@ng-matero/extensions/alert';
 import { MtxDialogModule } from '@ng-matero/extensions/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatMenuModule } from '@angular/material/menu';
 
 @NgModule({
   exports: [
@@ -54,6 +56,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     MatTableModule,
     MatAutocompleteModule,
     MatProgressBarModule,
+    MatToolbarModule,
+    MatMenuModule,
     NgxMaskModule,
     MtxDatetimepickerModule,
     MtxButtonModule,

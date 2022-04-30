@@ -1,3 +1,9 @@
 <div class="footer">
-  <p>{{ 'footer' | translate: { year: this.year } }}</p>
+  <ul fxLayoutAlign="row" class="footer-menu">
+    <li class="footer-item">
+      <a class="fr-link footer-link" routerLink="/info/about/impressum">{{ 'footer' | translate: { year: this.year } }}</a>
+    </li>
+    <li class="footer-item"><a class="fr-link footer-link" routerLink="/info/about/privacy">Privacy</a></li>
+    <li class="footer-item"><a class="fr-link footer-link" routerLink="/info/statutes/general">Statute</a></li>
+  </ul>
 </div>
