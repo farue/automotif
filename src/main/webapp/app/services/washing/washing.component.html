@@ -1,50 +1,47 @@
-<div fxLayout="column" fxLayoutAlign=" center">
-  <div class="width-600">
-    <h1 class="text-center" translate>washing.title.page</h1>
-    <div *ngIf="initError" class="alert alert-danger">
-      <span translate>washing.messages.error.init</span>
-    </div>
-    <div *ngIf="response" class="mb-4">
-      <div *ngIf="response.success" fxLayout="column" fxLayoutAlign=" center" class="alert alert-success">
-        <p>
-          {{
-            'washing.messages.info.success'
-              | translate: { machine: findMachineById(response.machineId!)?.name | i18n, seconds: response.activationDurationMs! / 1000 }
-          }}
-        </p>
-        <jhi-countdown
-          *ngIf="response.countdownSeconds"
-          [seconds]="response.countdownSeconds"
-          [size]="50"
-          (finished)="onCountdownFinished()"
-        ></jhi-countdown>
-        <mat-icon *ngIf="!response.countdownSeconds" [@bounceOnEnter] class="lock-icon mat-primary">lock</mat-icon>
-      </div>
-
-      <div *ngIf="response.genericError" class="alert alert-danger">
-        <span translate [translateParams]="{ machine: findMachineById(response.machineId!)?.name | i18n }"
-          >washing.messages.error.fail</span
-        >
-      </div>
-      <div *ngIf="response.errorInsufficientFunds" class="alert alert-danger">
-        <span translate [translateParams]="{ machine: findMachineById(response.machineId!)?.name | i18n }"
-          >washing.messages.error.insufficientfunds</span
-        >
-      </div>
-      <div *ngIf="response.errorMachineUnavailable" class="alert alert-danger">
-        <span translate [translateParams]="{ machine: findMachineById(response.machineId!)?.name | i18n }"
-          >washing.messages.error.machinenotavailable</span
-        >
-      </div>
-    </div>
-
-    <p translate>washing.text.p1</p>
-    <p translate>washing.text.p2</p>
+<jhi-container width="medium">
+  <h1 class="text-center" translate>washing.title.page</h1>
+  <div *ngIf="initError" class="alert alert-danger">
+    <span translate>washing.messages.error.init</span>
   </div>
-  <div fxLayout="column" fxLayoutAlign=" center" class="mt-4">
-    <jhi-loading-overlay *ngIf="loadingMachines"></jhi-loading-overlay>
-    <form [formGroup]="formGroup" (ngSubmit)="unlockAction()" fxLayout="column" fxLayoutAlign=" center" class="w-100">
-      <div class="position-relative width-400">
+  <div *ngIf="response" class="mb-4">
+    <div *ngIf="response.success" fxLayout="column" fxLayoutAlign=" center" class="alert alert-success">
+      <p>
+        {{
+          'washing.messages.info.success'
+            | translate: { machine: findMachineById(response.machineId!)?.name | i18n, seconds: response.activationDurationMs! / 1000 }
+        }}
+      </p>
+      <jhi-countdown
+        *ngIf="response.countdownSeconds"
+        [seconds]="response.countdownSeconds"
+        [size]="50"
+        (finished)="onCountdownFinished()"
+      ></jhi-countdown>
+      <mat-icon *ngIf="!response.countdownSeconds" [@bounceOnEnter] class="lock-icon mat-primary">lock</mat-icon>
+    </div>
+
+    <div *ngIf="response.genericError" class="alert alert-danger">
+      <span translate [translateParams]="{ machine: findMachineById(response.machineId!)?.name | i18n }">washing.messages.error.fail</span>
+    </div>
+    <div *ngIf="response.errorInsufficientFunds" class="alert alert-danger">
+      <span translate [translateParams]="{ machine: findMachineById(response.machineId!)?.name | i18n }"
+        >washing.messages.error.insufficientfunds</span
+      >
+    </div>
+    <div *ngIf="response.errorMachineUnavailable" class="alert alert-danger">
+      <span translate [translateParams]="{ machine: findMachineById(response.machineId!)?.name | i18n }"
+        >washing.messages.error.machinenotavailable</span
+      >
+    </div>
+  </div>
+
+  <p translate>washing.text.p1</p>
+  <p translate>washing.text.p2</p>
+
+  <jhi-loading-overlay *ngIf="loadingMachines"></jhi-loading-overlay>
+  <form [formGroup]="formGroup" (ngSubmit)="unlockAction()" fxLayout="column" fxLayoutAlign=" center">
+    <jhi-container width="small" class="py-4">
+      <div class="position-relative">
         <jhi-washing-laundry-machines
           [machines]="machines"
           [reverse]="rotateMachines"
@@ -69,7 +66,7 @@
         </div>
       </div>
 
-      <div fxLayout="column" class="width-400">
+      <div fxLayout="column">
         <h3 *ngIf="formGroup.get(FormProperties.PROGRAM)!.enabled" class="text-center" translate>washing.title.manualSelect</h3>
         <mat-form-field *ngIf="formGroup.get(FormProperties.PROGRAM)!.enabled" appearance="outline">
           <mat-label translate>washing.selectProgram</mat-label>
@@ -89,18 +86,20 @@
             <mat-option *ngFor="let spin of spins" [value]="spin">{{ spin }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-checkbox *ngIf="formGroup.get(FormProperties.PREWASH)!.enabled" [formControlName]="FormProperties.PREWASH">
-          <span translate>washing.preWashCheckbox</span>
-        </mat-checkbox>
-        <mat-checkbox *ngIf="formGroup.get(FormProperties.PROTECT)!.enabled" [formControlName]="FormProperties.PROTECT">
-          <span translate>washing.protectCheckbox</span>
-        </mat-checkbox>
-        <div fxLayout="column" fxLayoutAlign=" center" class="mt-2">
-          <button mat-flat-button [disabled]="formGroup.invalid" [loading]="loadingActivate" color="primary" type="submit">
-            {{ 'washing.buyAndUnlock' | translate }}
-          </button>
+        <div *ngIf="formGroup.get(FormProperties.PREWASH)!.enabled" class="mat-form-field-wrapper">
+          <mat-checkbox [formControlName]="FormProperties.PREWASH">
+            <span translate>washing.preWashCheckbox</span>
+          </mat-checkbox>
         </div>
+        <div *ngIf="formGroup.get(FormProperties.PROTECT)!.enabled" class="mat-form-field-wrapper">
+          <mat-checkbox [formControlName]="FormProperties.PROTECT">
+            <span translate>washing.protectCheckbox</span>
+          </mat-checkbox>
+        </div>
+        <button mat-flat-button [disabled]="formGroup.invalid" [loading]="loadingActivate" color="primary" type="submit">
+          {{ 'washing.buyAndUnlock' | translate }}
+        </button>
       </div>
-    </form>
-  </div>
-</div>
+    </jhi-container>
+  </form>
+</jhi-container>
