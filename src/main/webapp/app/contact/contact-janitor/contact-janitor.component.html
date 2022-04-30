@@ -6,15 +6,15 @@
     <mat-card-content>
       <div class="mt-2" fxLayout="row">
         <mat-icon class="mr-2">email</mat-icon>
-        <a [href]="'mailto:' + janitor.email" fxFlexAlign="center">{{ janitor.email }}</a>
+        <a [href]="'mailto:' + janitor.email" fxFlexAlign="center" class="fr-link fr-link-highlight text-nowrap">{{ janitor.email }}</a>
       </div>
       <div class="mt-2" fxLayout="row">
         <mat-icon class="mr-2">phone</mat-icon>
-        <a [href]="'tel:' + janitor.phone" fxFlexAlign="center">{{ janitor.phone }}</a>
+        <a [href]="'tel:' + janitor.phone" fxFlexAlign="center" class="fr-link fr-link-highlight">{{ janitor.phone }}</a>
       </div>
       <div class="mt-2" fxLayout="row">
         <mat-icon class="mr-2">smartphone</mat-icon>
-        <a [href]="'tel:' + janitor.mobile" fxFlexAlign="center">{{ janitor.mobile }}</a>
+        <a [href]="'tel:' + janitor.mobile" fxFlexAlign="center" class="fr-link fr-link-highlight">{{ janitor.mobile }}</a>
       </div>
     </mat-card-content>
   </mat-card>
