@@ -11,7 +11,13 @@
     </button>
   </div>
   <mat-menu #languageMenu="matMenu">
-    <button mat-menu-item *ngFor="let language of languages" (click)="changeLanguage(language)">
+    <button
+      mat-menu-item
+      *ngFor="let language of languages"
+      (click)="changeLanguage(language)"
+      [jhiActiveMenu]="language"
+      class="fr-menu-item"
+    >
       <span class="mr-2"><img class="lang-img" [src]="getLanguageImg(language)" alt="flag" /></span>
       <span>{{ language | findLanguageFromKey }}</span>
     </button>
@@ -34,13 +40,13 @@
       </button>
     </div>
     <mat-menu #userMenu="matMenu">
-      <a routerLink="account/settings" routerLinkActive="active" class="fr-nav-link">
+      <a routerLink="account/settings" routerLinkActive="active" class="fr-nav-link fr-menu-item">
         <button mat-menu-item><mat-icon>settings</mat-icon><span translate>global.menu.account.settings</span></button>
       </a>
-      <a routerLink="account/password" routerLinkActive="active" class="fr-nav-link">
+      <a routerLink="account/password" routerLinkActive="active" class="fr-nav-link fr-menu-item">
         <button mat-menu-item><mat-icon>lock</mat-icon><span translate>global.menu.account.password</span></button>
       </a>
-      <a (click)="logout()" class="fr-nav-link">
+      <a (click)="logout()" class="fr-nav-link fr-menu-item">
         <button mat-menu-item><mat-icon>logout</mat-icon><span translate>global.menu.account.logout</span></button>
       </a>
     </mat-menu>
