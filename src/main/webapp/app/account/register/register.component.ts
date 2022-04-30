@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { RegisterService } from './register.service';
 import { IApartment } from '../../shared/models/apartment.model';
@@ -11,10 +11,10 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
 import { heartBeatAnimation } from 'angular-animations';
 import { MatStepper } from '@angular/material/stepper';
-import { ErrorStateMatcher } from '@angular/material/core';
 import { UsernameValidator } from 'app/account/register/username-validator';
 import { EmailValidator } from 'app/account/register/email-validator';
 import { MediaService } from 'app/shared/service/media.service';
+import { PasswordMismatchErrorStateMatcher, passwordsMatchValidator } from '../../shared/validation/password-match.validator';
 
 export function dateNotAfter(value: number, unit: OpUnitType): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -28,20 +28,6 @@ export function dateNotAfter(value: number, unit: OpUnitType): ValidatorFn {
     }
     return null;
   };
-}
-
-export function passwordsMatchValidator(): ValidatorFn {
-  return (control: AbstractControl): ValidationErrors | null => {
-    const password = control.get('password');
-    const confirmPassword = control.get('confirmPassword');
-    return password && confirmPassword && password.value !== confirmPassword.value ? { passwordMismatch: true } : null;
-  };
-}
-
-export class PasswordMismatchErrorStateMatcher implements ErrorStateMatcher {
-  isErrorState(control: FormControl | null): boolean {
-    return !!control?.touched && !!control.parent && control.parent.hasError('passwordMismatch');
-  }
 }
 
 @Component({
@@ -88,7 +74,7 @@ export class RegisterComponent implements AfterViewInit {
       networkTerms: [false, [Validators.requiredTrue]],
       generalTerms: [false, [Validators.requiredTrue]],
     },
-    { validators: passwordsMatchValidator() }
+    { validators: passwordsMatchValidator('password', 'confirmPassword') }
   );
 
   personForm = this.fb.group({

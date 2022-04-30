@@ -5,6 +5,8 @@ import { Observable } from 'rxjs';
 import { AccountService } from 'app/core/auth/account.service';
 import { Account } from 'app/core/auth/account.model';
 import { PasswordService } from './password.service';
+import { PasswordMismatchErrorStateMatcher, passwordsMatchValidator } from '../../shared/validation/password-match.validator';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'jhi-password',
@@ -14,12 +16,18 @@ export class PasswordComponent implements OnInit {
   doNotMatch = false;
   error = false;
   success = false;
+  loading = false;
   account$?: Observable<Account | null>;
-  passwordForm = this.fb.group({
-    currentPassword: ['', [Validators.required]],
-    newPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
-    confirmPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
-  });
+  passwordForm = this.fb.group(
+    {
+      currentPassword: ['', [Validators.required]],
+      newPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+    },
+    { validators: passwordsMatchValidator('newPassword', 'confirmPassword') }
+  );
+
+  passwordMismatchErrorStateMatcher = new PasswordMismatchErrorStateMatcher();
 
   constructor(private passwordService: PasswordService, private accountService: AccountService, private fb: FormBuilder) {}
 
@@ -36,10 +44,18 @@ export class PasswordComponent implements OnInit {
     if (newPassword !== this.passwordForm.get(['confirmPassword'])!.value) {
       this.doNotMatch = true;
     } else {
-      this.passwordService.save(newPassword, this.passwordForm.get(['currentPassword'])!.value).subscribe({
-        next: () => (this.success = true),
-        error: () => (this.error = true),
-      });
+      this.loading = true;
+      this.passwordService
+        .save(newPassword, this.passwordForm.get(['currentPassword'])!.value)
+        .pipe(
+          finalize(() => {
+            this.loading = false;
+          })
+        )
+        .subscribe({
+          next: () => (this.success = true),
+          error: () => (this.error = true),
+        });
     }
   }
 }
