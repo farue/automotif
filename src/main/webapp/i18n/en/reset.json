@@ -2,24 +2,35 @@
   "reset": {
     "request": {
       "title": "Reset your password",
+      "subtitle": "Enter the email address linked to your FaRü account",
       "form": {
         "button": "Reset password"
       },
       "messages": {
         "info": "Enter the email address you used to register",
         "success": "Check your emails for details on how to reset your password."
+      },
+      "success": {
+        "title": "Check your mailbox",
+        "text1": "If we found an account that belongs to the email address you entered, we have just sent you instructions to reset your password to this address.",
+        "text2": "Please also check your spam folder. If you haven't received an email from us within 10 minutes, contact the <a href=\"/contact/networking-team\" class=\"fr-link\">networking team</a>."
       }
     },
     "finish": {
       "title": "Reset password",
       "form": {
-        "button": "Validate new password"
+        "button": "Save new password"
       },
       "messages": {
         "info": "Choose a new password",
         "success": "<strong>Your password has been reset.</strong> Please ",
         "keymissing": "The reset key is missing.",
         "error": "Your password couldn't be reset. Remember a password request is only valid for 24 hours."
+      },
+      "success": {
+        "title": "Password saved",
+        "text": "Your password has been saved successfully. You can log in with your new password now.",
+        "button": "Go to login"
       }
     }
   }

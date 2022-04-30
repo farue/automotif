@@ -2,24 +2,35 @@
   "reset": {
     "request": {
       "title": "Passwort zurücksetzen",
+      "subtitle": "Gib die E-Mail Adresse ein, die mit deinem FaRü Konto verknüpft ist",
       "form": {
         "button": "Passwort zurücksetzen"
       },
       "messages": {
         "info": "Geben Sie die Email Adresse ein, welche Sie bei der Registrierung verwendet haben.",
         "success": "Eine Email mit weiteren Instruktionen für das Zurücksetzen des Passworts wurde gesendet."
+      },
+      "success": {
+        "title": "Schau in dein E-Mail Postfach",
+        "text1": "Falls wir ein Konto zu der von dir angegebenen E-Mail Adresse finden konnten, haben wir dir gerade Anweisungen zum Zurücksetzen des Passworts an diese Adresse geschickt.",
+        "text2": "Bitte prüfe auch deinen Spam Ordner. Wenn du innerhalb von 10 Minuten keine E-Mail von uns erhalten hast, kontaktiere bitte die <a href=\"/contact/networking-team\" class=\"fr-link\">Netzwerk AG</a>."
       }
     },
     "finish": {
       "title": "Passwort zurücksetzen",
       "form": {
-        "button": "Neues Passwort setzen"
+        "button": "Neues Passwort speichern"
       },
       "messages": {
         "info": "Wählen Sie ein neues Passwort",
         "success": "<strong>Ihr Passwort wurde zurückgesetzt.</strong> Bitte ",
         "keymissing": "Der Schlüssel zum Zurücksetzen fehlt.",
         "error": "Ihr Passwort konnte nicht zurückgesetzt werden. Zur Erinnerung, Ihre Anfrage ist nur 24 Stunden gültig."
+      },
+      "success": {
+        "title": "Passwort gespeichert",
+        "text": "Dein Passwort wurde erfolgreich gespeichert. Du kannst dich jetzt mit deinem neuen Passwort anmelden.",
+        "button": "Weiter zur Anmeldung"
       }
     }
   }

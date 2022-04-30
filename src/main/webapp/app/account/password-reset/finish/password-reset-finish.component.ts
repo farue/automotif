@@ -3,6 +3,8 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
 import { PasswordResetFinishService } from './password-reset-finish.service';
+import { PasswordMismatchErrorStateMatcher, passwordsMatchValidator } from '../../../shared/validation/password-match.validator';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'jhi-password-reset-finish',
@@ -16,12 +18,18 @@ export class PasswordResetFinishComponent implements OnInit, AfterViewInit {
   doNotMatch = false;
   error = false;
   success = false;
+  loading = false;
   key = '';
 
-  passwordForm = this.fb.group({
-    newPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
-    confirmPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
-  });
+  passwordForm = this.fb.group(
+    {
+      newPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+    },
+    { validators: passwordsMatchValidator('newPassword', 'confirmPassword') }
+  );
+
+  passwordMismatchErrorStateMatcher = new PasswordMismatchErrorStateMatcher();
 
   constructor(private passwordResetFinishService: PasswordResetFinishService, private route: ActivatedRoute, private fb: FormBuilder) {}
 
@@ -50,10 +58,18 @@ export class PasswordResetFinishComponent implements OnInit, AfterViewInit {
     if (newPassword !== confirmPassword) {
       this.doNotMatch = true;
     } else {
-      this.passwordResetFinishService.save(this.key, newPassword).subscribe({
-        next: () => (this.success = true),
-        error: () => (this.error = true),
-      });
+      this.loading = true;
+      this.passwordResetFinishService
+        .save(this.key, newPassword)
+        .pipe(
+          finalize(() => {
+            this.loading = false;
+          })
+        )
+        .subscribe({
+          next: () => (this.success = true),
+          error: () => (this.error = true),
+        });
     }
   }
 }
