@@ -1,9 +1,8 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ContactsEnum } from 'app/contact/contacts.enum';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ContactFormPropertiesEnum } from 'app/contact/contact-form/contact-form-properties.enum';
-import { MatFormField } from '@angular/material/form-field';
 import { LoggedInUserService } from '../../shared/service/logged-in-user.service';
 import { AccountService } from '../../core/auth/account.service';
 import { catchError, finalize, map, tap } from 'rxjs/operators';
@@ -21,8 +20,6 @@ import { ContactForm } from '../contact.model';
 })
 export class ContactFormComponent implements OnInit {
   static STUDENT_RESIDENCE = 'EPW';
-
-  @ViewChild('subjectFormField') subjectInputComponent?: MatFormField;
 
   ContactsEnum = ContactsEnum;
   ContactFormPropertiesEnum = ContactFormPropertiesEnum;
@@ -54,8 +51,6 @@ export class ContactFormComponent implements OnInit {
       console.error('Could not determine group name for contact form. Did the routing change?');
     }
     this.team = route.snapshot.url[0].path as ContactsEnum;
-
-    this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)?.valueChanges.subscribe(() => this.subjectInputComponent?.updateOutlineGap());
   }
 
   ngOnInit(): void {
@@ -101,12 +96,5 @@ export class ContactFormComponent implements OnInit {
         finalize(() => (this.pending = false))
       )
       .subscribe();
-  }
-
-  getSubjectPrefix(): string {
-    if (this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)!.value) {
-      return `${ContactFormComponent.STUDENT_RESIDENCE} ${this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)!.value as string}: `;
-    }
-    return '';
   }
 }
