@@ -117,6 +117,7 @@ export class TransactionComponent implements OnInit, OnDestroy {
         size: this.itemsPerPage,
         sort: this.sort,
       },
+      replaceUrl: true,
     });
   }
 }
