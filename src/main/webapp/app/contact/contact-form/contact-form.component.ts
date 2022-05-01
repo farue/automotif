@@ -38,10 +38,7 @@ export class ContactFormComponent implements OnInit {
     [ContactFormPropertiesEnum.COPY_TO_OWN_EMAIL]: [false, [Validators.required]],
   });
 
-  name?: string;
-  email?: string;
-  apartment?: string;
-
+  initializing = false;
   pending = false;
   success = false;
   error = false;
@@ -61,9 +58,9 @@ export class ContactFormComponent implements OnInit {
     this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)?.valueChanges.subscribe(() => this.subjectInputComponent?.updateOutlineGap());
   }
 
-  // eslint-disable-next-line @angular-eslint/no-empty-lifecycle-method
   ngOnInit(): void {
     if (this.accountService.isAuthenticated()) {
+      this.initializing = true;
       forkJoin([this.loggedInUserService.user(), this.loggedInUserService.tenant(), this.loggedInUserService.lease()])
         .pipe(
           map<[IAdminUser, Tenant, Lease], [string, string, string]>(([user, tenant, lease]: [IAdminUser, Tenant, Lease]) => [
@@ -78,18 +75,12 @@ export class ContactFormComponent implements OnInit {
             this.formGroup.get(ContactFormPropertiesEnum.APARTMENT)!.disable();
             this.formGroup.get(ContactFormPropertiesEnum.EMAIL)!.setValue(email);
             this.formGroup.get(ContactFormPropertiesEnum.EMAIL)!.disable();
+          }),
+          finalize(() => {
+            this.initializing = false;
           })
         )
         .subscribe();
-
-      this.loggedInUserService.user().pipe(
-        map(user => user.email),
-        tap()
-      );
-      this.loggedInUserService.tenant().pipe(tap(tenant => (this.name = `${tenant.firstName!} ${tenant.lastName!}`)));
-      this.loggedInUserService
-        .lease()
-        .pipe(tap(lease => (this.apartment = `${lease.apartment!.address!.streetNumber!}/${lease.apartment!.nr!}`)));
     }
   }
 
