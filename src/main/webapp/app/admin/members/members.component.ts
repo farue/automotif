@@ -6,6 +6,7 @@ import { FormBuilder } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { get } from 'lodash-es';
 import { finalize } from 'rxjs/operators';
+import { ConnectionStatus } from '../../services/internet/internet.model';
 
 enum Grouping {
   MEMBERS,
@@ -81,6 +82,8 @@ export class MembersComponent implements OnInit {
           return item.lease.start.toISOString();
         case MembershipByMembersColumns.LEASE_END:
           return item.lease.end.toISOString();
+        case MembershipByMembersColumns.INTERNET_STATUS:
+          return this.getInternetComparableNumber(item);
         default:
           return get(item, property) as string | number;
       }
@@ -100,6 +103,8 @@ export class MembersComponent implements OnInit {
           return item.lease.start.toISOString();
         case MembershipColumns.LEASE_END:
           return item.lease.end.toISOString();
+        case MembershipByMembersColumns.INTERNET_STATUS:
+          return this.getInternetComparableNumber(item);
         default:
           return get(item, property) as string | number;
       }
@@ -149,6 +154,25 @@ export class MembersComponent implements OnInit {
       apartmentNumber = `0${apartmentNumber}`;
     }
     return `${streetNumber}/${apartmentNumber}`;
+  }
+
+  getInternetComparableNumber(membership: CommonMembership): number {
+    const internet = membership.internet;
+    if (!internet.status) {
+      return -1;
+    }
+    switch (internet.status.status) {
+      case ConnectionStatus.CONNECTED:
+        return 10 * internet.status.speed;
+      case ConnectionStatus.UNKNOWN:
+        return 0;
+      case ConnectionStatus.DISABLED:
+        return 1;
+      case ConnectionStatus.NOTCONNECT:
+        return 2;
+      case ConnectionStatus.ERR_DISABLED:
+        return 3;
+    }
   }
 
   getMemberNames(membership: Membership): string {
