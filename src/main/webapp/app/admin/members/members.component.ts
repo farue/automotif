@@ -5,6 +5,7 @@ import { CommonMembership, Member, Membership, MembershipByMember } from './memb
 import { FormBuilder } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { get } from 'lodash-es';
+import { finalize } from 'rxjs/operators';
 
 enum Grouping {
   MEMBERS,
@@ -42,6 +43,8 @@ export class MembersComponent implements OnInit {
   private _memberships: Membership[] | null = null;
   private _membershipByMembers: MembershipByMember[] | null = null;
 
+  loading = false;
+
   Grouping = Grouping;
 
   groupingSelection = this.fb.control(Grouping.MEMBERS);
@@ -57,7 +60,11 @@ export class MembersComponent implements OnInit {
   constructor(private membersService: MembersService, private fb: FormBuilder) {}
 
   ngOnInit(): void {
-    this.membersService.get().subscribe(memberships => this.initMemberships(memberships));
+    this.loading = true;
+    this.membersService
+      .get()
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe(memberships => this.initMemberships(memberships));
   }
 
   @ViewChild('membershipByMemberSort')
