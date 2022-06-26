@@ -93,6 +93,8 @@ export class MembersComponent implements OnInit {
       switch (property) {
         case MembershipColumns.APARTMENT:
           return this.getApartmentComparableString(item);
+        case MembershipColumns.MEMBERS:
+          return this.getMemberNames(item);
         case MembershipColumns.LEASE_START:
           return item.lease.start.toISOString();
         case MembershipColumns.LEASE_END:
