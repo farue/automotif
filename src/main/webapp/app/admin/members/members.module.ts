@@ -2,11 +2,11 @@ import { NgModule } from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
 import { UiModule } from '../../ui/ui.module';
 import { MembersComponent } from './members.component';
-import { InternetModule } from '../../services/internet/internet.module';
+import { InternetStatusComponent } from './internet-status/internet-status.component';
 
 @NgModule({
-  imports: [SharedModule, UiModule, InternetModule],
-  declarations: [MembersComponent],
+  imports: [SharedModule, UiModule],
+  declarations: [MembersComponent, InternetStatusComponent],
   exports: [MembersComponent],
 })
 export class MembersModule {}

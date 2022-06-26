@@ -1,0 +1,13 @@
+<span [ngClass]="['badge', 'badge-pill', 'badge-' + mapColor(networkStatus ? networkStatus.status : ConnectionStatus.UNKNOWN)]">
+  <ng-container *ngIf="networkStatus">
+    <ng-container *ngIf="networkStatus.status === 'connected' && networkStatus.speed > 0 && networkStatus.maxPossibleSpeed > 0">
+      {{ networkStatus.speed }} / {{ networkStatus.maxPossibleSpeed }} MBit/s
+    </ng-container>
+    <ng-container *ngIf="networkStatus.status !== 'connected'">
+      {{ 'internet.status.portStatus.' + networkStatus.status | translate }}
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="!networkStatus">
+    {{ 'internet.status.portStatus.unknown' | translate }}
+  </ng-container>
+</span>

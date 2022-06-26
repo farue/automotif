@@ -36,8 +36,16 @@ export class NetworkSwitch implements INetworkSwitch {
 export interface NetworkStatus {
   networkSwitchId: number;
   port: string;
-  status: string;
+  status: ConnectionStatus;
   speed: number;
   maxPossibleSpeed: number;
   lastUpdate: dayjs.Dayjs;
+}
+
+export enum ConnectionStatus {
+  CONNECTED = 'connected',
+  NOTCONNECT = 'notconnect',
+  DISABLED = 'disabled',
+  ERR_DISABLED = 'err-disabled',
+  UNKNOWN = 'unknown',
 }
