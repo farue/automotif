@@ -59,7 +59,9 @@
 
       <ng-container [matColumnDef]="MembershipByMembersColumns.INTERNET_STATUS">
         <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Internet Status</th>
-        <td mat-cell class="px-2" *matCellDef="let element">{{ element.internet.status?.status }}</td>
+        <td mat-cell class="px-2 py-1" *matCellDef="let element">
+          <jhi-internet-status [networkStatus]="element.internet.status" size="small"></jhi-internet-status>
+        </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="membershipByMembersColumns"></tr>

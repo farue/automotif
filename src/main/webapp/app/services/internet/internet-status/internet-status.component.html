@@ -15,7 +15,7 @@
     </div>
   </ng-container>
   <ng-container *ngIf="!networkStatus">
-    <div class="text-center mt-4">
+    <div [ngClass]="['text-center', size === 'normal' ? 'mt-4' : 'mt-2']">
       <span
         ><b>{{ 'internet.status.portStatus.unknown' | translate }}</b></span
       >
