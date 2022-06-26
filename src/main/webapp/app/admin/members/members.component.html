@@ -38,7 +38,11 @@
       <ng-container [matColumnDef]="MembershipByMembersColumns.EMAIL">
         <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Email</th>
         <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">
-          <a class="fr-link fr-link-highlight" [href]="'mailto:' + element.member.email">{{ element.member.email }}</a>
+          <span>
+            <a class="fr-link fr-link-highlight" [href]="'mailto:' + element.member.email">{{ element.member.email }}</a>
+            <mat-icon *ngIf="element.member.emailConfirmed" class="verified align-middle" [inline]="true">verified_user</mat-icon>
+            <mat-icon *ngIf="!element.member.emailConfirmed" class="unverified align-middle" [inline]="true">gpp_bad</mat-icon>
+          </span>
         </td>
       </ng-container>
 
@@ -61,6 +65,14 @@
         <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Internet Status</th>
         <td mat-cell class="px-2 py-1" *matCellDef="let element">
           <jhi-internet-status [networkStatus]="element.internet.status"></jhi-internet-status>
+        </td>
+      </ng-container>
+
+      <ng-container [matColumnDef]="MembershipByMembersColumns.VERIFIED">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Verified</th>
+        <td mat-cell class="px-2 text-center" *matCellDef="let element">
+          <mat-icon *ngIf="element.member.memberVerified" class="verified align-middle">verified_user</mat-icon>
+          <mat-icon *ngIf="!element.member.memberVerified" class="unverified align-middle">gpp_bad</mat-icon>
         </td>
       </ng-container>
 

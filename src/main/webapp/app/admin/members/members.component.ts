@@ -32,6 +32,7 @@ enum MembershipByMembersColumns {
   LEASE_END = 'lease.end',
   BALANCE = 'transactionBook.balance',
   INTERNET_STATUS = 'internet.status.status',
+  VERIFIED = 'member.memberVerified',
 }
 
 @Component({

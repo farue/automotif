@@ -23,6 +23,8 @@ export interface Member {
   firstName: string;
   lastName: string;
   email: string;
+  emailConfirmed: boolean;
+  memberVerified: boolean;
 }
 
 export interface Lease {
