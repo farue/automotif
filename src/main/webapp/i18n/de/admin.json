@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "administration": {
+      "title": "Administration"
+    },
+    "members": {
+      "title": "Members"
+    }
+  }
+}
