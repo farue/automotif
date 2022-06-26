@@ -83,5 +83,16 @@
         </mat-card>
       </a>
     </div>
+
+    <div *ngIf="isAdmin" class="card-wrapper">
+      <a routerLink="/admin" class="service-item text-decoration-none">
+        <mat-card class="service-card">
+          <mat-card-header>
+            <mat-card-title jhiTranslate="services-overview.admin.title"></mat-card-title>
+            <mat-card-subtitle jhiTranslate="services-overview.admin.subtitle"></mat-card-subtitle>
+          </mat-card-header>
+        </mat-card>
+      </a>
+    </div>
   </div>
 </div>

@@ -37,6 +37,14 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
           canActivate: [UserRouteAccessService],
         },
         {
+          path: 'admin',
+          loadChildren: () => import('./admin/admin-routing.module').then(m => m.AdminRoutingModule),
+          data: {
+            authorities: [Authority.ADMIN],
+          },
+          canActivate: [UserRouteAccessService],
+        },
+        {
           path: 'contact',
           loadChildren: () => import('./contact/contact.module').then(m => m.ContactModule),
         },

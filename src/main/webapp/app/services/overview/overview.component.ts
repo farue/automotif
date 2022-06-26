@@ -11,6 +11,8 @@ import { HttpResponse } from '@angular/common/http';
 import { isPresent } from 'app/core/util/operators';
 import { InternetService } from '../internet/internet.service';
 import { TransactionService } from '../transaction/transaction.service';
+import { AccountService } from '../../core/auth/account.service';
+import { Authority } from '../../config/authority.constants';
 
 interface TransactionBookWithTransaction {
   transactionBook: TransactionBook;
@@ -66,8 +68,13 @@ export class OverviewComponent {
     private washingService: WashingService,
     private internetService: InternetService,
     private transactionService: TransactionService,
-    public mediaService: MediaService
+    public mediaService: MediaService,
+    private accountService: AccountService
   ) {}
+
+  get isAdmin(): boolean {
+    return this.accountService.hasAnyAuthority(Authority.ADMIN);
+  }
 
   private findFirstRelevantTransaction(transactions: InternalTransaction[]): InternalTransaction | null {
     for (const transaction of transactions) {

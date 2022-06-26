@@ -16,6 +16,7 @@ import { I18nDatePipe } from './pipes/i18n-date.pipe';
 import { I18nCurrencyPipe } from './pipes/i18n-currency.pipe';
 import { I18nDurationPipe } from './pipes/i18n-duration.pipe';
 import { ContainerComponent } from './container/container.component';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   imports: [SharedLibsModule, MaterialModule],
@@ -29,7 +30,6 @@ import { ContainerComponent } from './container/container.component';
     FormatMediumDatetimePipe,
     FormatMediumDatePipe,
     ItemCountComponent,
-    // Automotif
     I18nPipe,
     I18nDatePipe,
     I18nCurrencyPipe,
@@ -47,13 +47,13 @@ import { ContainerComponent } from './container/container.component';
     FormatMediumDatetimePipe,
     FormatMediumDatePipe,
     ItemCountComponent,
-    // Automotif
     MaterialModule,
     I18nPipe,
     I18nDatePipe,
     I18nCurrencyPipe,
     I18nDurationPipe,
     ContainerComponent,
+    RouterModule,
   ],
 })
 export class SharedModule {}

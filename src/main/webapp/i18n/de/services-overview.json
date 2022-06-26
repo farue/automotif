@@ -16,6 +16,10 @@
     "timesheet": {
       "title": "Zeiterfassung",
       "subtitle": "Buche deine Zeiten, die du für Arbeiten im und ums Wohnheim herum investiert hast."
+    },
+    "admin": {
+      "title": "Administration",
+      "subtitle": ""
     }
   }
 }

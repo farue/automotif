@@ -30,6 +30,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatRadioModule } from '@angular/material/radio';
 
 @NgModule({
   exports: [
@@ -58,6 +59,7 @@ import { MatMenuModule } from '@angular/material/menu';
     MatProgressBarModule,
     MatToolbarModule,
     MatMenuModule,
+    MatRadioModule,
     NgxMaskModule,
     MtxDatetimepickerModule,
     MtxButtonModule,

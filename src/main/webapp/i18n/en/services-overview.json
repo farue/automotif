@@ -16,6 +16,10 @@
     "timesheet": {
       "title": "Timesheet",
       "subtitle": "Book your times that you worked in and around our residence."
+    },
+    "admin": {
+      "title": "Administration",
+      "subtitle": ""
     }
   }
 }
