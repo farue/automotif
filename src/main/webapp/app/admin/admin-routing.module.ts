@@ -23,6 +23,14 @@ import { UserRouteAccessService } from '../core/auth/user-route-access.service';
         },
         canActivate: [UserRouteAccessService],
       },
+      {
+        path: 'teams',
+        loadChildren: () => import('./teams/teams-routing.module').then(m => m.TeamsRoutingModule),
+        data: {
+          authorities: [Authority.ADMIN],
+        },
+        canActivate: [UserRouteAccessService],
+      },
     ]),
   ],
 })
