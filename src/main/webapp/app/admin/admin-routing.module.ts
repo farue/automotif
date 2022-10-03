@@ -36,6 +36,30 @@ import { AdministrationModule } from './administration/administration.module';
             },
             canActivate: [UserRouteAccessService],
           },
+          {
+            path: 'timesheets',
+            loadChildren: () => import('./timesheet/timesheet-routing.module').then(m => m.TimesheetRoutingModule),
+            data: {
+              authorities: [Authority.ADMIN],
+            },
+            canActivate: [UserRouteAccessService],
+          },
+          {
+            path: 'projects',
+            loadChildren: () => import('./project/project-routing.module').then(m => m.ProjectRoutingModule),
+            data: {
+              authorities: [Authority.ADMIN],
+            },
+            canActivate: [UserRouteAccessService],
+          },
+          {
+            path: 'tasks',
+            loadChildren: () => import('./tasks/task-routing.module').then(m => m.TaskRoutingModule),
+            data: {
+              authorities: [Authority.ADMIN],
+            },
+            canActivate: [UserRouteAccessService],
+          },
         ],
       },
     ]),

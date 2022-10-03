@@ -1,0 +1,38 @@
+<h1>Projects</h1>
+
+<div style="overflow-x: auto">
+  <table mat-table [dataSource]="projects" matSort>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Project #</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Name</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="start">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Start</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.start }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="end">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>End</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.end }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="owner">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Owner</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.owner?.firstName }} {{ element.owner?.lastName }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'start', 'end', 'owner']"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: ['id', 'name', 'start', 'end', 'owner']"
+      class="fr-pointer"
+      [routerLink]="[row.id, 'members']"
+    ></tr>
+  </table>
+</div>

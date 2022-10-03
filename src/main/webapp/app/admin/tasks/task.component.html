@@ -1,0 +1,23 @@
+<h1>Tasks</h1>
+
+<div style="overflow-x: auto">
+  <table mat-table [dataSource]="tasks" matSort>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Task #</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Name</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="enabled">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Enabled</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.enabled }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'enabled']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'enabled']" class="fr-pointer" [routerLink]="[row.id, 'members']"></tr>
+  </table>
+</div>
