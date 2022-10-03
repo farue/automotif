@@ -1,3 +1,5 @@
+<h1>Members</h1>
+
 <div>
   <label id="grouping-radio-group">Group by</label>
   <mat-radio-group [formControl]="groupingSelection" fxLayout="column" aria-labelledby="grouping-radio-group">
@@ -6,126 +8,132 @@
   </mat-radio-group>
 </div>
 
-<mtx-loader [loading]="loading">
-  <div style="overflow-x: auto">
-    <table
-      *ngIf="groupingSelection.value === Grouping.MEMBERS"
-      mat-table
-      [dataSource]="membershipByMembersDatasource"
-      matSort
-      #membershipByMemberSort="matSort"
-    >
-      <ng-container [matColumnDef]="MembershipByMembersColumns.MEMBER_ID">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Member #</th>
-        <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.id }}</td>
-      </ng-container>
+<div>
+  <mtx-loader [loading]="loading">
+    <div style="overflow-x: auto">
+      <table
+        *ngIf="groupingSelection.value === Grouping.MEMBERS"
+        mat-table
+        [dataSource]="membershipByMembersDatasource"
+        matSort
+        #membershipByMemberSort="matSort"
+      >
+        <ng-container [matColumnDef]="MembershipByMembersColumns.MEMBER_ID">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Member #</th>
+          <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.id }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.APARTMENT">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Apartment</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ getApartment(element) }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.APARTMENT">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Apartment</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ getApartment(element) }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.FIRST_NAME">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>First Name</th>
-        <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.firstName }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.FIRST_NAME">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>First Name</th>
+          <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.firstName }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.LAST_NAME">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Last Name</th>
-        <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.lastName }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.LAST_NAME">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Last Name</th>
+          <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.lastName }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.EMAIL">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Email</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">
-          <span>
-            <a class="fr-link fr-link-highlight" [href]="'mailto:' + element.member.email">{{ element.member.email }}</a>
-            <mat-icon *ngIf="element.member.emailConfirmed" class="verified align-middle" [inline]="true">verified_user</mat-icon>
-            <mat-icon *ngIf="!element.member.emailConfirmed" class="unverified align-middle" [inline]="true">gpp_bad</mat-icon>
-          </span>
-        </td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.EMAIL">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">
+            <span>
+              <a class="fr-link fr-link-highlight" [href]="'mailto:' + element.member.email">{{ element.member.email }}</a>
+              <mat-icon *ngIf="element.member.emailConfirmed" class="verified align-middle" [inline]="true">verified_user</mat-icon>
+              <mat-icon *ngIf="!element.member.emailConfirmed" class="unverified align-middle" [inline]="true">gpp_bad</mat-icon>
+            </span>
+          </td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.LEASE_START">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease Start</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.start | date }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.LEASE_START">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease Start</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.start | date }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.LEASE_END">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease End</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.end | date }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.LEASE_END">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease End</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.end | date }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.BALANCE">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Balance</th>
-        <td mat-cell class="px-2 text-nowrap text-right" *matCellDef="let element">{{ element.transactionBook.balance | i18nCurrency }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.BALANCE">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Balance</th>
+          <td mat-cell class="px-2 text-nowrap text-right" *matCellDef="let element">
+            {{ element.transactionBook.balance | i18nCurrency }}
+          </td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.INTERNET_STATUS">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Internet Status</th>
-        <td mat-cell class="px-2 py-1" *matCellDef="let element">
-          <jhi-internet-status [networkStatus]="element.internet.status"></jhi-internet-status>
-        </td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.INTERNET_STATUS">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Internet Status</th>
+          <td mat-cell class="px-2 py-1" *matCellDef="let element">
+            <jhi-internet-status [networkStatus]="element.internet.status"></jhi-internet-status>
+          </td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipByMembersColumns.VERIFIED">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Verified</th>
-        <td mat-cell class="px-2 text-center" *matCellDef="let element">
-          <mat-icon *ngIf="element.member.memberVerified" class="verified align-middle">verified_user</mat-icon>
-          <mat-icon *ngIf="!element.member.memberVerified" class="unverified align-middle">gpp_bad</mat-icon>
-        </td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipByMembersColumns.VERIFIED">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Verified</th>
+          <td mat-cell class="px-2 text-center" *matCellDef="let element">
+            <mat-icon *ngIf="element.member.memberVerified" class="verified align-middle">verified_user</mat-icon>
+            <mat-icon *ngIf="!element.member.memberVerified" class="unverified align-middle">gpp_bad</mat-icon>
+          </td>
+        </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="membershipByMembersColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: membershipByMembersColumns"></tr>
-    </table>
+        <tr mat-header-row *matHeaderRowDef="membershipByMembersColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: membershipByMembersColumns"></tr>
+      </table>
 
-    <table
-      *ngIf="groupingSelection.value === Grouping.MEMBERSHIPS"
-      mat-table
-      [dataSource]="membershipsDatasource"
-      matSort
-      #membershipSort="matSort"
-    >
-      <ng-container [matColumnDef]="MembershipColumns.MEMBERSHIP_ID">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Membership #</th>
-        <td mat-cell class="px-2" *matCellDef="let element">{{ element.lease.id }}</td>
-      </ng-container>
+      <table
+        *ngIf="groupingSelection.value === Grouping.MEMBERSHIPS"
+        mat-table
+        [dataSource]="membershipsDatasource"
+        matSort
+        #membershipSort="matSort"
+      >
+        <ng-container [matColumnDef]="MembershipColumns.MEMBERSHIP_ID">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Membership #</th>
+          <td mat-cell class="px-2" *matCellDef="let element">{{ element.lease.id }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipColumns.APARTMENT">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Apartment</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ getApartment(element) }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipColumns.APARTMENT">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Apartment</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ getApartment(element) }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipColumns.MEMBERS">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Members</th>
-        <td mat-cell class="px-2" *matCellDef="let element">{{ getMemberNames(element) }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipColumns.MEMBERS">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Members</th>
+          <td mat-cell class="px-2" *matCellDef="let element">{{ getMemberNames(element) }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipColumns.LEASE_START">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease Start</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.start | date }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipColumns.LEASE_START">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease Start</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.start | date }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipColumns.LEASE_END">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease End</th>
-        <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.end | date }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipColumns.LEASE_END">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Lease End</th>
+          <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ element.lease.end | date }}</td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipColumns.BALANCE">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Balance</th>
-        <td mat-cell class="px-2 text-nowrap text-right" *matCellDef="let element">{{ element.transactionBook.balance | i18nCurrency }}</td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipColumns.BALANCE">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Balance</th>
+          <td mat-cell class="px-2 text-nowrap text-right" *matCellDef="let element">
+            {{ element.transactionBook.balance | i18nCurrency }}
+          </td>
+        </ng-container>
 
-      <ng-container [matColumnDef]="MembershipColumns.INTERNET_STATUS">
-        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Internet Status</th>
-        <td mat-cell class="px-2" *matCellDef="let element">
-          <jhi-internet-status [networkStatus]="element.internet.status"></jhi-internet-status>
-        </td>
-      </ng-container>
+        <ng-container [matColumnDef]="MembershipColumns.INTERNET_STATUS">
+          <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Internet Status</th>
+          <td mat-cell class="px-2" *matCellDef="let element">
+            <jhi-internet-status [networkStatus]="element.internet.status"></jhi-internet-status>
+          </td>
+        </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="membershipColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: membershipColumns"></tr>
-    </table>
-  </div>
-</mtx-loader>
+        <tr mat-header-row *matHeaderRowDef="membershipColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: membershipColumns"></tr>
+      </table>
+    </div>
+  </mtx-loader>
+</div>

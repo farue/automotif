@@ -31,6 +31,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatSidenavModule } from '@angular/material/sidenav';
 
 @NgModule({
   exports: [
@@ -60,6 +61,7 @@ import { MatRadioModule } from '@angular/material/radio';
     MatToolbarModule,
     MatMenuModule,
     MatRadioModule,
+    MatSidenavModule,
     NgxMaskModule,
     MtxDatetimepickerModule,
     MtxButtonModule,

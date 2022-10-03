@@ -1,6 +1,31 @@
-<div>
-  <!-- should be a side navigation on the left side (similar to Gitlab) -->
-  <a routerLink="members">
-    <button mat-button>Members</button>
-  </a>
-</div>
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened>
+    <mat-expansion-panel expanded class="mat-elevation-z0">
+      <mat-expansion-panel-header>
+        <mat-panel-title> General </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <mat-action-list>
+        <mat-list-item [routerLink]="['members']">Members</mat-list-item>
+        <mat-list-item [routerLink]="['teams']">Teams</mat-list-item>
+      </mat-action-list>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel expanded class="mat-elevation-z0">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Timesheet </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <mat-action-list>
+        <mat-list-item [routerLink]="['timesheet', 'projects']">Projects</mat-list-item>
+        <mat-list-item [routerLink]="['timesheet', 'timesheets']">Timesheets</mat-list-item>
+      </mat-action-list>
+    </mat-expansion-panel>
+  </mat-sidenav>
+  <!--  <mat-sidenav-content style="min-height: 400px">-->
+  <mat-sidenav-content>
+    <div class="container-fluid my-3" fxLayout="column" fxFlex="1 0 auto">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

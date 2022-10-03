@@ -1,26 +1,30 @@
-<table mat-table [dataSource]="teams" matSort>
-  <ng-container matColumnDef="id">
-    <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Team #</th>
-    <td mat-cell class="px-2" *matCellDef="let element">{{ element.id }}</td>
-  </ng-container>
+<h1>Teams</h1>
 
-  <ng-container matColumnDef="name">
-    <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Name</th>
-    <td mat-cell class="px-2" *matCellDef="let element">{{ element.name }}</td>
-  </ng-container>
+<div style="overflow-x: auto">
+  <table mat-table [dataSource]="teams" matSort>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Team #</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
 
-  <ng-container matColumnDef="email">
-    <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Email</th>
-    <td mat-cell class="px-2" *matCellDef="let element">
-      <a class="fr-link fr-link-highlight" [href]="'mailto:' + element.email">{{ element.email }}</a>
-    </td>
-  </ng-container>
+    <ng-container matColumnDef="name">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Name</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
 
-  <ng-container matColumnDef="teamMembersCount">
-    <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Members</th>
-    <td mat-cell class="px-2" *matCellDef="let element">{{ element.teamMembersCount }}</td>
-  </ng-container>
+    <ng-container matColumnDef="email">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Email</th>
+      <td mat-cell class="px-2" *matCellDef="let element">
+        <a class="fr-link fr-link-highlight" [href]="'mailto:' + element.email">{{ element.email }}</a>
+      </td>
+    </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="['id', 'name', 'email', 'teamMembersCount']"></tr>
-  <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'email', 'teamMembersCount']"></tr>
-</table>
+    <ng-container matColumnDef="teamMembersCount">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Members</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.teamMembersCount }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'email', 'teamMembersCount']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'email', 'teamMembersCount']"></tr>
+  </table>
+</div>
