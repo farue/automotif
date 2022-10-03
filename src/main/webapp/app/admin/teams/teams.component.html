@@ -19,15 +19,15 @@
       </td>
     </ng-container>
 
-    <ng-container matColumnDef="teamMembersCount">
+    <ng-container matColumnDef="activeTeamMembersCount">
       <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Members</th>
-      <td mat-cell class="px-2" *matCellDef="let element">{{ element.teamMembersCount }}</td>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.activeTeamMembersCount }}</td>
     </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'email', 'teamMembersCount']"></tr>
+    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'email', 'activeTeamMembersCount']"></tr>
     <tr
       mat-row
-      *matRowDef="let row; columns: ['id', 'name', 'email', 'teamMembersCount']"
+      *matRowDef="let row; columns: ['id', 'name', 'email', 'activeTeamMembersCount']"
       class="fr-pointer"
       [routerLink]="[row.id, 'members']"
     ></tr>
