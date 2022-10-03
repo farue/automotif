@@ -1,0 +1,44 @@
+<h2>Team {{ team?.name }}</h2>
+
+<h3>Members</h3>
+
+<div style="overflow-x: auto">
+  <table mat-table [dataSource]="teamMemberships || []" matSort>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Team Membership #</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Name</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.member?.firstName }} {{ element.member?.lastName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="role">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Role</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.role }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="start">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Start</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.start }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="end">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>End</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.end }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'role', 'start', 'end']"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: ['id', 'name', 'role', 'start', 'end']"
+      class="fr-pointer"
+      [routerLink]="[row.id, 'members']"
+    ></tr>
+  </table>
+</div>
+
+<p>team-membership works!</p>
+<div>{{ team | json }}</div>
+<div>{{ teamMemberships | json }}</div>

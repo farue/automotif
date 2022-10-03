@@ -25,6 +25,11 @@
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="['id', 'name', 'email', 'teamMembersCount']"></tr>
-    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'email', 'teamMembersCount']"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: ['id', 'name', 'email', 'teamMembersCount']"
+      class="fr-pointer"
+      [routerLink]="[row.id, 'members']"
+    ></tr>
   </table>
 </div>

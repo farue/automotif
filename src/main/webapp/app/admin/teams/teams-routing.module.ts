@@ -1,17 +1,29 @@
 import { NgModule } from '@angular/core';
-import { Route, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { TeamsComponent } from './teams.component';
 import { TeamsModule } from './teams.module';
-
-export const TEAMS_ROUTE: Route = {
-  path: '',
-  component: TeamsComponent,
-  data: {
-    pageTitle: 'admin.teams.title',
-  },
-};
+import { TeamResolveService } from './team-resolve.service';
+import { TeamMembershipComponent } from './team-membership/team-membership.component';
 
 @NgModule({
-  imports: [TeamsModule, RouterModule.forChild([TEAMS_ROUTE])],
+  imports: [
+    TeamsModule,
+    RouterModule.forChild([
+      {
+        path: '',
+        component: TeamsComponent,
+        data: {
+          pageTitle: 'admin.teams.title',
+        },
+      },
+      {
+        path: ':id/members',
+        component: TeamMembershipComponent,
+        resolve: {
+          team: TeamResolveService,
+        },
+      },
+    ]),
+  ],
 })
 export class TeamsRoutingModule {}

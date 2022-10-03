@@ -6,6 +6,7 @@ import { navbarRoute } from './layouts/navbar/navbar.route';
 import { Authority } from 'app/config/authority.constants';
 
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
+import { DEBUG_INFO_ENABLED } from './app.constants';
 
 @NgModule({
   imports: [
@@ -50,9 +51,9 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         },
         navbarRoute,
         ...errorRoute,
-      ]
+      ],
       // Uncomment to debug routing
-      // { enableTracing: DEBUG_INFO_ENABLED }
+      { enableTracing: DEBUG_INFO_ENABLED }
     ),
   ],
   exports: [RouterModule],

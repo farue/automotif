@@ -10,7 +10,11 @@ export class TeamsService {
 
   constructor(private http: HttpClient, private applicationConfigService: ApplicationConfigService) {}
 
-  get(): Observable<Team[]> {
+  getAll(): Observable<Team[]> {
     return this.http.get<Team[]>(this.resourceUrl);
+  }
+
+  get(id: number): Observable<Team> {
+    return this.http.get<Team>(`${this.resourceUrl}/${id}`);
   }
 }
