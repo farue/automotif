@@ -1,5 +1,5 @@
 export enum ContactsEnum {
-  SPOKESPERSON = 'spokesperson',
+  REPRESENTATIVES = 'representatives',
   ASSIGNMENT_TEAM = 'assignment-team',
   NETWORKING_TEAM = 'networking-team',
   WASHING_TEAM = 'washing-team',

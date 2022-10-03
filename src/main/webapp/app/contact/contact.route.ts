@@ -14,7 +14,7 @@ export const CONTACTS_ROUTE: Routes = [
     pathMatch: 'full',
   },
   {
-    path: ContactsEnum.SPOKESPERSON,
+    path: ContactsEnum.REPRESENTATIVES,
     component: ContactFormComponent,
   },
   {

@@ -2,8 +2,8 @@
   "contact": {
     "title": "Contact",
     "cards": {
-      "spokesperson": {
-        "title": "Spokesperson",
+      "representatives": {
+        "title": "Representatives",
         "subtitle": "Contact us if you have questions regarding the administration, general problems, or if you simply don't know who the right contact is."
       },
       "assignment-team": {
@@ -38,8 +38,8 @@
         "copyToOwnEmail": "Send a copy to my email address",
         "send": "Send"
       },
-      "spokesperson": {
-        "title": "Contact the Spokesperson",
+      "representatives": {
+        "title": "Contact the Representatives",
         "subjectPlaceholder": "Question regarding the summer party"
       },
       "assignment-team": {

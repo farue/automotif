@@ -11,7 +11,7 @@ export class ContactComponent {
 
   contacts = [
     {
-      name: ContactsEnum.SPOKESPERSON,
+      name: ContactsEnum.REPRESENTATIVES,
       requireLogin: false,
     },
     {

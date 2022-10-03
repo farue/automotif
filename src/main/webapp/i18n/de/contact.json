@@ -2,7 +2,7 @@
   "contact": {
     "title": "Kontakt",
     "cards": {
-      "spokesperson": {
+      "representatives": {
         "title": "Wohnheimssprecher",
         "subtitle": "Kontaktiere uns bei Fragen zur Verwaltung, allgemeinen Problemen oder wenn du einfach nicht weißt wer der richtige Ansprechpartner ist."
       },
@@ -38,7 +38,7 @@
         "copyToOwnEmail": "Schicke eine Kopie an meine E-Mail Adresse",
         "send": "Abschicken"
       },
-      "spokesperson": {
+      "representatives": {
         "title": "Kontaktiere die Wohnheimssprecher",
         "subjectPlaceholder": "Frage zum Sommerfest"
       },
