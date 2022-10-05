@@ -11,7 +11,7 @@ import { ProjectModule } from './project.module';
         path: '',
         component: ProjectComponent,
         data: {
-          pageTitle: 'admin.teams.title',
+          pageTitle: 'admin.project.title',
         },
       },
     ]),

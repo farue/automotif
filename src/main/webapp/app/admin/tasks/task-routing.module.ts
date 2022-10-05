@@ -11,7 +11,7 @@ import { TaskModule } from './task.module';
         path: '',
         component: TaskComponent,
         data: {
-          pageTitle: 'admin.teams.title',
+          pageTitle: 'admin.task.title',
         },
       },
     ]),

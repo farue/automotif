@@ -1,0 +1,68 @@
+<h1>Compensation</h1>
+
+<div fxLayout="column" fxLayoutGap="16px">
+  <form [formGroup]="formGroup" (ngSubmit)="calculateCompensations()">
+    <div fxLayout="row" fxLayoutGap="16px grid">
+      <mat-form-field>
+        <mat-label>From</mat-label>
+        <input matInput formControlName="earliest" [mtxDatetimepicker]="startPicker" required />
+        <mat-hint>{{ datetimeInputPattern }}</mat-hint>
+        <mtx-datetimepicker-toggle [for]="startPicker" matSuffix></mtx-datetimepicker-toggle>
+        <mtx-datetimepicker #startPicker type="datetime" [touchUi]="mobileMode$ | async"></mtx-datetimepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Until</mat-label>
+        <input matInput formControlName="latest" [mtxDatetimepicker]="endPicker" />
+        <mat-hint>{{ datetimeInputPattern }}</mat-hint>
+        <mtx-datetimepicker-toggle [for]="endPicker" matSuffix></mtx-datetimepicker-toggle>
+        <mtx-datetimepicker #endPicker type="datetime" [touchUi]="mobileMode$ | async"></mtx-datetimepicker>
+      </mat-form-field>
+
+      <div fxLayout="column" fxLayoutAlign="center">
+        <button mat-flat-button [disabled]="formGroup.invalid" [loading]="loading" color="primary" type="submit">
+          Calculate Compensation
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div>
+    <table mat-table [dataSource]="compensations" matSort>
+      <ng-container matColumnDef="id">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Timesheet #</th>
+        <td mat-cell class="px-2" *matCellDef="let element">{{ element.timesheet?.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Name</th>
+        <td mat-cell class="px-2" *matCellDef="let element">
+          {{ element.timesheet?.member?.firstName }} {{ element.timesheet?.member?.lastName }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="time">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Booked</th>
+        <td mat-cell class="px-2" *matCellDef="let element">{{ duration(element.workedTime) | i18nDuration }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="unboundedCompensation">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Compensation (w/o limits) €</th>
+        <td mat-cell class="px-2 text-right" *matCellDef="let element">{{ element.unboundedCompensation | i18nCurrency }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="compensation">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Compensation €</th>
+        <td mat-cell class="px-2 text-right" *matCellDef="let element">{{ element.compensation | i18nCurrency }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="rate">
+        <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Rate €/h</th>
+        <td mat-cell class="px-2" *matCellDef="let element">{{ element.rate }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['id', 'name', 'time', 'unboundedCompensation', 'compensation', 'rate']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'time', 'unboundedCompensation', 'compensation', 'rate']"></tr>
+    </table>
+  </div>
+</div>

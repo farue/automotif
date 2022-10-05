@@ -60,6 +60,14 @@ import { AdministrationModule } from './administration/administration.module';
             },
             canActivate: [UserRouteAccessService],
           },
+          {
+            path: 'compensation',
+            loadChildren: () => import('./compensation/compensation-routing.module').then(m => m.CompensationRoutingModule),
+            data: {
+              authorities: [Authority.ADMIN],
+            },
+            canActivate: [UserRouteAccessService],
+          },
         ],
       },
     ]),
