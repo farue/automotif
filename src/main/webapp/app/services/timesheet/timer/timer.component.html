@@ -1,0 +1,38 @@
+<div fxLayout="column">
+  <div fxLayout="row wrap" fxLayoutAlign="center" fxLayoutGap="40px grid">
+    <div fxLayout="row" fxLayoutGap="32px">
+      <jhi-data label="Duration" [data]="workedMs | i18nDuration: 'HH:mm:ss'"></jhi-data>
+      <jhi-data label="Pause" [data]="pauseMs | i18nDuration: 'HH:mm:ss'"></jhi-data>
+    </div>
+
+    <div fxLayout="row" fxLayoutGap="32px">
+      <button *ngIf="!timer?.start" mat-flat-button color="primary" (click)="startTimer()" [loading]="startLoading">
+        <mat-icon>play_circle</mat-icon>
+      </button>
+      <button *ngIf="timer?.start" mat-icon-button color="primary" class="timer-button" (click)="stopTimer()">
+        <mat-icon>stop_circle</mat-icon>
+      </button>
+      <button
+        *ngIf="timer?.start && !timer?.pauseStart"
+        mat-icon-button
+        class="timer-button"
+        (click)="pauseTimer()"
+        [loading]="pauseLoading"
+      >
+        <mat-icon>pause</mat-icon>
+      </button>
+      <button
+        *ngIf="timer?.start && timer?.pauseStart"
+        mat-icon-button
+        class="timer-button"
+        (click)="unpauseTimer()"
+        [loading]="unpauseLoading"
+      >
+        <mat-icon>play_arrow</mat-icon>
+      </button>
+      <button *ngIf="timer?.start" mat-icon-button color="warn" class="timer-button" (click)="deleteTimer()" [loading]="deleteLoading">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

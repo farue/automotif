@@ -111,6 +111,18 @@ export class TimesheetTime implements ITimesheetTime {
   ) {}
 }
 
+export interface CreateTimesheetTimeDTO {
+  start: dayjs.Dayjs | null;
+  end: dayjs.Dayjs | null;
+  pause: number;
+  description: string;
+  editedFactor?: number | null;
+  editedConstant?: number | null;
+  projectId?: number;
+  taskId?: number;
+  stopTimer?: boolean;
+}
+
 export interface ITimesheetTimer {
   id?: number;
   start?: dayjs.Dayjs;

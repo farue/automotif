@@ -8,10 +8,11 @@ import { TimesheetTimesComponent } from './timesheet-times/timesheet-times.compo
 import { TimesheetTimesUpdateComponent } from './timesheet-times/update/timesheet-times-update.component';
 import { RouterModule } from '@angular/router';
 import { EngageComponent } from './timesheet-times/engage/engage.component';
+import { TimerComponent } from './timer/timer.component';
 
 @NgModule({
   imports: [SharedModule, NgSelectModule, FormsModule, UiModule, RouterModule],
-  declarations: [TimesheetComponent, TimesheetTimesComponent, TimesheetTimesUpdateComponent, EngageComponent],
+  declarations: [TimesheetComponent, TimesheetTimesComponent, TimesheetTimesUpdateComponent, EngageComponent, TimerComponent],
   exports: [TimesheetComponent],
 })
 export class TimesheetModule {}

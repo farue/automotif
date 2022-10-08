@@ -5,7 +5,7 @@ import { filter } from 'rxjs';
 import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
 import { distinctUntilChanged, finalize, map, switchMap, tap } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
-import { ITimesheet, ITimesheetProject, ITimesheetTask, ITimesheetTime } from '../../timesheet.model';
+import { CreateTimesheetTimeDTO, ITimesheet, ITimesheetProject, ITimesheetTask, ITimesheetTime } from '../../timesheet.model';
 import { isEqual } from 'lodash-es';
 import { TimesheetService } from '../../timesheet.service';
 import { isPresent } from '../../../../core/util/operators';
@@ -35,6 +35,9 @@ export class TimesheetTimesUpdateComponent implements OnInit {
   private readonly defaultConstant = 0;
   private readonly defaultFactor = 1;
   private readonly maxAllowedTime = 24 * 60 * 60; // 1 day
+
+  preset: ITimesheetTime | null = null;
+  stopTimer = false;
 
   mobileMode$ = this.mediaService.isXs$;
   error = false;
@@ -77,10 +80,8 @@ export class TimesheetTimesUpdateComponent implements OnInit {
 
   ngOnInit(): void {
     this.setDefaults();
-
-    const now = dayjs();
-    this.formGroup.get(FormProperties.START)!.setValue(now.subtract(30, 'm'));
-    this.formGroup.get(FormProperties.END)!.setValue(now);
+    this.initializePreset();
+    this.initializeTimesFromPreset();
 
     this.formGroup
       .get(FormProperties.PROJECT)!
@@ -180,8 +181,8 @@ export class TimesheetTimesUpdateComponent implements OnInit {
   }
 
   calculateEffectiveTime(): number {
-    const time = this.mapToTimesheetTime();
-    const task = time.task;
+    const time = this.mapToDTO();
+    const task: ITimesheetTask | null = this.formGroup.get(FormProperties.TASK)!.value;
     if (task) {
       const factor = time.editedFactor != null ? time.editedFactor : task.factor!;
       const constant = time.editedConstant != null ? time.editedConstant : task.constant!;
@@ -190,7 +191,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
       }
       if (time.start != null && time.end != null) {
         const diff = time.end.diff(time.start, 's');
-        const pause = time.pause ?? 0;
+        const pause = time.pause;
         const workedTime = diff - pause;
         const effectiveTime = workedTime * factor + constant;
         return effectiveTime > 0 ? effectiveTime : 0;
@@ -208,7 +209,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
     this.errorTimeInvalid = false;
     this.loading = true;
     if (this.timesheet) {
-      const time = this.mapToTimesheetTime();
+      const time = this.mapToDTO();
       const effectiveTime = this.calculateEffectiveTime();
       if (!this.isEffectiveTimeValid(effectiveTime)) {
         this.errorTimeInvalid = true;
@@ -216,7 +217,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
         return;
       }
       this.timesheetService
-        .createTimesheetTime(this.timesheet, time)
+        .createTimesheetTime(this.timesheet.id!, time)
         .pipe(
           finalize(() => {
             this.loading = false;
@@ -241,7 +242,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
     return effectiveTime > 0 && effectiveTime <= this.maxAllowedTime;
   }
 
-  private mapToTimesheetTime(): ITimesheetTime {
+  private mapToDTO(): CreateTimesheetTimeDTO {
     const task: ITimesheetTask | null = this.formGroup.get(FormProperties.TASK)!.value;
     let editedFactor: number | null = null;
     if (task?.factorEditable) {
@@ -257,6 +258,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
         editedConstant = constantValue;
       }
     }
+    const project: ITimesheetProject | null = this.formGroup.get(FormProperties.PROJECT)!.value;
     return {
       start: this.formGroup.get(FormProperties.START)!.value,
       end: this.formGroup.get(FormProperties.END)!.value,
@@ -264,8 +266,9 @@ export class TimesheetTimesUpdateComponent implements OnInit {
       description: this.formGroup.get(FormProperties.DESCRIPTION)!.value,
       editedFactor,
       editedConstant,
-      task: task ?? undefined,
-      project: this.formGroup.get(FormProperties.PROJECT)!.value,
+      taskId: task ? task.id : undefined,
+      projectId: project ? project.id : undefined,
+      stopTimer: this.stopTimer,
     };
   }
 
@@ -319,5 +322,30 @@ export class TimesheetTimesUpdateComponent implements OnInit {
     if (startTime) {
       this.formGroup.get(FormProperties.END)!.setValue(startTime.add(timespanInSeconds, 's'));
     }
+  }
+
+  private initializePreset(): void {
+    if (this.timesheetService.timePreset) {
+      this.stopTimer = true;
+      this.preset = this.timesheetService.timePreset;
+      this.timesheetService.timePreset = null;
+    } else {
+      this.stopTimer = false;
+      const now = dayjs();
+      this.preset = {
+        start: now.subtract(30, 'm'),
+        end: now,
+        pause: 0,
+      };
+    }
+  }
+
+  private initializeTimesFromPreset(): void {
+    this.formGroup.get(FormProperties.START)!.setValue(this.preset?.start);
+    this.formGroup.get(FormProperties.END)!.setValue(this.preset?.end);
+    const pause = this.preset?.pause ?? 0;
+    const pauseDuration = dayjs.duration(pause, 's');
+    this.formGroup.get([FormProperties.PAUSE, TimespanFormProperties.HOURS])!.setValue(pauseDuration.hours());
+    this.formGroup.get([FormProperties.PAUSE, TimespanFormProperties.MINUTES])!.setValue(pauseDuration.minutes());
   }
 }
