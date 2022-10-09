@@ -8,10 +8,6 @@
       <mat-label>Filter (not working yet)</mat-label>
       <input matInput />
     </mat-form-field>
-
-    <div fxFlexAlign="center">
-      <button mat-flat-button color="primary" [routerLink]="'new'"><mat-icon>add</mat-icon></button>
-    </div>
   </div>
 
   <div style="overflow-x: auto">
@@ -72,7 +68,9 @@
       </ng-container>
 
       <ng-container matColumnDef="edit">
-        <th mat-header-cell class="pl-2 min-width" *matHeaderCellDef></th>
+        <th mat-header-cell class="pl-2 min-width" *matHeaderCellDef [attr.colspan]="2">
+          <button mat-flat-button color="primary" [routerLink]="'new'"><mat-icon>add</mat-icon></button>
+        </th>
         <td mat-cell class="pl-2 min-width" *matCellDef="let element">
           <button mat-icon-button [routerLink]="[element.id, 'edit']">
             <mat-icon>edit</mat-icon>
@@ -81,7 +79,7 @@
       </ng-container>
 
       <ng-container matColumnDef="delete">
-        <th mat-header-cell class="pr-2 min-width" *matHeaderCellDef></th>
+        <th *matHeaderCellDef></th>
         <td mat-cell class="pr-2 min-width" *matCellDef="let element">
           <button mat-icon-button (click)="onDelete(element)">
             <mat-icon>delete</mat-icon>
