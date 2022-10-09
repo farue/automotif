@@ -72,7 +72,7 @@
           <button mat-flat-button color="primary" [routerLink]="'new'"><mat-icon>add</mat-icon></button>
         </th>
         <td mat-cell class="pl-2 min-width" *matCellDef="let element">
-          <button mat-icon-button [routerLink]="[element.id, 'edit']">
+          <button *ngIf="element.editable" mat-icon-button [routerLink]="[element.id, 'edit']">
             <mat-icon>edit</mat-icon>
           </button>
         </td>
