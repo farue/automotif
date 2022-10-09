@@ -5,6 +5,7 @@ import { TimesheetTimesComponent } from '../timesheet-times/timesheet-times.comp
 import { TimesheetResolverService } from './timesheet-resolver.service';
 import { TimesheetTimesUpdateComponent } from '../timesheet-times/update/timesheet-times-update.component';
 import { UserRouteAccessService } from '../../../core/auth/user-route-access.service';
+import { TimeResolverService } from './time-resolver.service';
 
 export const TIMESHEET_ROUTES: Route[] = [
   {
@@ -29,6 +30,15 @@ export const TIMESHEET_ROUTES: Route[] = [
     component: TimesheetTimesUpdateComponent,
     resolve: {
       timesheet: TimesheetResolverService,
+    },
+    canActivate: [UserRouteAccessService],
+  },
+  {
+    path: ':timesheetId/time/:timeId/edit',
+    component: TimesheetTimesUpdateComponent,
+    resolve: {
+      timesheet: TimesheetResolverService,
+      time: TimeResolverService,
     },
     canActivate: [UserRouteAccessService],
   },

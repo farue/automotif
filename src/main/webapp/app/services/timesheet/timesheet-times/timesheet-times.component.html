@@ -74,7 +74,7 @@
       <ng-container matColumnDef="edit">
         <th mat-header-cell class="pl-2 min-width" *matHeaderCellDef></th>
         <td mat-cell class="pl-2 min-width" *matCellDef="let element">
-          <button mat-icon-button>
+          <button mat-icon-button [routerLink]="[element.id, 'edit']">
             <mat-icon>edit</mat-icon>
           </button>
         </td>

@@ -82,6 +82,12 @@ export class TimesheetTimesUpdateComponent implements OnInit {
     this.setDefaults();
     this.initializePreset();
     this.initializeTimesFromPreset();
+    this.activatedRoute.data.subscribe(({ time }) => {
+      if (time) {
+        this.preset = time;
+        this.initializeTimesFromPreset();
+      }
+    });
 
     this.formGroup
       .get(FormProperties.PROJECT)!
@@ -216,8 +222,10 @@ export class TimesheetTimesUpdateComponent implements OnInit {
         this.loading = false;
         return;
       }
-      this.timesheetService
-        .createTimesheetTime(this.timesheet.id!, time)
+      const request = this.preset?.id
+        ? this.timesheetService.updateTimesheetTime(this.timesheet.id!, this.preset.id, time)
+        : this.timesheetService.createTimesheetTime(this.timesheet.id!, time);
+      request
         .pipe(
           finalize(() => {
             this.loading = false;
@@ -341,11 +349,32 @@ export class TimesheetTimesUpdateComponent implements OnInit {
   }
 
   private initializeTimesFromPreset(): void {
-    this.formGroup.get(FormProperties.START)!.setValue(this.preset?.start);
-    this.formGroup.get(FormProperties.END)!.setValue(this.preset?.end);
-    const pause = this.preset?.pause ?? 0;
-    const pauseDuration = dayjs.duration(pause, 's');
-    this.formGroup.get([FormProperties.PAUSE, TimespanFormProperties.HOURS])!.setValue(pauseDuration.hours());
-    this.formGroup.get([FormProperties.PAUSE, TimespanFormProperties.MINUTES])!.setValue(pauseDuration.minutes());
+    if (this.preset?.start) {
+      this.formGroup.get(FormProperties.START)!.setValue(this.preset.start);
+    }
+    if (this.preset?.end) {
+      this.formGroup.get(FormProperties.END)!.setValue(this.preset.end);
+    }
+    if (this.preset?.pause) {
+      const pause = this.preset.pause;
+      const pauseDuration = dayjs.duration(pause, 's');
+      this.formGroup.get([FormProperties.PAUSE, TimespanFormProperties.HOURS])!.setValue(pauseDuration.hours());
+      this.formGroup.get([FormProperties.PAUSE, TimespanFormProperties.MINUTES])!.setValue(pauseDuration.minutes());
+    }
+    if (this.preset?.project) {
+      this.formGroup.get(FormProperties.PROJECT)!.setValue(this.preset.project);
+    }
+    if (this.preset?.task) {
+      this.formGroup.get(FormProperties.TASK)!.setValue(this.preset.task);
+    }
+    if (this.preset?.editedFactor) {
+      this.formGroup.get(FormProperties.FACTOR)!.setValue(this.preset.editedFactor);
+    }
+    if (this.preset?.editedConstant) {
+      this.formGroup.get(FormProperties.CONSTANT)!.setValue(this.preset.editedConstant);
+    }
+    if (this.preset?.description) {
+      this.formGroup.get(FormProperties.DESCRIPTION)!.setValue(this.preset.description);
+    }
   }
 }

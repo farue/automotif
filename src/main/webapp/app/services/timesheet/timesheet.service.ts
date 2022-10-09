@@ -10,6 +10,7 @@ import { ApplicationConfigService } from '../../core/config/application-config.s
 @Injectable({ providedIn: 'root' })
 export class TimesheetService {
   protected resourceUrl = this.applicationConfigService.getEndpointFor('api/me/timesheets');
+  protected timesResourceUrl = this.applicationConfigService.getEndpointFor('api/me/times');
 
   public timePreset: ITimesheetTime | null = null;
 
@@ -23,6 +24,10 @@ export class TimesheetService {
     return this.http.get<ITimesheet>(`${this.resourceUrl}/${id}`);
   }
 
+  getTimesheetTime(id: number): Observable<ITimesheetTime> {
+    return this.http.get<ITimesheetTime>(`${this.timesResourceUrl}/${id}`).pipe(tap(time => this.convertTimeFromServer(time)));
+  }
+
   getTimesheetTimes(timesheet: ITimesheet, req?: any): Observable<HttpResponse<ITimesheetTime[]>> {
     const options = createRequestOption(req);
     return this.http
@@ -33,6 +38,11 @@ export class TimesheetService {
   createTimesheetTime(timesheetId: number, time: CreateTimesheetTimeDTO): Observable<ITimesheetTime> {
     const copy = this.convertDateFromClient(time);
     return this.http.post<ITimesheetTime>(`${this.resourceUrl}/${String(timesheetId)}/times`, copy);
+  }
+
+  updateTimesheetTime(timesheetId: number, timeId: number, time: CreateTimesheetTimeDTO): Observable<ITimesheetTime> {
+    const copy = this.convertDateFromClient(time);
+    return this.http.put<ITimesheetTime>(`${this.resourceUrl}/${String(timesheetId)}/times/${String(timeId)}`, copy);
   }
 
   getTimesheetProjects(timesheet: ITimesheet): Observable<ITimesheetProject[]> {
@@ -59,19 +69,21 @@ export class TimesheetService {
   }
 
   getTimer(): Observable<ITimesheetTimer> {
-    return this.http.get<ITimesheetTimer>(`${this.resourceUrl}/timer`).pipe(tap(timer => this.convertDateFromServer(timer)));
+    return this.http.get<ITimesheetTimer>(`${this.resourceUrl}/timer`).pipe(tap(timer => this.convertTimerFromServer(timer)));
   }
 
   startTimer(): Observable<ITimesheetTimer> {
-    return this.http.post<ITimesheetTimer>(`${this.resourceUrl}/timer/start`, null).pipe(tap(timer => this.convertDateFromServer(timer)));
+    return this.http.post<ITimesheetTimer>(`${this.resourceUrl}/timer/start`, null).pipe(tap(timer => this.convertTimerFromServer(timer)));
   }
 
   pauseTimer(): Observable<ITimesheetTimer> {
-    return this.http.post<ITimesheetTimer>(`${this.resourceUrl}/timer/pause`, null).pipe(tap(timer => this.convertDateFromServer(timer)));
+    return this.http.post<ITimesheetTimer>(`${this.resourceUrl}/timer/pause`, null).pipe(tap(timer => this.convertTimerFromServer(timer)));
   }
 
   unpauseTimer(): Observable<ITimesheetTimer> {
-    return this.http.post<ITimesheetTimer>(`${this.resourceUrl}/timer/unpause`, null).pipe(tap(timer => this.convertDateFromServer(timer)));
+    return this.http
+      .post<ITimesheetTimer>(`${this.resourceUrl}/timer/unpause`, null)
+      .pipe(tap(timer => this.convertTimerFromServer(timer)));
   }
 
   deleteTimer(): Observable<void> {
@@ -88,10 +100,17 @@ export class TimesheetService {
     return res;
   }
 
-  protected convertDateFromServer(timer: ITimesheetTimer | null): void {
+  protected convertTimerFromServer(timer: ITimesheetTimer | null): void {
     if (timer) {
       timer.start = timer.start ? dayjs(timer.start) : undefined;
       timer.pauseStart = timer.pauseStart ? dayjs(timer.pauseStart) : undefined;
+    }
+  }
+
+  protected convertTimeFromServer(time: ITimesheetTime | null): void {
+    if (time) {
+      time.start = time.start ? dayjs(time.start) : undefined;
+      time.end = time.end ? dayjs(time.end) : undefined;
     }
   }
 
