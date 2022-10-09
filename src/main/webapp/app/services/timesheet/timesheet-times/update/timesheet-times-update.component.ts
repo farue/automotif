@@ -42,6 +42,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
   mobileMode$ = this.mediaService.isXs$;
   error = false;
   errorTimeInvalid = false;
+  errorTooOld = false;
   loading = false;
   noProjects = false;
 
@@ -213,6 +214,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
   onSave(): void {
     this.error = false;
     this.errorTimeInvalid = false;
+    this.errorTooOld = false;
     this.loading = true;
     if (this.timesheet) {
       const time = this.mapToDTO();
@@ -235,8 +237,12 @@ export class TimesheetTimesUpdateComponent implements OnInit {
           next: () => {
             this.previousState();
           },
-          error: () => {
-            this.error = true;
+          error: error => {
+            if (error.error.errorKey === 'timesheettimeentrytooold') {
+              this.errorTooOld = true;
+            } else {
+              this.error = true;
+            }
           },
         });
     }

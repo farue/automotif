@@ -2,6 +2,7 @@
 <mtx-alert *ngIf="errorTimeInvalid" type="danger">
   Your times are invalid. Note that times cannot be negative and you cannot book more than 24 hours.
 </mtx-alert>
+<mtx-alert *ngIf="errorTooOld" type="danger"> You cannot create or edit times older than 48 hours. </mtx-alert>
 <jhi-container *ngIf="!noProjects" width="small">
   <form [formGroup]="formGroup" (ngSubmit)="onSave()">
     <div fxLayout="column" fxLayoutGap="16px grid">
