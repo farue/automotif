@@ -9,6 +9,7 @@ import { Account } from 'app/core/auth/account.model';
 import { AccountService } from 'app/core/auth/account.service';
 import { LoginService } from 'app/login/login.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
+import { AppSettingsService } from '../../shared/service/app-settings.service';
 
 @Component({
   selector: 'jhi-navbar',
@@ -20,13 +21,16 @@ export class NavbarComponent implements OnInit {
   version = '';
   account: Account | null = null;
 
+  settings$ = this.appSettingsService.settings$;
+
   constructor(
     private loginService: LoginService,
     private translateService: TranslateService,
     private sessionStorageService: SessionStorageService,
     private accountService: AccountService,
     private profileService: ProfileService,
-    private router: Router
+    private router: Router,
+    private appSettingsService: AppSettingsService
   ) {
     if (VERSION) {
       this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
@@ -55,5 +59,9 @@ export class NavbarComponent implements OnInit {
 
   getLanguageImg(lang: string): string {
     return `content/images/${lang}.svg`;
+  }
+
+  toogleSideNav(showSidenav: boolean): void {
+    this.appSettingsService.updateSetting({ showSidenav });
   }
 }

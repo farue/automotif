@@ -1,4 +1,12 @@
 <mat-toolbar class="fr-navbar">
+  <ng-container *ngIf="settings$ | async as settings">
+    <ng-container *ngIf="settings.hasSidenav">
+      <button mat-icon-button (click)="toogleSideNav(!settings.showSidenav)" class="mr-3">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </ng-container>
+  </ng-container>
+
   <a class="navbar-brand logo" routerLink="/">
     <span class="logo-img"></span>
   </a>

@@ -1,5 +1,5 @@
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav mode="side" opened>
+  <mat-sidenav mode="side" [opened]="showSidenav$ | async">
     <mat-expansion-panel expanded class="mat-elevation-z0">
       <mat-expansion-panel-header>
         <mat-panel-title> General </mat-panel-title>
