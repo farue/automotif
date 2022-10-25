@@ -1,5 +1,6 @@
 import dayjs from 'dayjs/esm';
 import { ITenant } from '../../shared/models/tenant.model';
+import { Member } from '../../admin/members/members.model';
 
 export interface ITimesheet {
   id?: number;
@@ -7,10 +8,11 @@ export interface ITimesheet {
   member?: ITenant;
 }
 
-export class Timesheet implements ITimesheet {
-  constructor(public id?: number, public enabled?: boolean, public member?: ITenant) {
-    this.enabled = this.enabled ?? false;
-  }
+export interface Timesheet {
+  id: number;
+  enabled: boolean;
+  member: Member;
+  time: number;
 }
 
 export interface ITimesheetProject {

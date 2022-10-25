@@ -2,14 +2,14 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Resolve, Router } from '@angular/router';
 import { ITimesheet, Timesheet } from '../timesheet.model';
 import { TimesheetService } from '../timesheet.service';
-import { EMPTY, Observable, of } from 'rxjs';
+import { EMPTY, Observable } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class TimesheetResolverService implements Resolve<ITimesheet> {
   constructor(protected service: TimesheetService, protected router: Router) {}
 
-  resolve(route: ActivatedRouteSnapshot): Observable<ITimesheet> | Observable<never> {
+  resolve(route: ActivatedRouteSnapshot): Observable<Timesheet> | Observable<never> {
     const id = route.params['timesheetId'];
     if (id) {
       return this.service.getTimesheet(id).pipe(
@@ -19,6 +19,6 @@ export class TimesheetResolverService implements Resolve<ITimesheet> {
         })
       );
     }
-    return of(new Timesheet());
+    return EMPTY;
   }
 }

@@ -9,3 +9,15 @@
 :host ::ng-deep .mat-card-header-text {
   margin: 0;
 }
+
+.time-data {
+  ::ng-deep .fr-data-content {
+    color: #7ac142 !important;
+  }
+}
+
+.icon-xl {
+  width: 64px;
+  height: 64px;
+  font-size: 64px;
+}

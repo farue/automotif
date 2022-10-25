@@ -1,7 +1,7 @@
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CreateTimesheetTimeDTO, ITimesheet, ITimesheetProject, ITimesheetTask, ITimesheetTime, ITimesheetTimer } from './timesheet.model';
+import { CreateTimesheetTimeDTO, ITimesheetProject, ITimesheetTask, ITimesheetTime, ITimesheetTimer, Timesheet } from './timesheet.model';
 import dayjs from 'dayjs/esm';
 import { createRequestOption } from '../../core/request/request-util';
 import { map, tap } from 'rxjs/operators';
@@ -16,19 +16,19 @@ export class TimesheetService {
 
   constructor(private http: HttpClient, private applicationConfigService: ApplicationConfigService) {}
 
-  getMyTimesheets(): Observable<ITimesheet[]> {
-    return this.http.get<ITimesheet[]>(this.resourceUrl);
+  getMyTimesheets(): Observable<Timesheet[]> {
+    return this.http.get<Timesheet[]>(this.resourceUrl);
   }
 
-  getTimesheet(id: number): Observable<ITimesheet> {
-    return this.http.get<ITimesheet>(`${this.resourceUrl}/${id}`);
+  getTimesheet(id: number): Observable<Timesheet> {
+    return this.http.get<Timesheet>(`${this.resourceUrl}/${id}`);
   }
 
   getTimesheetTime(id: number): Observable<ITimesheetTime> {
     return this.http.get<ITimesheetTime>(`${this.timesResourceUrl}/${id}`).pipe(tap(time => this.convertTimeFromServer(time)));
   }
 
-  getTimesheetTimes(timesheet: ITimesheet, req?: any): Observable<HttpResponse<ITimesheetTime[]>> {
+  getTimesheetTimes(timesheet: Timesheet, req?: any): Observable<HttpResponse<ITimesheetTime[]>> {
     const options = createRequestOption(req);
     return this.http
       .get<ITimesheetTime[]>(`${this.resourceUrl}/${String(timesheet.id)}/times`, { params: options, observe: 'response' })
@@ -45,7 +45,7 @@ export class TimesheetService {
     return this.http.put<ITimesheetTime>(`${this.resourceUrl}/${String(timesheetId)}/times/${String(timeId)}`, copy);
   }
 
-  getTimesheetProjects(timesheet: ITimesheet): Observable<ITimesheetProject[]> {
+  getTimesheetProjects(timesheet: Timesheet): Observable<ITimesheetProject[]> {
     return this.http.get<ITimesheetProject[]>(`${this.resourceUrl}/${String(timesheet.id)}/projects`).pipe(
       tap(projects =>
         projects.forEach(project => {
@@ -56,15 +56,15 @@ export class TimesheetService {
     );
   }
 
-  getTimesheetProjectTasks(timesheet: ITimesheet, project: ITimesheetProject): Observable<ITimesheetTask[]> {
+  getTimesheetProjectTasks(timesheet: Timesheet, project: ITimesheetProject): Observable<ITimesheetTask[]> {
     return this.http.get<ITimesheetTask[]>(`${this.resourceUrl}/${String(timesheet.id)}/projects/${String(project.id)}/tasks`);
   }
 
-  getDescriptions(timesheet: ITimesheet, project: ITimesheetProject): Observable<string[]> {
+  getDescriptions(timesheet: Timesheet, project: ITimesheetProject): Observable<string[]> {
     return this.http.get<string[]>(`${this.resourceUrl}/${String(timesheet.id)}/projects/${String(project.id)}/descriptions`);
   }
 
-  delete(timesheet: ITimesheet, time: ITimesheetTime): Observable<void> {
+  delete(timesheet: Timesheet, time: ITimesheetTime): Observable<void> {
     return this.http.delete<void>(`${this.resourceUrl}/${String(timesheet.id)}/times/${String(time.id)}`);
   }
 

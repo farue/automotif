@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { WashingService } from 'app/services/washing/washing.service';
 import { isEqual, last } from 'lodash-es';
 import { forkJoin, Observable, of, timer } from 'rxjs';
-import { catchError, distinctUntilChanged, filter, finalize, map, switchMap } from 'rxjs/operators';
+import { catchError, distinctUntilChanged, filter, finalize, map, shareReplay, switchMap } from 'rxjs/operators';
 import { LaundryMachine } from '../washing/washing.model';
 import { MediaService } from 'app/shared/service/media.service';
 import dayjs from 'dayjs/esm';
@@ -13,6 +13,7 @@ import { InternetService } from '../internet/internet.service';
 import { TransactionService } from '../transaction/transaction.service';
 import { AccountService } from '../../core/auth/account.service';
 import { Authority } from '../../config/authority.constants';
+import { TimesheetService } from '../timesheet/timesheet.service';
 
 interface TransactionBookWithTransaction {
   transactionBook: TransactionBook;
@@ -64,12 +65,21 @@ export class OverviewComponent {
     )
   );
 
+  loadingTime = true;
+  time$ = this.timesheetService.getMyTimesheets().pipe(
+    map(timesheets => timesheets.reduce((s, t) => t.time + s, 0)),
+    map(time => time * 1000),
+    finalize(() => (this.loadingTime = false)),
+    shareReplay(1)
+  );
+
   constructor(
     private washingService: WashingService,
     private internetService: InternetService,
     private transactionService: TransactionService,
     public mediaService: MediaService,
-    private accountService: AccountService
+    private accountService: AccountService,
+    private timesheetService: TimesheetService
   ) {}
 
   get isAdmin(): boolean {

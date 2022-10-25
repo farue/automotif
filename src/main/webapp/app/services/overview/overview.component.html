@@ -77,8 +77,16 @@
             <mat-card-title jhiTranslate="services-overview.timesheet.title"></mat-card-title>
             <mat-card-subtitle jhiTranslate="services-overview.timesheet.subtitle"></mat-card-subtitle>
           </mat-card-header>
-          <mat-card-content>
-            <div>Work in progress</div>
+          <mat-card-content fxLayout="column" fxLayoutAlign=" center">
+            <div>
+              <mtx-loader [loading]="loadingNetworkStatus" type="spinner">
+                <jhi-data
+                  [data]="(time$ | async | i18nDuration) + ' h'"
+                  [label]="'Time'"
+                  [class.time-data]="((time$ | async) || 0) > 0"
+                ></jhi-data>
+              </mtx-loader>
+            </div>
           </mat-card-content>
         </mat-card>
       </a>
@@ -91,6 +99,9 @@
             <mat-card-title jhiTranslate="services-overview.admin.title"></mat-card-title>
             <mat-card-subtitle jhiTranslate="services-overview.admin.subtitle"></mat-card-subtitle>
           </mat-card-header>
+          <mat-card-content fxLayout="column" fxLayoutAlign="center center" fxFill>
+            <mat-icon class="icon-xl">settings</mat-icon>
+          </mat-card-content>
         </mat-card>
       </a>
     </div>

@@ -1,10 +1,4 @@
-import { Member } from '../members/members.model';
-
-export interface Timesheet {
-  id: number;
-  enabled: boolean;
-  member: Member;
-}
+import { Timesheet } from '../../services/timesheet/timesheet.model';
 
 export interface Compensation {
   timesheet: Timesheet;

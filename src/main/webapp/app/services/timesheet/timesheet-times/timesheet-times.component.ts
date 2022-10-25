@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ITimesheet, ITimesheetTime } from '../timesheet.model';
+import { ITimesheetTime, Timesheet } from '../timesheet.model';
 import dayjs from 'dayjs/esm';
 import { MediaService } from '../../../shared/service/media.service';
 import plugin from 'dayjs/plugin/duration';
@@ -32,7 +32,7 @@ export class TimesheetTimesComponent implements OnInit, OnDestroy {
   private readonly defaultItemsPerPage = 20;
   private readonly defaultSort = ['start,desc', 'id,desc'];
 
-  timesheet?: ITimesheet;
+  timesheet?: Timesheet;
 
   times: ITimesheetTime[] = [];
 

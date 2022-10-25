@@ -5,7 +5,7 @@ import { filter } from 'rxjs';
 import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
 import { distinctUntilChanged, finalize, map, switchMap, tap } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
-import { CreateTimesheetTimeDTO, ITimesheet, ITimesheetProject, ITimesheetTask, ITimesheetTime } from '../../timesheet.model';
+import { CreateTimesheetTimeDTO, ITimesheetProject, ITimesheetTask, ITimesheetTime, Timesheet } from '../../timesheet.model';
 import { isEqual } from 'lodash-es';
 import { TimesheetService } from '../../timesheet.service';
 import { isPresent } from '../../../../core/util/operators';
@@ -67,7 +67,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
     [FormProperties.DESCRIPTION]: ['', Validators.required],
   });
 
-  timesheet?: ITimesheet;
+  timesheet?: Timesheet;
   projects: ITimesheetProject[] = [];
   tasks: ITimesheetTask[] = [];
   descriptions: string[] = [];
@@ -122,7 +122,7 @@ export class TimesheetTimesUpdateComponent implements OnInit {
     this.activatedRoute.data
       .pipe(
         distinctUntilChanged(isEqual),
-        map(({ timesheet }) => timesheet as ITimesheet | undefined),
+        map(({ timesheet }) => timesheet as Timesheet | undefined),
         tap(timesheet => {
           this.timesheet = timesheet;
         }),
@@ -225,8 +225,8 @@ export class TimesheetTimesUpdateComponent implements OnInit {
         return;
       }
       const request = this.preset?.id
-        ? this.timesheetService.updateTimesheetTime(this.timesheet.id!, this.preset.id, time)
-        : this.timesheetService.createTimesheetTime(this.timesheet.id!, time);
+        ? this.timesheetService.updateTimesheetTime(this.timesheet.id, this.preset.id, time)
+        : this.timesheetService.createTimesheetTime(this.timesheet.id, time);
       request
         .pipe(
           finalize(() => {
