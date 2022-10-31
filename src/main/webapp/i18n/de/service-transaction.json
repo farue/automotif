@@ -31,7 +31,8 @@
     "descriptions": {
       "tenantFee": "Bewohnerbeitrag",
       "signupFee": "Anmeldegebühr",
-      "bankTransfer": "Überweisung"
+      "bankTransfer": "Überweisung",
+      "reward": "Gute Arbeit! Belohnung für"
     }
   }
 }

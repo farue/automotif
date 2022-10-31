@@ -31,7 +31,8 @@
     "descriptions": {
       "tenantFee": "Tenant fee",
       "signupFee": "Signup fee",
-      "bankTransfer": "Bank transfer"
+      "bankTransfer": "Bank transfer",
+      "reward": "Good job! Reward for"
     }
   }
 }
