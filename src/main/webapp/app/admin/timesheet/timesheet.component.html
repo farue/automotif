@@ -17,7 +17,12 @@
       <td mat-cell class="px-2" *matCellDef="let element">{{ element.enabled }}</td>
     </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'enabled']"></tr>
-    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'enabled']" class="fr-pointer" [routerLink]="[row.id, 'times']"></tr>
+    <ng-container matColumnDef="time">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Time</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.time * 1000 | i18nDuration }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['id', 'name', 'enabled', 'time']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'enabled', 'time']" class="fr-pointer" [routerLink]="[row.id, 'times']"></tr>
   </table>
 </div>
