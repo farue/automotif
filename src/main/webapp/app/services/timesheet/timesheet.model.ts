@@ -95,6 +95,8 @@ export interface ITimesheetTime {
   timesheet?: ITimesheet;
   project?: ITimesheetProject;
   task?: ITimesheetTask;
+  editable?: boolean;
+  removable?: boolean;
 }
 
 export class TimesheetTime implements ITimesheetTime {
@@ -109,7 +111,9 @@ export class TimesheetTime implements ITimesheetTime {
     public editedConstant?: number | null,
     public timesheet?: ITimesheet,
     public project?: ITimesheetProject,
-    public task?: ITimesheetTask
+    public task?: ITimesheetTask,
+    editable?: boolean,
+    removable?: boolean
   ) {}
 }
 
