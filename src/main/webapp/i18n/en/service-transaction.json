@@ -1,13 +1,18 @@
 {
   "transaction": {
     "title": "Transactions",
-    "paymentInstructions": "Bank information to transfer money to your account:",
+    "paymentInstructions": "Top up account",
     "payment": {
+      "description": "You can top up your account by transferring money to the bank account of our association. Please use the payment reference stated below. It will be used to match the transfer to your account automatically. The money will be credited to you as soon as we have received it at the account of our association. Please understand, that this may take up to two business days.",
       "recipient": "Recipient",
       "iban": "IBAN",
       "bic": "BIC",
       "bank": "Bank",
-      "purpose": "Purpose"
+      "purpose": "Payment reference / purpose",
+      "fee": {
+        "title": "Fee",
+        "description": "A deposit of less than €5 will incur a fee of €0.50."
+      }
     },
     "balance": "Balance",
     "onDate": "on {{ date }}",

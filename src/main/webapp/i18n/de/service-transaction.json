@@ -1,13 +1,18 @@
 {
   "transaction": {
     "title": "Transaktionen",
-    "paymentInstructions": "Bankverbindung, um dein Konto aufzuladen:",
+    "paymentInstructions": "Konto aufladen",
     "payment": {
+      "description": "Du kannst dein Konto aufladen, indem du Geld auf unser Vereinskonto überweist. Verwende dafür den Verwendungszweck wie unten angegeben, damit das Geld automatisch deinem Konto zugeordnet wird. Das Geld wird dir gutgeschrieben, sobald es auf dem Vereinskonto eingegangen ist. Bitte habe Verständnis, dass dies bis zu zwei Werktage dauern kann.",
       "recipient": "Empfänger",
       "iban": "IBAN",
       "bic": "BIC",
       "bank": "Bank",
-      "purpose": "Zweck"
+      "purpose": "Zweck",
+      "fee": {
+        "title": "Gebühr",
+        "description": "Bei einer Einzahlung von weniger als 5 € fällt eine Gebühr in Höhe von 0,50 € an."
+      }
     },
     "balance": "Kontostand",
     "onDate": "am {{ date }}",

@@ -1,31 +1,40 @@
 <div>
-  <div class="col-md-6">
-    <p jhiTranslate="transaction.paymentInstructions">Payment instructions:</p>
+  <mat-expansion-panel class="payment-instructions-panel mb-2">
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{ 'transaction.paymentInstructions' | translate }}</mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <p translate>transaction.payment.description</p>
+
     <div class="table-responsive">
-      <table class="table table-striped" aria-describedby="page-heading">
+      <table class="table table-striped">
         <tr>
-          <td jhiTranslate="transaction.payment.recipient">Recipient</td>
+          <td translate>transaction.payment.recipient</td>
           <td>Fam. Wohnheim Rütscher Str.</td>
         </tr>
         <tr>
-          <td jhiTranslate="transaction.payment.iban">IBAN</td>
+          <td translate>transaction.payment.iban</td>
           <td>DE14 5001 0060 0224 7886 02</td>
         </tr>
         <tr>
-          <td jhiTranslate="transaction.payment.bic">BIC</td>
+          <td translate>transaction.payment.bic</td>
           <td>PBNKDEFF</td>
         </tr>
         <tr>
-          <td jhiTranslate="transaction.payment.bank">Bank</td>
+          <td translate>transaction.payment.bank</td>
           <td>Postbank AG</td>
         </tr>
         <tr>
-          <td jhiTranslate="transaction.payment.purpose">Zweck</td>
+          <td translate>transaction.payment.purpose</td>
           <td>{{ purpose$ | async }}</td>
+        </tr>
+        <tr>
+          <td translate>transaction.payment.fee.title</td>
+          <td translate>transaction.payment.fee.description</td>
         </tr>
       </table>
     </div>
-  </div>
+  </mat-expansion-panel>
 
   <div *ngIf="error" class="alert alert-danger">
     <span translate>transaction.messages.error.loadingTransactionsFailed</span>
