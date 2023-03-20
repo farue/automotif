@@ -5,6 +5,7 @@ import { finalize, tap } from 'rxjs/operators';
 import { TimesheetService } from '../timesheet.service';
 import dayjs from 'dayjs/esm';
 import { Router } from '@angular/router';
+import { MtxDialog } from '@ng-matero/extensions/dialog';
 
 @Component({
   selector: 'jhi-timer',
@@ -24,7 +25,7 @@ export class TimerComponent implements OnInit, OnDestroy {
   unpauseLoading = false;
   deleteLoading = false;
 
-  constructor(private timesheetService: TimesheetService, private router: Router) {}
+  constructor(private timesheetService: TimesheetService, private router: Router, private mtxDialog: MtxDialog) {}
 
   ngOnInit(): void {
     this.isLoadingTimer = true;
@@ -81,14 +82,22 @@ export class TimerComponent implements OnInit, OnDestroy {
   }
 
   deleteTimer(): void {
-    this.timesheetService
-      .deleteTimer()
-      .pipe(finalize(() => (this.deleteLoading = false)))
-      .subscribe(() => {
-        this.timer = null;
-        this.workedMs = 0;
-        this.pauseMs = 0;
-      });
+    this.mtxDialog.confirm(
+      'Confirm delete',
+      'Do you really want to delete this timer without saving?',
+      () => {
+        this.timesheetService
+          .deleteTimer()
+          .pipe(finalize(() => (this.deleteLoading = false)))
+          .subscribe(() => {
+            this.timer = null;
+            this.workedMs = 0;
+            this.pauseMs = 0;
+          });
+      },
+      // eslint-disable-next-line @typescript-eslint/no-empty-function
+      () => {}
+    );
   }
 
   private updateDurations(): void {
