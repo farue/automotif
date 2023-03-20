@@ -31,12 +31,13 @@
     <span translate>transaction.messages.error.loadingTransactionsFailed</span>
   </div>
 
-  <div fxLayout="row" fxLayoutAlign="end" class="data-container">
+  <div fxLayout="row" fxLayoutAlign="end" class="data-container balance-container">
     <div fxLayout="column" fxFlexOffset="5%">
       <jhi-transaction-balance
         *ngIf="result"
         [balance]="result.balanceNow"
         [label]="'transaction.balance' | translate"
+        class="balance"
       ></jhi-transaction-balance>
     </div>
   </div>
