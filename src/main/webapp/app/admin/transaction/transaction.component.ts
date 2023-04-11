@@ -12,7 +12,8 @@ import { mixinPagination } from '../../shared/mixin/pagination';
 export const _TransactionMixin = mixinPagination(
   class {
     constructor(public router: Router, public activatedRoute: ActivatedRoute) {}
-  }
+  },
+  { page: 0, itemsPerPage: 20, sort: ['valueDate,desc', 'id,desc'] }
 );
 
 @Component({
