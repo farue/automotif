@@ -112,8 +112,8 @@ export class TimesheetTime implements ITimesheetTime {
     public timesheet?: ITimesheet,
     public project?: ITimesheetProject,
     public task?: ITimesheetTask,
-    editable?: boolean,
-    removable?: boolean
+    public editable?: boolean,
+    public removable?: boolean
   ) {}
 }
 
