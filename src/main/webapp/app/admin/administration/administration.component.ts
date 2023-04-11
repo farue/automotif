@@ -19,4 +19,8 @@ export class AdministrationComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.appSettingsService.updateSetting({ hasSidenav: false });
   }
+
+  closeSidenav(): void {
+    this.appSettingsService.updateSetting({ showSidenav: false });
+  }
 }

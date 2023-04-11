@@ -37,7 +37,8 @@
       "tenantFee": "Bewohnerbeitrag",
       "signupFee": "Anmeldegebühr",
       "bankTransfer": "Überweisung",
-      "reward": "Gute Arbeit! Belohnung für"
+      "reward": "Gute Arbeit! Belohnung für",
+      "reverse": "Erstattung für Transaktion"
     }
   }
 }

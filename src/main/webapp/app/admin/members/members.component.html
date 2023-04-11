@@ -28,12 +28,12 @@
           <td mat-cell class="px-2 text-nowrap" *matCellDef="let element">{{ getApartment(element) }}</td>
         </ng-container>
 
-        <ng-container [matColumnDef]="MembershipByMembersColumns.FIRST_NAME">
+        <ng-container [matColumnDef]="MembershipByMembersColumns.FIRST_NAME" sticky>
           <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>First Name</th>
           <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.firstName }}</td>
         </ng-container>
 
-        <ng-container [matColumnDef]="MembershipByMembersColumns.LAST_NAME">
+        <ng-container [matColumnDef]="MembershipByMembersColumns.LAST_NAME" sticky>
           <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Last Name</th>
           <td mat-cell class="px-2" *matCellDef="let element">{{ element.member.lastName }}</td>
         </ng-container>
@@ -62,7 +62,9 @@
         <ng-container [matColumnDef]="MembershipByMembersColumns.BALANCE">
           <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Balance</th>
           <td mat-cell class="px-2 text-nowrap text-right" *matCellDef="let element">
-            {{ element.transactionBook.balance | i18nCurrency }}
+            <a [routerLink]="'/admin/transaction-books/' + element.transactionBook.id + '/transactions'">{{
+              element.transactionBook.balance | i18nCurrency
+            }}</a>
           </td>
         </ng-container>
 

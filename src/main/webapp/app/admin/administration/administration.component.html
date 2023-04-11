@@ -6,8 +6,8 @@
       </mat-expansion-panel-header>
 
       <mat-action-list>
-        <mat-list-item [routerLink]="['members']">Members</mat-list-item>
-        <mat-list-item [routerLink]="['teams']">Teams</mat-list-item>
+        <mat-list-item [routerLink]="['members']" (click)="closeSidenav()">Members</mat-list-item>
+        <mat-list-item [routerLink]="['teams']" (click)="closeSidenav()">Teams</mat-list-item>
       </mat-action-list>
     </mat-expansion-panel>
 
@@ -17,10 +17,10 @@
       </mat-expansion-panel-header>
 
       <mat-action-list>
-        <mat-list-item [routerLink]="['timesheets']">Timesheets</mat-list-item>
-        <mat-list-item [routerLink]="['projects']">Projects</mat-list-item>
-        <mat-list-item [routerLink]="['tasks']">Tasks</mat-list-item>
-        <mat-list-item [routerLink]="['compensation']">Compensation</mat-list-item>
+        <mat-list-item [routerLink]="['timesheets']" (click)="closeSidenav()">Timesheets</mat-list-item>
+        <mat-list-item [routerLink]="['projects']" (click)="closeSidenav()">Projects</mat-list-item>
+        <mat-list-item [routerLink]="['tasks']" (click)="closeSidenav()">Tasks</mat-list-item>
+        <mat-list-item [routerLink]="['compensation']" (click)="closeSidenav()">Compensation</mat-list-item>
       </mat-action-list>
     </mat-expansion-panel>
   </mat-sidenav>

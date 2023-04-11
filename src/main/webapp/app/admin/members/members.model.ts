@@ -1,6 +1,6 @@
 import dayjs from 'dayjs/esm';
 import { Apartment } from '../../shared/models/apartment.model';
-import { TransactionBookType } from '../../services/transaction/transaction.model';
+import { TransactionBookType } from '../../shared/models/transaction.model';
 import { NetworkStatus } from '../../services/internet/internet.model';
 
 export interface CommonMembership {

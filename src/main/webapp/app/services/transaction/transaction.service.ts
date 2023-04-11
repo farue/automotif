@@ -3,7 +3,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { createRequestOption } from 'app/core/request/request-util';
 import { Pagination } from 'app/core/request/request.model';
-import { InternalTransaction, ITransaction, ITransactionOverview, TransactionBook } from './transaction.model';
+import { InternalTransaction, ITransaction, ITransactionOverview, TransactionBook } from '../../shared/models/transaction.model';
 import { map } from 'rxjs/operators';
 import dayjs from 'dayjs/esm';
 import { ApplicationConfigService } from '../../core/config/application-config.service';

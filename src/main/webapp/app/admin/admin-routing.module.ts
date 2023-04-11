@@ -68,6 +68,14 @@ import { AdministrationModule } from './administration/administration.module';
             },
             canActivate: [UserRouteAccessService],
           },
+          {
+            path: 'transaction-books',
+            loadChildren: () => import('./transaction/transaction-routing.module').then(m => m.TransactionRoutingModule),
+            data: {
+              authorities: [Authority.ADMIN],
+            },
+            canActivate: [UserRouteAccessService],
+          },
         ],
       },
     ]),

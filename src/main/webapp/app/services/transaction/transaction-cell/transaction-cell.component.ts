@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { IInternalTransaction } from '../transaction.model';
+import { IInternalTransaction } from '../../../shared/models/transaction.model';
 import dayjs from 'dayjs/esm';
 
 @Component({

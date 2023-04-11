@@ -1,0 +1,69 @@
+<div style="overflow-x: auto">
+  <table mat-table [dataSource]="transactions" matSort (matSortChange)="onSortChange($event)">
+    <ng-container matColumnDef="id" sticky>
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Transaction #</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="type">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Type</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.type }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="bookingDate">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Booking Date</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.bookingDate | i18nDate: 'de':'L LT' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="valueDate">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Value Date</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.valueDate | i18nDate: 'de':'L LT' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="value">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Value</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.value | i18nCurrency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="balanceAfter">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Balance After</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.balanceAfter | i18nCurrency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Description</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.description | i18n }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="issuer">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Issuer</th>
+      <td mat-cell class="px-2" *matCellDef="let element">{{ element.issuer }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell class="px-2" *matHeaderCellDef mat-sort-header>Actions</th>
+      <td mat-cell class="px-2" *matCellDef="let element">
+        <button mat-icon-button color="primary" (click)="reverse(element.id)">
+          <mat-icon>undo</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr
+      mat-header-row
+      *matHeaderRowDef="['id', 'type', 'bookingDate', 'valueDate', 'value', 'balanceAfter', 'description', 'issuer', 'actions']"
+    ></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: ['id', 'type', 'bookingDate', 'valueDate', 'value', 'balanceAfter', 'description', 'issuer', 'actions']"
+    ></tr>
+  </table>
+</div>
+
+<mat-paginator
+  (page)="onPageEvent($event)"
+  [length]="totalItems"
+  [pageSize]="itemsPerPage"
+  [pageSizeOptions]="pageSizeOptions"
+  [pageIndex]="page"
+></mat-paginator>

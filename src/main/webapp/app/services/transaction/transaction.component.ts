@@ -4,7 +4,7 @@ import { TransactionService } from './transaction.service';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, Subscription } from 'rxjs';
-import { ITransactionOverview } from './transaction.model';
+import { ITransactionOverview } from '../../shared/models/transaction.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PageEvent } from '@angular/material/paginator';
 import { isEqual } from 'lodash-es';

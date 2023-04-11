@@ -1,7 +1,7 @@
 import { ITenant } from './tenant.model';
 import dayjs from 'dayjs/esm';
 import { IApartment } from './apartment.model';
-import { ITransactionBook } from '../../services/transaction/transaction.model';
+import { ITransactionBook } from './transaction.model';
 
 export interface ILease {
   id?: number;

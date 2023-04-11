@@ -6,7 +6,7 @@ import { catchError, distinctUntilChanged, filter, finalize, map, shareReplay, s
 import { LaundryMachine } from '../washing/washing.model';
 import { MediaService } from 'app/shared/service/media.service';
 import dayjs from 'dayjs/esm';
-import { InternalTransaction, TransactionBook } from '../transaction/transaction.model';
+import { InternalTransaction, TransactionBook } from '../../shared/models/transaction.model';
 import { HttpResponse } from '@angular/common/http';
 import { isPresent } from 'app/core/util/operators';
 import { InternetService } from '../internet/internet.service';
