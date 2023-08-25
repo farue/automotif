@@ -44,6 +44,16 @@ import { AdministrationModule } from './administration/administration.module';
             },
             canActivate: [UserRouteAccessService],
           },
+          // user verification
+          {
+            path: 'verification',
+            loadChildren: () => import('./verification/verification-routing.module').then(m => m.VerificationRoutingModule),
+            data: {
+              authorities: [Authority.ADMIN],
+            },
+            canActivate: [UserRouteAccessService],
+          },
+
           {
             path: 'projects',
             loadChildren: () => import('./project/project-routing.module').then(m => m.ProjectRoutingModule),

@@ -1,0 +1,106 @@
+<!-- user verification -->
+<h1>Unverified Users</h1>
+
+<div fxLayout="column" fxLayoutGap="16px">
+  <div>
+    <table mat-table [dataSource]="tenantData" matSort>
+      <ng-container matColumnDef="firstName">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>First Name</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.firstName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="lastName">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Last Name</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.lastName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Email</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="apartmentNo">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Apartment No</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.apartmentNo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="registrationDate">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Registration Date</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.registrationDate }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="idDocument">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>View ID</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">
+          <button mat-icon-button title="View" (click)="confirmVerification(11)"><i class="fas fa-eye"></i></button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="contractDocument">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>View Contract</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">
+          <button mat-icon-button title="View" (click)="openPdfViewer('src/main/webapp/sample.pdf')"><i class="fas fa-eye"></i></button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="leaseNo">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Lease No</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.leaseNo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="leaseStart">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Lease Start</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.leaseStart }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="leaseEnd">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Lease End</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">{{ tenant.leaseEnd }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell class="px-2" *matHeaderCellDef>Action</th>
+        <td mat-cell class="px-2" *matCellDef="let tenant">
+          <button mat-icon-button title="Verify" (click)="confirmVerification(11)"><i class="fas fa-check text-success"></i></button>
+          <button mat-icon-button title="Edit details"><i class="fas fa-edit"></i></button>
+          <button mat-icon-button title="Delete user" (click)="confirmDeletion(22)"><i class="fas fa-trash text-error"></i></button>
+        </td>
+      </ng-container>
+      <tr
+        mat-header-row
+        *matHeaderRowDef="[
+          'firstName',
+          'lastName',
+          'email',
+          'apartmentNo',
+          'registrationDate',
+          'idDocument',
+          'contractDocument',
+          'leaseNo',
+          'leaseStart',
+          'leaseEnd',
+          'action'
+        ]"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="
+          let tenant;
+          columns: [
+            'firstName',
+            'lastName',
+            'email',
+            'apartmentNo',
+            'registrationDate',
+            'idDocument',
+            'contractDocument',
+            'leaseNo',
+            'leaseStart',
+            'leaseEnd',
+            'action'
+          ]
+        "
+      ></tr>
+    </table>
+  </div>
+</div>
