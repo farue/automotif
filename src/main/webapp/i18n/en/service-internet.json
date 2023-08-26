@@ -59,6 +59,23 @@
         "title": "My actual speed according to a speed test is significantly slower than the displayed speed. Why?",
         "description1": "The displayed speed is the maximum possible speed that you can achieve through the active connection. The actual speed that you achieve through a completely wired connection (no WiFi in between) should be close to this maximum. Please test this first and contact the networking team if it is still significantly too slow.",
         "description2": "If a wired connection is performing well but your wireless devices only have a slow connection, the most common cause is an old router. There may be other causes from settings that limit the bandwidth to interference with other devices. There are thousands of different networking devices out there, so most likely we do not know what the solution to your particular problem is. Please troubleshoot it yourself (read the manual, google your problem, etc.)."
+      },
+      "hardwareInfo": {
+        "title": "What hardware is needed to setup the internet?",
+        "description1.before_buyers_guide": "Wi-Fi router (if you don't have one already, check out this",
+        "description1.buyers_guide_link_text": "buyers guide)",
+        "description1.buyers_guide_link_url": "https://www.reviews.org/internet-service/how-to-choose-a-router",
+        "description1.after_buyers_guide": "You need a router, not a modem. A modem usually includes a router but then you're paying for something you don't need. If you already have a modem, it's worth trying if it lets you configure a static IP.",
+        "description2": "Ethernet cable.",
+        "description3": "A laptop or phone.",
+        "description4": "Then setup as follows:",
+        "description5": "connect your router",
+        "description6": "Most of the time there are several ports on the back of the router but one has a different color. That is most likely the one you'll want to use. If in doubt, consult the router manual.",
+        "description7": "Note that you probably have two ethernet ports in your apartment but only one is actually connected. Just keep in mind if you have everything setup correctly but still no internet connection, it may be the wrong port. You can also hit \"update\" on this page. If the status is yellow, it's probably the wrong port. If it's green, it's connected correctly but your router configuration may still be wrong.",
+        "description8": "connect phone or laptop to the router.",
+        "description9": "open a browser and go to the router management page.",
+        "description10": "different for each router, sometimes 192.168.0.1, sometimes routerlogin.net or fritz.box. Consult the manual.",
+        "description11": "Configure a static IP."
       }
     }
   }

@@ -61,6 +61,42 @@
           <p [innerHTML]="'internet.help.actualSpeedSlow.description1' | translate"></p>
           <p [innerHTML]="'internet.help.actualSpeedSlow.description2' | translate"></p>
         </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header
+            [collapsedHeight]="(mediaService.isXs$ | async) ? '72px' : ''"
+            [expandedHeight]="(mediaService.isXs$ | async) ? '96px' : ''"
+          >
+            <span translate>internet.help.hardwareInfo.title</span>
+          </mat-expansion-panel-header>
+          <ul>
+            <li>
+              <span [innerHTML]="'internet.help.hardwareInfo.description1.before_buyers_guide' | translate"></span>
+              <a class="custom-anchor" [href]="'internet.help.hardwareInfo.description1.buyers_guide_link_url' | translate" target="_blank">{{'internet.help.hardwareInfo.description1.buyers_guide_link_text' | translate}}</a>
+              <span [innerHTML]="'internet.help.hardwareInfo.description1.after_buyers_guide' | translate"></span>
+            </li>
+
+            <li [innerHTML]="'internet.help.hardwareInfo.description2' | translate"></li>
+            <li [innerHTML]="'internet.help.hardwareInfo.description3' | translate"></li>
+          </ul>
+
+            <p [innerHTML]="'internet.help.hardwareInfo.description4' | translate"></p>
+
+          <ol>
+          <li [innerHTML]="'internet.help.hardwareInfo.description5' | translate"></li>
+            <ul>
+              <li [innerHTML]="'internet.help.hardwareInfo.description6' | translate"></li>
+              <li [innerHTML]="'internet.help.hardwareInfo.description7' | translate"></li>
+            </ul>
+          <li [innerHTML]="'internet.help.hardwareInfo.description8' | translate"></li>
+          <li [innerHTML]="'internet.help.hardwareInfo.description9' | translate"></li>
+            <ul>
+              <li [innerHTML]="'internet.help.hardwareInfo.description10' | translate"></li>
+            </ul>
+            <li [innerHTML]="'internet.help.hardwareInfo.description11'| translate"></li>
+          </ol>
+
+        </mat-expansion-panel>
       </mat-accordion>
     </div>
   </div>

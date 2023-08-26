@@ -59,6 +59,23 @@
         "title": "Meine tatsächliche Geschwindigkeit ist laut Speed Test viel langsamer als die angezeigte Geschwindigkeit. Warum?",
         "description1": "Die angezeigte Geschwindigkeit ist die maximal mögliche Geschwindigkeit, die du über die aktive Verbindung erzielen kannst. Die tatsächliche Geschwindigkeit, die du über eine komplett kabelgebundene Verbindung (kein WLAN dazwischen) erzielst, sollte nah an dieses Maximum herankommen. Bitte teste dies zuerst und kontaktiere die Netzwerk AG, wenn die Verbindung immer noch zu langsam ist.",
         "description2": "Wenn eine kabelgebundene Verbindung gut funktioniert, die drahtlosen Geräte jedoch nur eine langsame Verbindung haben, ist die häufigste Ursache ein alter Router. Es kann auch andere Gründe haben von Einstellungen, die die Bandbreite beschränken, bis zu Interferenzen mit anderen Geräten. Es gibt tausende Netzwerkgeräte, daher wissen wir sehr wahrscheinlich nicht was die Lösung für dein konkretes Problem ist. Bitte suche selbst nach der Ursache (lies die Bedienungsanleitung, google dein Problem, etc.)."
+      },
+      "hardwareInfo": {
+        "title": "Welche Hardware wird für die Internetinstallation benötigt?",
+        "description1.before_buyers_guide": "Wi-Fi-Router (wenn Sie noch keinen haben, schauen Sie sich diesen",
+        "description1.buyers_guide_link_text": "Kaufberatung)",
+        "description1.buyers_guide_link_url": "https://www.reviews.org/internet-service/how-to-choose-a-router",
+        "description1.after_buyers_guide": "Sie benötigen einen Router, keinen Modem. Ein Modem enthält normalerweise einen Router, aber dann zahlen Sie für etwas, das Sie nicht benötigen. Wenn Sie bereits ein Modem haben, ist es möglicherweise sinnvoll zu prüfen, ob Sie eine statische IP konfigurieren können.",
+        "description2": "Ethernet-Kabel.",
+        "description3": "Ein Laptop oder Smartphone.",
+        "description4": "Dann wie folgt einrichten:",
+        "description5": "Schließen Sie Ihren Router an",
+        "description6": "Meistens gibt es mehrere Anschlüsse auf der Rückseite des Routers, aber einer hat eine andere Farbe. Das ist höchstwahrscheinlich derjenige, den Sie verwenden möchten. Wenn Sie unsicher sind, konsultieren Sie das Router-Handbuch.",
+        "description7": "Beachten Sie, dass Sie wahrscheinlich zwei Ethernet-Anschlüsse in Ihrer Wohnung haben, aber nur einer ist tatsächlich verbunden. Denken Sie daran, wenn Sie alles korrekt eingerichtet haben, aber immer noch keine Internetverbindung besteht, könnte es am falschen Anschluss liegen. Sie können auch auf dieser Seite auf 'Aktualisieren' klicken. Wenn der Status gelb ist, ist es wahrscheinlich der falsche Anschluss. Wenn er grün ist, ist er korrekt verbunden, aber die Konfiguration Ihres Routers ist möglicherweise noch falsch.",
+        "description8": "Verbinden Sie Telefon oder Laptop mit dem Router.",
+        "description9": "Öffnen Sie einen Browser und gehen Sie zur Router-Verwaltungsseite.",
+        "description10": "Verschieden für jeden Router, manchmal 192.168.0.1, manchmal routerlogin.net oder fritz.box. Konsultieren Sie das Handbuch.",
+        "description11": "Konfigurieren Sie eine statische IP."
       }
     }
   }
