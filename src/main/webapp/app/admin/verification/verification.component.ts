@@ -81,29 +81,13 @@ export class VerificationComponent {
     private mtxDialog: MtxDialog
   ) {}
 
-  openPdfViewer(pdfUrl: string): void {
-    console.log(pdfUrl);
-    const dialogData: MtxDialogData = {
-      title: 'PDF Viewer',
-      description: 'Description of the PDF viewer', // Optional description
-      buttons: [
-        {
-          type: 'raised', // Button type
-          color: 'primary', // Button color
-          text: 'OK',
-          onClick: () => {
-            // Handle OK button click
-          },
-        },
-      ],
-      showCloseIcon: true, // Show close icon
-      data: { pdfUrl }, // Pass data to the dialog component
-      width: '80%',
-      height: '80%',
-    };
-
-    console.log('src: ', pdfUrl);
-    // this.mtxDialog.open(dialogData, PdfViewerComponent);
+  downloadFile(fileName: string): void {
+    const fileUrl = `content/${fileName}`;
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.target = '_blank';
+    link.download = fileName;
+    link.click();
   }
 
   get datetimeInputPattern(): string {

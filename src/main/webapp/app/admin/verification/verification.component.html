@@ -32,14 +32,14 @@
       <ng-container matColumnDef="idDocument">
         <th mat-header-cell class="px-2" *matHeaderCellDef>View ID</th>
         <td mat-cell class="px-2" *matCellDef="let tenant">
-          <button mat-icon-button title="View" (click)="confirmVerification(11)"><i class="fas fa-eye"></i></button>
+          <button mat-icon-button title="View" (click)="downloadFile('Id.jpg')"><i class="fas fa-download"></i></button>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="contractDocument">
         <th mat-header-cell class="px-2" *matHeaderCellDef>View Contract</th>
         <td mat-cell class="px-2" *matCellDef="let tenant">
-          <button mat-icon-button title="View" (click)="openPdfViewer('src/main/webapp/sample.pdf')"><i class="fas fa-eye"></i></button>
+          <button mat-icon-button title="View"><i class="fas fa-download" (click)="downloadFile('sample.pdf')"></i></button>
         </td>
       </ng-container>
 
