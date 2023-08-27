@@ -1,11 +1,15 @@
 // import { Timesheet } from '../../services/timesheet/timesheet.model';
 
 export interface Verification {
-  // timesheet: Timesheet;
-  // workedTime: number;
-  // monetaryBenefit: string;
-  // rate: string;
-  // unboundedCompensation: string;
-  // effectiveCompensation: string;
-  // compensation: string;
+  id: string;
+  firstname: string;
+  lastname: string;
+  email: string;
+  apartmentno: string;
+  registrationdate: string;
+  documentid: string;
+  contract: string;
+  leaseno: string;
+  leasestart: string;
+  leaseend: string;
 }

@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
 import { VerificationService } from './verification.service';
 import { MediaService } from '../../shared/service/media.service';
-import { FormBuilder, Validators } from '@angular/forms';
 import dayjs from 'dayjs/esm';
-import { finalize } from 'rxjs/operators';
 import { Verification } from './verification.model';
-import plugin from 'dayjs/plugin/duration';
 import { MtxDialog } from '@ng-matero/extensions/dialog';
-import { MtxDialogData } from '@ng-matero/extensions/dialog';
+import { finalize } from 'rxjs/operators'; // Import the finalize operato
 
 @Component({
   selector: 'jhi-verification',
@@ -15,7 +12,6 @@ import { MtxDialogData } from '@ng-matero/extensions/dialog';
   styleUrls: ['./verification.component.scss'],
 })
 export class VerificationComponent {
-  mobileMode$ = this.mediaService.isXs$;
   loading = false;
   verifications: Verification[] = [];
   tenantData = [
@@ -69,17 +65,22 @@ export class VerificationComponent {
     },
   ];
 
-  formGroup = this.fb.group({
-    earliest: [null, Validators.required],
-    latest: [null, Validators.required],
-  });
+  constructor(private service: VerificationService, private mtxDialog: MtxDialog) {}
 
-  constructor(
-    private service: VerificationService,
-    private fb: FormBuilder,
-    private mediaService: MediaService,
-    private mtxDialog: MtxDialog
-  ) {}
+  ngOnInit(): void {
+    this.service
+      .getUnverifiedUsers()
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe(
+        unverifiedUsers => {
+          this.verifications = unverifiedUsers;
+          console.log('test: ', this.verifications);
+        },
+        error => {
+          console.error('Error fetching unverified users:', error);
+        }
+      );
+  }
 
   downloadFile(fileName: string): void {
     const fileUrl = `content/${fileName}`;
@@ -106,19 +107,5 @@ export class VerificationComponent {
     this.mtxDialog.confirm('Deletion', 'Are you sure you want to delete this user?', () => {
       console.log('Id passed:', id);
     });
-  }
-
-  calculateVerifications(): void {
-    // this.loading = true;
-    // const earliest = this.formGroup.get('earliest')!.value;
-    // const latest = this.formGroup.get('latest')!.value;
-    // this.service
-    //   .getAll(earliest, latest)
-    //   .pipe(finalize(() => (this.loading = false)))
-    //   .subscribe(verifications => (this.verifications = verifications));
-  }
-
-  duration(seconds: number): plugin.Duration {
-    return dayjs.duration(seconds * 1000);
   }
 }

@@ -3,16 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { ApplicationConfigService } from '../../core/config/application-config.service';
 import { Observable } from 'rxjs';
 import { Verification } from './verification.model';
-import dayjs from 'dayjs/esm';
 
 @Injectable({ providedIn: 'root' })
 export class VerificationService {
-  private resourceUrl = this.applicationConfigService.getEndpointFor('api/admin/timesheets/compensation');
+  private resourceUrl = this.applicationConfigService.getEndpointFor('api/admin');
 
   constructor(private http: HttpClient, private applicationConfigService: ApplicationConfigService) {}
 
-  getAll(earliest: dayjs.Dayjs, latest: dayjs.Dayjs): Observable<Verification[]> {
-    const body = { earliest, latest };
-    return this.http.post<Verification[]>(this.resourceUrl, body);
+  // Method to get unverified users
+  getUnverifiedUsers(): Observable<Verification[]> {
+    return this.http.get<Verification[]>(`${this.resourceUrl}/unverified`);
   }
 }
