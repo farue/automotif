@@ -14,4 +14,14 @@ export class VerificationService {
   getUnverifiedUsers(): Observable<Verification[]> {
     return this.http.get<Verification[]>(`${this.resourceUrl}/unverified`);
   }
+
+  // Method to delete an unverified user
+  deleteUnverifiedUser(userId: number): Observable<void> {
+    return this.http.delete<void>(`${this.resourceUrl}/unverified/${userId}`);
+  }
+
+  // Method to update an unverified user
+  updateUnverifiedUser(userId: number): Observable<Verification> {
+    return this.http.put<Verification>(`${this.resourceUrl}/unverified/`, userId);
+  }
 }

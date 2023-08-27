@@ -1,80 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { VerificationService } from './verification.service';
-import { MediaService } from '../../shared/service/media.service';
 import dayjs from 'dayjs/esm';
 import { Verification } from './verification.model';
 import { MtxDialog } from '@ng-matero/extensions/dialog';
-import { finalize } from 'rxjs/operators'; // Import the finalize operato
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'jhi-verification',
   templateUrl: './verification.component.html',
   styleUrls: ['./verification.component.scss'],
 })
-export class VerificationComponent {
+export class VerificationComponent implements OnInit {
   loading = false;
   verifications: Verification[] = [];
-  tenantData = [
-    {
-      firstName: 'John',
-      lastName: 'Doe',
-      email: 'john.doe@example.com',
-      apartmentNo: 'A-123',
-      registrationDate: '2023-08-19',
-      idDocument: 'ID123',
-      contractDocument: 'Contract456',
-      leaseNo: 'L-789',
-      leaseStart: '2023-09-01',
-      leaseEnd: '2024-08-31',
-    },
-    {
-      firstName: 'Alex',
-      lastName: 'Doe',
-      email: 'john.doe@example.com',
-      apartmentNo: 'A-123',
-      registrationDate: '2023-08-19',
-      idDocument: 'ID123',
-      contractDocument: 'Contract456',
-      leaseNo: 'L-789',
-      leaseStart: '2023-09-01',
-      leaseEnd: '2024-08-31',
-    },
-    {
-      firstName: 'John',
-      lastName: 'Doe',
-      email: 'john.doe@example.com',
-      apartmentNo: 'A-123',
-      registrationDate: '2023-08-19',
-      idDocument: 'ID123',
-      contractDocument: 'Contract456',
-      leaseNo: 'L-789',
-      leaseStart: '2023-09-01',
-      leaseEnd: '2024-08-31',
-    },
-    {
-      firstName: 'Max',
-      lastName: 'Doe',
-      email: 'john.doe@example.com',
-      apartmentNo: 'A-123',
-      registrationDate: '2023-08-19',
-      idDocument: 'ID123',
-      contractDocument: 'Contract456',
-      leaseNo: 'L-789',
-      leaseStart: '2023-09-01',
-      leaseEnd: '2024-08-31',
-    },
+  tenantData: any[] = [
+    /* ... tenant data array ... */
   ];
 
   constructor(private service: VerificationService, private mtxDialog: MtxDialog) {}
 
   ngOnInit(): void {
+    this.loadUnverifiedUsers();
+  }
+
+  private loadUnverifiedUsers(): void {
+    this.loading = true;
     this.service
       .getUnverifiedUsers()
       .pipe(finalize(() => (this.loading = false)))
       .subscribe(
         unverifiedUsers => {
           this.verifications = unverifiedUsers;
-          console.log('test: ', this.verifications);
         },
         error => {
           console.error('Error fetching unverified users:', error);
@@ -98,14 +54,27 @@ export class VerificationComponent {
 
   confirmVerification(id: number): void {
     this.mtxDialog.confirm('Verification', 'Are you sure you want to verify this user?', () => {
-      console.log('Id passed:', id);
-      // this.doReverse(id);
+      this.service.updateUnverifiedUser(id).subscribe(
+        () => {
+          this.loadUnverifiedUsers();
+        },
+        error => {
+          console.error('Error verifying user:', error);
+        }
+      );
     });
   }
 
   confirmDeletion(id: number): void {
     this.mtxDialog.confirm('Deletion', 'Are you sure you want to delete this user?', () => {
-      console.log('Id passed:', id);
+      this.service.deleteUnverifiedUser(id).subscribe(
+        () => {
+          this.loadUnverifiedUsers();
+        },
+        error => {
+          console.error('Error deleting user:', error);
+        }
+      );
     });
   }
 }
